@@ -61,6 +61,24 @@
 
 ---
 
+## [2026-04-17] git | Git Workflow Setup
+
+**分支管理 / Branch Management**：
+- 创建 main 分支并推送
+- 删除 master 分支
+- 设置 pre-push hook 防止直接推送到 main
+
+**推送结果 / Push Result**：
+- 已推送至 https://github.com/wonius/SiliconBrain.git
+- 分支：main
+- 260 个文件，81,328 行内容
+
+**保护规则 / Protection Rules**：
+- pre-push hook 已设置，阻止直接推送 main
+- 后续需通过 PR/Merge 方式合并
+
+---
+
 ## [2026-04-16] optimize | Wiki Content Optimization
 
 **优化内容**：
