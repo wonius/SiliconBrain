@@ -1,0 +1,35 @@
+# Raw Sources / 原始源文件
+
+This directory contains source documents that feed into the knowledge base.
+
+**Important / 重要**：This directory is **read-only for the LLM**. Do not modify files here.
+
+## Directory Structure / 目录结构
+
+| 目录 / Directory | 英文 / English | 用途 / Purpose |
+|-----------------|----------------|----------------|
+| `papers/` | Academic Papers | 学术论文、研究文档 |
+| `articles/` | Articles | 文章、博客帖子 |
+| `transcripts/` | Transcripts | 会议记录、播客转录 |
+| `books/` | Books | 书籍章节 |
+| `assets/` | Assets | 图片和附件 |
+
+## Adding Sources / 添加源
+
+1. Place the source file in the appropriate subdirectory
+2. Images should preferably be downloaded locally to `assets/`
+3. Tell the LLM to "process this source" to ingest it into the wiki
+
+## Supported Formats / 支持格式
+
+- Markdown (.md)
+- PDF (.pdf) - text extraction
+- Text (.txt)
+- HTML (.html) - via Obsidian Web Clipper
+- Org mode (.org)
+
+## Image Handling / 图片处理
+
+- Use **Obsidian Web Clipper** to clip web articles
+- Use hotkey `Ctrl+Shift+D` to download remote images to `assets/`
+- LLM reads: first text, then images separately for additional context
