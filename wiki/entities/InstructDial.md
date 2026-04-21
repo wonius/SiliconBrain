@@ -3,11 +3,19 @@ title: InstructDial / InstructDial++
 type: entity
 created: 2026-04-16
 updated: 2026-04-16
-sources: [raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]
-links: [[Instruction-Tuning], [Multi-Turn-Dialogue], [Compositional-Tasks], [CESAR]]
-tags: [dialogue,benchmark,instruction_tuning,dataset]
+sources:
+- '[[raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]]'
+links:
+- '[[Instruction-Tuning]]'
+- '[[Multi-Turn-Dialogue]]'
+- '[[Compositional-Tasks]]'
+- '[[entities/CESAR]]'
+tags:
+- dialogue
+- benchmark
+- instruction_tuning
+- dataset
 ---
-
 # InstructDial / InstructDial++
 
 ## 基本信息
@@ -51,6 +59,6 @@ CESAR 框架在 InstructDial 的基础上：
 
 ## 相关页面
 
-- [[summary-CESAR]] - 详细介绍
+- [[CESAR]] - 详细介绍
 - [[Instruction-Tuning]] - 指令微调技术
 - [[Compositional-Tasks]] - 组合任务概念

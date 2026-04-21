@@ -13,12 +13,14 @@ This is a **SiliconBrain** knowledge base workspace powered by the **LLM Wiki Pa
    - `raw/assets/` - Images and attachments / 图片附件
 
 2. **Ingest / 摄入源**
-   Tell me to "process this source" and I'll:
-   - Read and understand the source
+   Tell me to "process this source" or "build knowledge" and I'll activate wiki-ingest skill:
+   - Read and understand the source (**Understand-first: no template-first**)
+   - Extract via opendataloader-pdf (fallback: pdf_text_extract_robust.py → PyMuPDF)
+   - Extract reusable mechanisms/SOPs/numbers/failure-modes before writing
    - Generate a summary page
    - Update relevant entity and concept pages
-   - Sync the index
-   - Log the operation
+   - Sync the index and log
+   - **Run full wiki health check after each batch**
 
 3. **Query / 查询**
    Ask me questions about the knowledge base:

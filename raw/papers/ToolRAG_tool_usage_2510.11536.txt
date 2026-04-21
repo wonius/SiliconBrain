@@ -1,0 +1,1265 @@
+# Extracted from: D:\SiliconBrain\raw\papers\ToolRAG_tool_usage_2510.11536.pdf
+# Lines: 1262
+
+<?xpacket begin="﻿" id="W5M0Mp Cehi Hzre Sz NTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="pikepdf">
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<rdf:Description rdf:about=""><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Alt><rdf:li xml:lang="x-default">Code Watcher: IDE Telemetry Data Extraction Tool for Understanding Coding Interactions with LLMs</rdf:li></rdf:Alt></dc:title></rdf:Description><rdf:Description rdf:about=""><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Seq><rdf:li>Manaal Basha</rdf:li><rdf:li>Aimeê M. Ribeiro</rdf:li><rdf:li>Jeena Javahar</rdf:li><rdf:li>Cleidson R. B. de Souza</rdf:li><rdf:li>Gema Rodríguez-Pérez</rdf:li></rdf:Seq></dc:creator></rdf:Description><rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" rdf:about="" dc:publisher="ar Xiv"/><rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" rdf:about="" xmp:Creator Tool="ar Xiv Gen PDF (tex2pdf:e76afa9)"/><rdf:Description rdf:about=""><dc:rights xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Alt><rdf:li xml:lang="x-default">http://creativecommons.org/licenses/by/4.0/</rdf:li></rdf:Alt></dc:rights></rdf:Description><rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" rdf:about="" dc:identifier="https://arxiv.org/abs/2510.11536v1"/><rdf:Description rdf:about=""><dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Seq><rdf:li>cs.SE</rdf:li><rdf:li>cs.AI</rdf:li></rdf:Seq></dc:subject></rdf:Description><rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" rdf:about="" xmp:Metadata Date="2025-10-14T02:35:04.269599+00:00"/><rdf:Description xmlns:pdf="http://ns.adobe.com/pdf/1.3/" rdf:about="" pdf:Producer="pikepdf 8.15.1"/></rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
+0 g 0 G
+/F101 23.9103 Tf 54.764 720.768 Td [(Code W)80(atcher:)-350(IDE)-350(T)70(elemetry)-350(Data)-350(Extraction)-350(T)80(ool)]TJ 3.192 -27.895 Td [(for)-350(Understanding)-350(Coding)-350(Interactions)-350(with)-350(LLMs)]TJ/F101 10.9589 Tf 68.386 -31.383 Td [(Manaal)-350(Basha)]TJ/F101 7.6712 Tf 63.484 3.959 Td [(1)]TJ/F101 10.9589 Tf 4.334 -3.959 Td [(,)-350(Aime)]TJ 31.534 0.055 Td [(\210)]TJ -0.608 -0.055 Td [(e)-350(M.)-350(Ribeiro)]TJ/F101 7.6712 Tf 57.895 3.959 Td [(2)]TJ/F101 10.9589 Tf 4.334 -3.959 Td [(,)-350(Jeena)-350(Ja)20(v)25(ahar)]TJ/F101 7.6712 Tf 67.725 3.959 Td [(1)]TJ/F101 10.9589 Tf 4.334 -3.959 Td [(,)-350(Cleidson)-350(R.)-350(B.)-350(de)-350(Souza)]TJ/F101 7.6712 Tf 118.115 3.959 Td [(2)]TJ/F101 10.9589 Tf -394.3 -17.274 Td [(Gema)-350(Rodr)]TJ 51.621 0.055 Td [(\264)]TJ 0.302 -0.055 Td [(\021guez-P)]TJ 34.087 0.055 Td [(\264)]TJ -0.608 -0.055 Td [(erez)]TJ/F101 7.6712 Tf 18.246 3.959 Td [(1)]TJ/F101 10.9589 Tf 4.334 -3.959 Td [(,)]TJ/F101 7.6712 Tf 6.575 3.959 Td [(1)]TJ/F101 10.9589 Tf 4.334 -3.959 Td [(Uni)25(v)15(ersity)-350(of)-350(British)-350(Columbia,)-350(K)25(elo)25(wna)]TJ/F101 7.6712 Tf 199.922 3.959 Td [(2)]TJ/F101 10.9589 Tf 4.333 -3.959 Td [(Federal)-350(Uni)25(v)15(ersity)-350(of)-350(P)15(ar)]TJ 114.383 0.055 Td [(\264)]TJ -0.608 -0.055 Td [(a)]TJ/F104 10.9589 Tf -411.37 -13.315 Td [(manaals@student.ubc.ca)]TJ/F101 10.9589 Tf [(,)]TJ/F104 10.9589 Tf [-350(aimee@ufpa.br)]TJ/F101 10.9589 Tf [(,)]TJ/F104 10.9589 Tf [-350(jeenajavahar@gmail.com)]TJ/F101 10.9589 Tf [(,)]TJ/F104 10.9589 Tf 53.972 -13.315 Td [(cleidson.desouza@acm.org)]TJ/F101 10.9589 Tf [(,)]TJ/F104 10.9589 Tf [-350(gerope@mail.ubc.ca)]TJ
+/F105 8.9664 Tf -103.786 -31.918 Td [(Abstract)]TJ/F106 8.9664 Tf [-3(\227Understanding)-518(ho)10(w)-517(de)15(v)10(elopers)-518(interact)-517(with)-518(code)]TJ -9.962 -9.962 Td [(generation)-607(tools)-608(\050CGTs\051)-607(r)18(equir)18(es)-607(detailed,)-607(r)18(eal-time)-608(data)-607(on)]TJ 0 -9.963 Td [(pr)18(ogramming)-346(beha)25(vior)-345(which)-346(is)-346(often)-346(dif\002cult)-345(to)-346(collect)-346(without)]TJ 0 -9.962 Td [(disrupting)-595(w)10(ork\003o)10(w)70(.)-596(W)65(e)-596(pr)18(es)1(ent)]TJ/F105 8.9664 Tf [-596(Code W)85(atc)10(her)]TJ/F106 8.9664 Tf [(,)-596(a)-595(lightweight,)]TJ 0 -9.963 Td [(unobtrusi)10(v)10(e)-288(client-ser)10(v)10(er)-288(system)-287(designed)-288(to)-288(captur)18(e)-288(\002ne-grained)]TJ 0 -9.963 Td [(interaction)-299(e)15(v)10(ents)-299(fr)18(om)-299(within)-299(the)-300(V)37(isual)-299(Studio)-299(Code)-299(\050VS)-299(Code\051)]TJ 0 -9.962 Td [(editor)100(.)]TJ/F105 8.9664 Tf [-560(Code W)85(atc)10(her)]TJ/F106 8.9664 Tf [-560(logs)-560(se)1(mantically)-560(meaningful)-560(e)15(v)10(ents)-560(such)]TJ 0 -9.963 Td [(as)-413(insertions)-413(made)-413(by)-413(CGTs,)-413(deletions,)-413(copy-paste)-413(actions,)-413(and)]TJ 0 -9.963 Td [(f)25(ocus)-290(shifts,)-290(enabling)-290(continuous)-291(monitoring)-290(of)-290(de)15(v)10(eloper)-290(acti)10(vity)]TJ 0 -9.962 Td [(without)-416(modifying)-415(user)-416(w)10(ork\003o)10(ws.)-416(The)-416(system)-415(comprises)-416(a)-416(VS)]TJ 0 -9.963 Td [(Code)-527(plugin,)-527(a)-528(Python-based)-527(RESTful)-527(API,)-527(and)-528(a)-527(Mongo DB)]TJ 0 -9.963 Td [(back)10(end,)-542(all)-543(containerized)-542(f)25(or)-543(scalability)-542(and)-543(ease)-542(of)-543(deploy-)]TJ 0 -9.962 Td [(ment.)-311(By)-311(structuring)-311(and)-311(timestamping)-311(each)-311(e)15(v)10(ent,)]TJ/F105 8.9664 Tf [-311(Code W)85(atc)10(her)]TJ/F106 8.9664 Tf 0 -9.963 Td [(enables)-328(post-hoc)-328(r)18(econstruction)-328(of)-328(coding)-328(sessions)-328(and)-328(facilitates)]TJ 0 -9.963 Td [(rich)-544(beha)25(vioral)-545(analyses,)-544(including)-544(ho)10(w)-545(and)-544(when)-545(CGTs)-544(ar)18(e)]TJ 0 -9.962 Td [(used)-672(during)-673(de)15(v)10(elopment.)-672(This)-673(infrastructur)18(e)-672(is)-673(crucial)-672(f)25(or)]TJ 0 -9.963 Td [(supporting)-481(r)18(esear)18(ch)-480(on)-481(r)18(esponsible)-481(AI,)-480(de)15(v)10(eloper)-481(pr)18(oducti)10(vity)55(,)]TJ 0 -9.962 Td [(and)-544(t)1(he)-544(human-center)18(ed)-543(e)15(v)10(aluation)-544(of)-543(CGTs.)-544(Please)-543(\002nd)-544(the)]TJ 0 -9.963 Td [(demo,)-375(diagrams,)-375(and)-375(tool)-375(her)18(e.)]TJ/F105 8.9664 Tf 9.962 -11.389 Td [(Index)-375(T)92(erms)]TJ/F106 8.9664 Tf [(\227Code)-375(Generation,)-375(T)92(elemetry)55(,)-375(VS)-375(Code,)-375(Plugin)]TJ/F101 9.9626 Tf 76.693 -33.572 Td [(I)-50(.)-550(I)]TJ/F101 7.9701 Tf [-63(N)-61(T)-62(R)-22(O)-61(D)-62(U)-62(C)-61(T)-62(I)-62(O)-62(N)]TJ/F101 9.9626 Tf -76.693 -23.651 Td [(Understanding)-325(ho)25(w)-324(programmers)-325(write)-324(code,)-325(be)15(yond)-325(just)-324(a)]TJ -9.962 -11.955 Td [(correct)-418(\002nal)-418(product)-418(has)-418(been)-417(a)-418(challenge)-418(in)-418(both)-418(computer)]TJ 0 -11.955 Td [(science)-418(education)-417(and)-418(in)-418(industry)-418([1].)-418(This)-417(understanding)-418(is)]TJ 0 -11.955 Td [(essential)-412(for)-412(impro)15(ving)-413(tool)-412(support,)-412(enhancing)-412(producti)25(vity)65(,)]TJ 0 -11.955 Td [(and)-405(identifying)-405(usability)-406(challenges)-405(within)-405(IDEs.)-405(T)35(raditional)]TJ 0 -11.955 Td [(methods)-264(of)-265(e)25(v)25(aluating)-264(code)-264(such)-265(as)-264(test)-264(cases)-265(or)-264(static)-264(analysis)]TJ 0 -11.956 Td [(typically)-341(checks)-341(correctness)-340(or)-341(style)-341(after)-341(the)-341(code)-340(is)-341(written.)]TJ 0 -11.955 Td [(These)-386(approaches)-385(although)-386(helpful,)-386(of)25(fer)-386(limited)-385(insight)-386(into)]TJ 0 -11.955 Td [(the)-615(process)-615(of)-616(writing)-615(code)-615(and)-615(can)-616(struggle)-615(to)-615(support)]TJ 0 -11.955 Td [(de)25(v)15(elopers)-339(during)-340(moments)-339(of)-339(confusion,)-340(e)15(xperimentation,)-339(or)]TJ 0 -11.955 Td [(problem)-350(solving)-350([2].)]TJ 9.962 -13.382 Td [(In)-619(educational)-619(conte)15(xts,)-620(no)15(vice)-619(programmers)-619(frequently)]TJ -9.962 -11.955 Td [(struggle)-405(to)-405(identify)-405(and)-405(correct)-406(mistak)10(es)-405(as)-405(the)15(y)-405(write)-405(code,)]TJ 0 -11.955 Td [(particularly)-569(when)-569(using)-569(code)-568(generation)-569(tools)-569(\050CGTs\051)-569([1])]TJ 0 -11.955 Td [(such)-341(as)-341(Git Hub)-342(Copilot)]TJ/F101 6.9738 Tf 96.544 3.615 Td [(1)]TJ/F101 9.9626 Tf 7.385 -3.615 Td [(or)-341(Amazon)-341(Q)]TJ/F101 6.9738 Tf 56.044 3.615 Td [(2)]TJ/F101 9.9626 Tf 7.385 -3.615 Td [(which)-341(generate)-341(code)]TJ -167.358 -11.955 Td [(within)-395(the)-396(IDE.)-395(Pro)15(viding)-395(timely)65(,)-395(formati)25(v)15(e)-396(feedback)-395(during)]TJ 0 -11.955 Td [(the)-343(coding)-343(process)-343(can)-343(impro)15(v)15(e)-343(learning)-343(outcomes,)-343(retention,)]TJ 0 -11.956 Td [(and)-268(eng)5(ageme)1(nt)-268(in)-268(programming)-267([3],)-268([4].)-267(Ho)25(we)25(v)15(er)40(,)-268(lar)18(ge)-267(class)]TJ 0 -11.955 Td [(sizes)-314(or)-314(online)-313(settings)-314(often)-314(mak)10(e)-314(it)-314(infeasible)-313(for)-314(instructors)]TJ 0 -11.955 Td [(to)-367(deli)25(v)15(er)-368(personalized)-367(feedback)-368(at)-367(scale.)-367(Existing)-368(tools)-367(such)]TJ
+/F101 5.9776 Tf 7.97 -24.883 Td [(1)]TJ/F101 7.9701 Tf 3.487 -2.813 Td [(https://github)40(.com/features/copilot)]TJ/F101 5.9776 Tf -3.487 -7.05 Td [(2)]TJ/F101 7.9701 Tf 3.487 -2.813 Td [(https://a)15(ws.amazon.com/q/)]TJ
+/F101 9.9626 Tf 251.557 514.072 Td [(as)-238(Auto Grader)]TJ/F101 6.9738 Tf 58.248 3.616 Td [(3)]TJ/F101 9.9626 Tf 3.985 -3.616 Td [(,)-238(Coding)-237(Rooms)]TJ/F101 6.9738 Tf 64.8 3.616 Td [(4)]TJ/F101 9.9626 Tf 3.985 -3.616 Td [(,)-238(and)-237(Code W)80(ork)10(out)]TJ/F101 6.9738 Tf 77.164 3.616 Td [(5)]TJ/F101 9.9626 Tf 6.354 -3.616 Td [(automate)]TJ -214.536 -11.955 Td [(assessments,)-571(b)19(ut)-571(typically)-572(focus)-571(on)-572(correctness)-571(or)-572(syntax,)]TJ 0 -11.955 Td [(missing)-426(deeper)-426(beha)20(vioural)-426(indicat)1(ors)-426(lik)10(e)-426(confusion,)-426(e)15(xces-)]TJ 0 -11.955 Td [(si)25(v)15(e)-551(re)25(writing,)-551(or)-551(blind)-550(cop)10(y-pasting.)-551(While)-551(process-a)15(w)10(are)]TJ 0 -11.955 Td [(tools)-358(such)-357(as)-358(Ov)15(er Code)-357([5])-358(attempt)-357(to)-358(visualize)-358(s)1(tudent)-358(code)]TJ 0 -11.956 Td [(patterns,)-237(the)15(y)-238(often)-237(lack)-237(real-time)-238(monitoring)-237(and)-237(rely)-238(on)-237(batch)]TJ 0 -11.955 Td [(analysis.)]TJ 9.962 -11.825 Td [(In)-449(industry)65(,)-448(softw)10(are)-449(engineering)-448(teams)-449(also)-449(bene\002t)-448(from)]TJ -9.962 -11.955 Td [(understanding)-264(ho)25(w)-265(de)25(v)15(elopers)-264(code)-265(in)-264(relation)-265(to)-264(tasks)-265(such)-264(as)]TJ 0 -11.956 Td [(during)-399(onboarding)-399([6],)-399(deb)20(ugging)-399([7],)-399(and)-399(code)-399(re)25(vie)25(ws)-399([8].)]TJ 0 -11.955 Td [(Prior)-434(research)-434(has)-435(sho)25(wn)-434(that)-434(de)25(v)15(eloper)-435(telemetry)65(,)-434(which)-434(is)]TJ 0 -11.955 Td [(data)-476(about)-475(interactions)-476(with)-475(editors,)-476(compilers,)-475(and)-476(v)15(ersion)]TJ 0 -11.955 Td [(control)-598(systems,)-598(can)-598(identify)-598(producti)25(vity)-598(bottlenecks)-598(and)]TJ 0 -11.955 Td [(support)-297(de)25(v)15(eloper)-298(success)-297([9],)-297([10],)-298([11],)-297([12].)-298(Ho)25(we)25(v)15(er)40(,)-297(most)]TJ 0 -11.956 Td [(industrial)-270(tooling)-271(is)-270(proprietary)65(,)-270(emphasizes)-271(aggre)15(g)5(ate)-270(metrics,)]TJ 0 -11.955 Td [(and)-345(lacks)-346(det)1(ailed)-346(or)-345(customizable)-345(feedback)-346(suitable)-345(for)-345(edu-)]TJ 0 -11.955 Td [(cational)-246(use)-247(or)-246(beha)20(vioral)-247(analysis.)-246(Furthermore,)-247(current)-246(CGTs)]TJ 0 -11.955 Td [(are)-297(based)-297(on)-297(LLMs)-297(that)-297(of)25(fer)-296(single)-297(and)-297(multiline)-297(suggestions)]TJ 0 -11.955 Td [(and)-419(ha)20(v)15(e)-419(been)-419(af)25(fecting)-420(de)25(v)15(elopers')-419(w)10(ork\003o)25(w)65(.)-419(More)-419(studies)]TJ 0 -11.955 Td [(about)-318(these)-319(tools)-318(rely)-318(on)-319(surv)15(e)15(ys,)-318(video)-318(recordings,)-319(and)-318(inter)20(-)]TJ 0 -11.956 Td [(vie)25(ws)-420([13],)-421([14],)-420([15],)-420([16],)-421([17])-420(\050with)-420(tw)10(o)-421(e)15(xceptions)-420([11],)]TJ 0 -11.955 Td [([18]\051.)-321(These)-321(studies)-321(primarily)-321(focus)-320(on)-321(users')-321(reactions)-321(rather)]TJ 0 -11.955 Td [(than)-307(capturing)-307(real)1(-time)-307(CGT)-307(interaction)-307(data)-307(within)-306(the)-307(IDE,)]TJ 0 -11.955 Td [(an)-350(area)-350(where)]TJ/F111 9.9626 Tf [-350(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-373(of)25(fers)-350(a)-350(unique)-350(contrib)20(ution.)]TJ/F111 9.9626 Tf 9.962 -11.826 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-509(addresses)-486(the)-486(lack)-486(of)-485(detailed)-486(and)-486(scalable)]TJ -9.962 -11.955 Td [(interaction)-415(telemetry)-414(data)-415(for)-415(CGTs)-414(used)-415(in)-415(the)-414(IDE.)]TJ/F111 9.9626 Tf [-415(Code-)]TJ 0 -11.955 Td [(W)92(atc)15(her)]TJ/F101 9.9626 Tf [-443(is)-420(a)-420(client-serv)15(er)-420(system)-420(that)-420(captures)-420(detailed)-420(pro-)]TJ 0 -11.955 Td [(gramming)-311(e)25(v)15(ents)-310(\050e.g.,)-311(insertions,)-311(deletions,)-310(cop)10(y/paste,)-311(focus)]TJ 0 -11.955 Td [(shifts\051,)-318(is)-319(compatible)-318(across)-319(multiple)-318(CGTs)-319(and)-318(programming)]TJ 0 -11.956 Td [(languages,)-307(and)-307(can)-307(support)-308(real-ti)1(me)-308(feedback)-307(through)-307(a)-307(rule-)]TJ 0 -11.955 Td [(based)-248(engine.)-248(Instructors)-248(or)-248(team)-249(leads)-248(can)-248(de\002ne)-248(custom)-248(rules)]TJ 0 -11.955 Td [(that)-486(trigger)-486(alerts)-487(or)-486(suggestions)-486(based)-487(on)-486(coding)-486(beha)20(vior)]TJ 0 -11.955 Td [(data.)-274(Unlik)10(e)-274(traditional)-273(tools)-274(that)-274(focus)-274(solely)-273(on)-274(code)-274(correct-)]TJ 0 -11.955 Td [(ness,)]TJ/F111 9.9626 Tf [-356(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-379(highlights)-356(ho)25(w)-357(t)1(he)-357(code)-356(w)10(as)-356(written)-356(with)]TJ 0 -11.955 Td [(CGTs,)-450(of)25(fering)-451(process-le)25(v)15(el)-451(visi)1(bility)-451(lik)10(e)-451(frequent)-450(re)25(w)10(ork,)]TJ 0 -11.956 Td [(use)-350(of)-350(LLMs,)-350(or)-350(idle)-350(time.)]TJ 82.58 -17.902 Td [(I)-50(I)-50(.)-550(R)]TJ/F101 7.9701 Tf [-63(E)-61(L)-62(A)50(T)-61(E)-62(D)]TJ/F101 9.9626 Tf [-299(W)]TJ/F101 7.9701 Tf [-52(O)-61(R)-62(K)]TJ/F101 9.9626 Tf -72.618 -14.963 Td [(That)-482(de)25(v)15(elopment)-482(of)-482(tools)-482(that)-482(capture)-482(and)-482(analyze)-482(user)]TJ -9.962 -11.956 Td [(interactions)-577(within)-576(IDEs)-577(is)-577(crucial)-577(for)-576(understanding)-577(pro-)]TJ 0 -11.955 Td [(grammer)-298(beha)20(viour)-299(and)-298(impro)15(ving)-298(softw)10(are)-299(de)25(v)15(elopment)-298(pro-)]TJ
+/F101 5.9776 Tf 7.97 -16.585 Td [(3)]TJ/F101 7.9701 Tf 3.487 -2.813 Td [(https://autograder)55(.io/)]TJ/F101 5.9776 Tf -3.487 -7.05 Td [(4)]TJ/F101 7.9701 Tf 3.487 -2.813 Td [(https://www)65(.codingrooms.com/)]TJ/F101 5.9776 Tf -3.487 -7.05 Td [(5)]TJ/F101 7.9701 Tf 3.487 -2.813 Td [(https://code)25(w)10(ork)10(out.cs.vt.edu/)]TJ
+0 1 -1 0 0 0 cm
+1 0 0 1 224.35 -32 Tm
+/Times-Roman 20 Tf .5 .5 .5 RG .5 .5 .5 rg [<61725869763a323531302e3131353336763120205b63732e53455d20203133204f63742032303235>]TJ
+/F101 9.9626 Tf 48.964 733.09 Td [(cesses.)-508(Existing)-508(research)-508(highlights)-508(the)-508(need)-508(for)-508(tools)-508(that)]TJ 0 -11.956 Td [(can)-619(track)-619(v)25(arious)-619(aspects)-618(of)-619(de)25(v)15(eloper)-619(acti)25(vity)65(,)-619(including)]TJ 0 -11.955 Td [(code)-430(changes,)-430(IDE)-430(commands,)-430(and)-430(cogniti)25(v)15(e)-430(processes.)-430(F)15(or)]TJ 0 -11.955 Td [(instance,)-232(T)80(ask T)35(rack)10(er)40(,)-231(a)-232(plugin)-231(for)-232(Intelli J-based)-232(IDEs,)-231(collects)]TJ 0 -11.955 Td [(code)-489(snapshots)-490(and)-489(user)-489(actions)-490(duri)1(ng)-490(programming)-489(tasks)]TJ 0 -11.955 Td [([19].)-546(Similarly)65(,)-546(DFLO)35(W)-546(records)-546(interaction)-546(data,)-546(enabling)]TJ 0 -11.955 Td [(analysis)-393(of)-394(time)-393(spent)-393(on)-394(dif)25(ferent)-393(acti)25(vities)-393(lik)10(e)-394(editing)-393(and)]TJ 0 -11.956 Td [(na)20(vig)5(ating)-271(code.)-272(These)-271(tools)-272(demonstrate)-271(the)-271(v)25(alue)-272(of)-271(tracking)]TJ 0 -11.955 Td [(IDE)-368(interactions)-368(for)-368(underst)1(anding)-368(de)25(v)15(eloper)-368(beha)20(vior)55(.)-368(Ho)25(w-)]TJ 0 -11.955 Td [(e)25(v)15(er)40(,)-252(the)15(y)-253(often)-252(lack)-252(the)-253(ability)-252(to)-252(simultaneously)-253(capture)-252(other)]TJ 0 -11.955 Td [(forms)-280(of)-280(beha)20(vioral)-280(data,)-280(such)-280(as)-280(e)15(ye-tracking)-280(data,)-280(which)-280(can)]TJ 0 -11.955 Td [(pro)15(vide)-350(insights)-350(into)-350(cogniti)25(v)15(e)-350(processes)-350([20].)]TJ 9.963 -11.96 Td [(T)80(o)-337(address)-336(this)-337(limitation,)-336(Code GRITS)-337(w)10(as)-337(de)25(v)15(eloped)-336(as)-337(a)]TJ -9.963 -11.955 Td [(plugin)-374(for)-375(Jet Brains)-374(IDEs)-375(to)-374(track)-375(both)-374(IDE)-375(interactions)-374(and)]TJ 0 -11.956 Td [(e)15(ye)-420(g)5(aze)-420(data)-420([18].)-420(This)-420(tool)-419(allo)25(ws)-420(researchers)-420(to)-420(combine)]TJ 0 -11.955 Td [(these)-458(complementary)-458(approaches)-458(for)-457(a)-458(more)-458(comprehensi)25(v)15(e)]TJ 0 -11.955 Td [(understanding)-390(of)-390(de)25(v)15(eloper)-391(beha)20(vior)55(.)-390(Furthermore,)-390(the)-390(emer)20(-)]TJ 0 -11.955 Td [(gence)-505(of)-504(LLMs)-505(in)-504(softw)10(are)-505(de)25(v)15(elopment)-505(necessitates)-504(tools)]TJ 0 -11.955 Td [(that)-594(can)-594(track)-594(the)-594(use)-594(and)-594(impact)-594(of)-594(AI-generated)-594(code.)]TJ 0 -11.955 Td [(F)15(or)-372(instance,)-373(W)80(ait GPT)-372(transforms)-372(AI-generated)-372(code)-373(into)-372(an)]TJ 0 -11.956 Td [(interacti)25(v)15(e)-261(visual)-261(representation,)-261(enabling)-261(users)-261(to)-261(monitor)-261(and)]TJ 0 -11.955 Td [(steer)-350(data)-350(analysis)-350(performed)-350(by)-350(LLMs)-350([21].)]TJ 9.963 -11.96 Td [(T)70(echniques)-480(to)-481(assist)-480(with)-480(distinguishing)-481(between)-480(human-)]TJ -9.963 -11.955 Td [(written)-338(and)-338(CGT)-338(code)-338(across)-337(multiple)-338(coding)-338(languages)-338(with)]TJ 0 -11.955 Td [(high)-368(accurac)15(y)-368(such)-367(as)-368(through)-368(AI)-368(code)-367(stylometry)-368(classi\002ers)]TJ 0 -11.955 Td [([22])-266(could)-267(help)-266(to)-267(better)-266(understand)-267(user)-266(interactions)-267(in)-266(CGTs.)]TJ 0 -11.956 Td [(Ho)25(we)25(v)15(er)40(,)-297(this)-297(method)-296(can)-297(be)-297(tedious)-297(as)-297(it)-296(requires)-297(ha)20(ving)-297(and)]TJ 0 -11.955 Td [(utilizing)-257(a)-257(rele)25(v)25(ant)-257(dataset)-257(to)-256(train)-257(a)-257(transformer)-257(based)-257(encoder)]TJ 0 -11.955 Td [(classi\002er)-350(for)-350(such)-350(a)-350(task.)]TJ 9.963 -11.96 Td [(While)-448(these)-448(tools)-448(or)-449(methods)-448(of)25(fer)-448(v)25(aluable)-448(insights)-448(into)]TJ -9.963 -11.955 Td [(de)25(v)15(eloper)-441(beha)20(vior)-441(and)-441(the)-441(use)-441(of)-440(LLMs,)-441(a)-441(g)5(ap)-441(remains)-441(in)]TJ 0 -11.955 Td [(tools)-382(that)-381(can)-382(speci\002cally)-381(track)-382(data)-382(or)-381(metrics)-382(related)-381(to)-382(AI)]TJ 0 -11.955 Td [(code)-430(suggestions,)-431(acceptance)-430(rates,)-431(and)-430(code)-431(reuse)-430(patterns.)]TJ 0 -11.956 Td [(The)]TJ/F111 9.9626 Tf [-571(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-594(tool)-570(aims)-571(to)-571(\002ll)-571(this)-570(g)5(ap)-571(by)-571(pro)15(viding)]TJ 0 -11.955 Td [(researchers)-309(with)-308(the)-309(ability)-309(to)-308(e)15(xtract)-309(and)-309(analyze)-308(data)-309(related)]TJ 0 -11.955 Td [(to)-627(AI-gener)1(ated)-627(code)-627(within)-626(the)-627(IDE,)-626(enabling)-627(a)-626(deeper)]TJ 0 -11.955 Td [(understanding)-414(of)-414(the)-413(impact)-414(of)-414(AI)-414(on)-413(softw)10(are)-414(de)25(v)15(elopment)]TJ 0 -11.955 Td [(practices.)]TJ 29.471 -18.721 Td [(I)-50(I)-50(I)-50(.)-550(E)]TJ/F101 7.9701 Tf [-62(V)-62(E)-62(N)-61(T)]TJ/F101 9.9626 Tf [-300(C)]TJ/F101 7.9701 Tf [-62(A)-62(P)-61(T)-62(U)-61(R)-62(E)-374(A)-62(N)-62(D)]TJ/F101 9.9626 Tf [-299(R)]TJ/F101 7.9701 Tf [-63(E)-61(P)-62(R)-61(E)-62(S)-61(E)-62(N)-62(T)32(A)49(T)-61(I)-62(O)-62(N)]TJ/F101 9.9626 Tf -19.508 -15.123 Td [(A)-569(core)-568(capability)-569(of)]TJ/F111 9.9626 Tf [-569(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-592(lies)-569(in)-568(its)-569(ability)-569(to)]TJ -9.963 -11.955 Td [(unobtrusi)25(v)15(ely)-276(capture)-276(detailed)-277(programmer)-276(acti)25(vity)-276(by)-276(logging)]TJ 0 -11.955 Td [(semantically)-402(meaningful)-401(e)25(v)15(ents)-402(from)-402(the)-402(de)25(v)15(eloper')55(s)-401(IDE.)-402(It)]TJ 0 -11.955 Td [(speci\002cally)-352(logs)-352(us)1(er)-352(interactions)-352(with)-352(CGTs)-352(and)-351(not)-352(general)]TJ 0 -11.955 Td [(coding)-448(beha)20(vior)55(.)-448(The)-448(system)-448(is)-447(designed)-448(to)-448(balance)-448(\002delity)]TJ 0 -11.956 Td [(with)-593(minimal)-592(intrusi)25(v)15(eness,)-593(enabling)-593(conti)1(nuous,)-593(real-time)]TJ 0 -11.955 Td [(data)-344(e)15(xtraction)-343(of)-344(code)-344(authoring)-344(beha)20(viors)-343(without)-344(requiring)]TJ 0 -11.955 Td [(changes)-350(to)-350(user)-350(w)10(ork\003o)25(ws.)]TJ 9.963 -11.96 Td [(The)]TJ/F111 9.9626 Tf [-261(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-283(client)-261(plugin)-261(monitors)-261(eight)-260(distinct)-261(e)25(v)15(ent)]TJ -9.963 -11.955 Td [(types)-433(that)-433(re\003ect)-433(k)10(e)15(y)-433(aspects)-432(of)-433(interaction)-433(during)-433(a)-433(coding)]TJ 0 -11.955 Td [(session:)]TJ/F106 9.9626 Tf [-532(Start)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf [-533(End)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf [-532(Insertion)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf [-532(Deletion)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf [-533(F)25(ocus)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf [-532(Unf)25(ocus)]TJ/F101 9.9626 Tf [(,)]TJ/F106 9.9626 Tf 0 -11.955 Td [(Copy)]TJ/F101 9.9626 Tf [(,)-270(and)]TJ/F106 9.9626 Tf [-270(P)10(aste)]TJ/F101 9.9626 Tf [(.)-270(Each)-270(e)25(v)15(ent)-271(is)-270(recorded)-270(as)-270(a)-270(structured)-270(object)]TJ 0 -11.956 Td [(containing)-350(up)-350(to)-350(four)-350(\002elds:)]TJ
+/F37 6.9738 Tf 9.963 -13.958 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(T)74(ype)]TJ/F101 9.9626 Tf [-350(\226)-350(the)-350(e)25(v)15(ent)-350(cate)15(gory)-350(\050e.g.,)]TJ/F111 9.9626 Tf [-350(Insertion)]TJ/F101 9.9626 Tf [(,)]TJ/F111 9.9626 Tf [-350(F)105(ocus)]TJ/F101 9.9626 Tf [(\051;)]TJ
+/F37 6.9738 Tf 0 -11.955 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(T)18(ime)]TJ/F101 9.9626 Tf [-462(\226)-462(a)-462(timestamp)-462(\050ms)-462(precision\051)-462(ma)1(rking)-462(the)-462(e)25(v)15(ent)]TJ 10.059 -11.955 Td [(occurrence;)]TJ
+/F37 6.9738 Tf 252.954 657.534 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(T)92(ext)]TJ/F101 9.9626 Tf [-513(\226)-512(the)-513(rele)25(v)25(ant)-513(code)-513(snippet)-512(or)-513(user)-513(input)-512(\050when)]TJ 10.06 -11.955 Td [(applicable\051;)-350(and)]TJ
+/F37 6.9738 Tf -10.06 -11.955 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(Line)]TJ/F101 9.9626 Tf [-284(\226)-284(the)-284(full)-285(line)-284(of)-284(code)-284(where)-284(the)-284(e)25(v)15(ent)-284(occurred)-284(\050for)]TJ 10.06 -11.955 Td [(insertions)-350(and)-350(deletions\051.)]TJ -10.06 -14.628 Td [(Not)-462(all)-461(\002elds)-462(are)-461(applicable)-462(to)-461(e)25(v)15(ery)-462(e)25(v)15(ent)-461(type.)-462(T)80(able)-461(I)]TJ -9.962 -11.956 Td [(summarizes)-461(the)-461(semantics)-462(of)-461(each)-461(e)25(v)15(ent)-462(and)-461(the)-461(associated)]TJ 0 -11.955 Td [(\002elds.)]TJ
+/F101 7.9701 Tf 110.338 -23.091 Td [(T)93(ABLE)-350(I)]TJ -83.442 -8.966 Td [(E)]TJ/F101 6.3761 Tf [-63(V)-61(E)-62(N)-61(T)]TJ/F101 7.9701 Tf [-300(T)]TJ/F101 6.3761 Tf [-62(Y)-62(P)-61(E)-62(S)-374(A)-61(N)-62(D)]TJ/F101 7.9701 Tf [-300(C)]TJ/F101 6.3761 Tf [-62(A)-62(P)-61(T)-62(U)-61(R)-62(E)-62(D)]TJ/F101 7.9701 Tf [-299(F)]TJ/F101 6.3761 Tf [-63(I)-62(E)-61(L)-61(D)-62(S)-374(I)-62(N)]TJ/F101 7.9701 Tf [-300(C)]TJ/F101 6.3761 Tf [-62(O)-62(D)-61(E)]TJ/F101 7.9701 Tf [-50(W)]TJ/F101 6.3761 Tf [73(A)50(T)-62(C)-62(H)-61(E)-62(R)]TJ
+1 0 0 1 314.692 615.869 cm
+[]0 d 0 J 0.398 w 0 0 m 245.629 0 l S
+1 0 0 1 314.692 597.736 cm
+[]0 d 0 J 0.398 w 0 0 m 0 17.933 l S
+/F106 7.9701 Tf 320.67 609.393 Td [(Ev)10(ent)]TJ 0 -8.967 Td [(T)74(ype)]TJ
+1 0 0 1 354.994 597.736 cm
+/F106 7.9701 Tf 360.972 609.393 Td [(Description)]TJ
+1 0 0 1 451.988 597.736 cm
+/F106 7.9701 Tf 457.966 609.393 Td [(Captur)18(ed)-375(Fields)]TJ
+1 0 0 1 560.321 597.736 cm
+1 0 0 1 314.692 597.537 cm
+1 0 0 1 314.692 570.439 cm
+[]0 d 0 J 0.398 w 0 0 m 0 26.899 l S
+/F106 7.9701 Tf 320.67 591.062 Td [(Start)]TJ
+1 0 0 1 354.994 570.439 cm
+/F101 7.9701 Tf 360.972 591.062 Td [(T)35(riggered)-308(when)-308(a)-309(ne)25(w)-308(\002le)]TJ 0 -8.967 Td [(is)-238(opened)-237(and)-238(becomes)-238(ac-)]TJ 0 -8.966 Td [(ti)25(v)15(e)-350(in)-350(the)-350(editor)55(.)]TJ
+1 0 0 1 451.988 570.439 cm
+/F106 7.9701 Tf 457.966 591.062 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-528(-)-528(records)-528(the)-528(moment)]TJ 0 -8.967 Td [(the)-482(document)-482(is)-482(opened)-481(and)]TJ 0 -8.966 Td [(editing)-350(be)15(gins)]TJ
+1 0 0 1 560.321 570.439 cm
+1 0 0 1 314.692 570.24 cm
+1 0 0 1 314.692 552.108 cm
+/F106 7.9701 Tf 320.67 563.764 Td [(End)]TJ
+1 0 0 1 354.994 552.108 cm
+/F101 7.9701 Tf 360.972 563.764 Td [(T)35(riggered)-357(when)-357(the)-358(\002le)-357(is)]TJ 0 -8.966 Td [(remo)15(v)15(ed)-350(from)-350(focus.)]TJ
+1 0 0 1 451.988 552.108 cm
+/F106 7.9701 Tf 457.966 563.764 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-431(-)-431(captures)-431(the)-430(moment)]TJ 0 -8.966 Td [(the)-350(editing)-350(session)-350(ends.)]TJ
+1 0 0 1 560.321 552.108 cm
+1 0 0 1 314.692 551.908 cm
+1 0 0 1 314.692 488.944 cm
+[]0 d 0 J 0.398 w 0 0 m 0 62.765 l S
+/F106 7.9701 Tf 320.67 545.433 Td [(Insertion)]TJ
+1 0 0 1 354.994 488.944 cm
+/F101 7.9701 Tf 360.972 545.433 Td [(Logged)-965(when)-964(code)-965(is)]TJ 0 -8.967 Td [(pasted)-687(from)-686(outside)-687(the)]TJ 0 -8.966 Td [(IDE)-280(\050including)-279(IDE)-280(chats\051)]TJ 0 -8.966 Td [(or)-354(code)-354(suggestion)-354(accep-)]TJ 0 -8.967 Td [(tances)-234(that)-235(are)-235(more)-234(than)-235(3)]TJ 0 -8.966 Td [(characters,)-378(reducing)-379(noise)]TJ 0 -8.967 Td [(from)-350(k)10(e)15(ystrok)10(e)-350(input.)]TJ
+1 0 0 1 451.988 488.944 cm
+/F106 7.9701 Tf 457.966 545.433 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-806(-)-806(captures)-806(the)-805(time)]TJ 0 -8.967 Td [(when)-500(the)-499(increase)-500(in)-500(te)15(xt)-499(is)]TJ 0 -8.966 Td [(detected,)]TJ/F106 7.9701 Tf 0 -8.966 Td [(T)92(ext)]TJ/F101 7.9701 Tf [-273(-)-273(the)-273(ne)25(wly)-273(inserted)-273(te)15(xt,)]TJ/F106 7.9701 Tf 0 -8.967 Td [(Line)]TJ/F101 7.9701 Tf [-349(-)-349(the)-349(entire)-349(line)-349(of)-349(code)]TJ 0 -8.966 Td [(where)-350(the)-350(insertion)-350(occurred)]TJ
+1 0 0 1 560.321 488.944 cm
+1 0 0 1 314.692 488.745 cm
+1 0 0 1 314.692 434.748 cm
+[]0 d 0 J 0.398 w 0 0 m 0 53.798 l S
+/F106 7.9701 Tf 320.67 482.27 Td [(Deletion)]TJ
+1 0 0 1 354.994 434.748 cm
+/F101 7.9701 Tf 360.972 482.27 Td [(Logged)-748(when)-747(an)15(y)-748(con-)]TJ 0 -8.967 Td [(tent)-521(is)-521(remo)15(v)15(ed,)-521(whether)]TJ 0 -8.966 Td [(single-character)-503(or)-503(multi-)]TJ 0 -8.967 Td [(line.)]TJ
+1 0 0 1 451.988 434.748 cm
+/F106 7.9701 Tf 457.966 482.27 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-280(-)-281(the)-280(time)-281(when)-280(the)-280(te)15(xt)]TJ 0 -8.967 Td [(is)-350(deleted,)]TJ/F106 7.9701 Tf 0 -8.966 Td [(T)92(ext)]TJ/F101 7.9701 Tf [-279(-)-280(the)-279(te)15(xt)-280(of)-279(the)-279(remo)15(v)15(ed)]TJ 0 -8.967 Td [(content,)]TJ/F106 7.9701 Tf 0 -8.966 Td [(Line)]TJ/F101 7.9701 Tf [-238(-)-238(the)-238(line)-238(where)-238(the)-238(dele-)]TJ 0 -8.966 Td [(tion)-350(took)-350(place)]TJ
+1 0 0 1 560.321 434.748 cm
+1 0 0 1 314.692 434.548 cm
+1 0 0 1 314.692 407.45 cm
+/F106 7.9701 Tf 320.67 428.073 Td [(Unf)25(ocus)]TJ
+1 0 0 1 354.994 407.45 cm
+/F101 7.9701 Tf 360.972 428.073 Td [(Recorded)-595(when)-594(the)-595(user)]TJ 0 -8.967 Td [(switches)-658(a)15(w)10(ay)-658(from)-659(the)]TJ 0 -8.966 Td [(IDE.)]TJ
+1 0 0 1 451.988 407.45 cm
+/F106 7.9701 Tf 457.966 428.073 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-289(-)-290(records)-289(the)-289(time)-289(when)]TJ 0 -8.967 Td [(the)-350(IDE)-350(loses)-350(focus)]TJ
+1 0 0 1 560.321 407.45 cm
+1 0 0 1 314.692 407.251 cm
+1 0 0 1 314.692 380.152 cm
+/F106 7.9701 Tf 320.67 400.775 Td [(F)25(ocus)]TJ
+1 0 0 1 354.994 380.152 cm
+/F101 7.9701 Tf 360.972 400.775 Td [(Recorded)-595(when)-594(the)-595(IDE)]TJ 0 -8.966 Td [(re)15(g)5(ains)-231(focus)-231(from)-231(another)]TJ 0 -8.967 Td [(application.)]TJ
+1 0 0 1 451.988 380.152 cm
+/F106 7.9701 Tf 457.966 400.775 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-289(-)-290(records)-289(the)-289(time)-289(when)]TJ 0 -8.966 Td [(the)-350(IDE)-350(re)15(g)5(ains)-350(focus)]TJ
+1 0 0 1 560.321 380.152 cm
+1 0 0 1 314.692 379.953 cm
+1 0 0 1 314.692 352.855 cm
+/F106 7.9701 Tf 320.67 373.478 Td [(Copy)]TJ
+1 0 0 1 354.994 352.855 cm
+/F101 7.9701 Tf 360.972 373.478 Td [(Detected)-629(upon)-629(e)15(x)15(ecuting)]TJ 0 -8.967 Td [(a)-774(cop)10(y)-773(command)-774(\050e.g.,)]TJ/F104 7.9701 Tf 0 -8.966 Td [(CTRL+C)]TJ/F101 7.9701 Tf [(\051)-348(within)-347(the)-348(IDE.)]TJ
+1 0 0 1 451.988 352.855 cm
+/F106 7.9701 Tf 457.966 373.478 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-633(-)-634(the)-633(time)-634(when)-633(the)]TJ 0 -8.967 Td [(cop)10(y)-350(command)-350(is)-350(e)15(x)15(ecuted,)]TJ/F106 7.9701 Tf 0 -8.966 Td [(T)92(ext)]TJ/F101 7.9701 Tf [-350(-)-350(the)-350(copied)-350(content)]TJ
+1 0 0 1 560.321 352.855 cm
+1 0 0 1 314.692 352.656 cm
+1 0 0 1 314.692 316.591 cm
+[]0 d 0 J 0.398 w 0 0 m 0 35.866 l S
+/F106 7.9701 Tf 320.67 346.18 Td [(P)10(aste)]TJ
+1 0 0 1 354.994 316.591 cm
+/F101 7.9701 Tf 360.972 346.18 Td [(T)35(riggered)-551(on)-550(paste)-551(com-)]TJ 0 -8.966 Td [(mand)-329(\050e.g.,)]TJ/F104 7.9701 Tf [-329(CTRL+V)]TJ/F101 7.9701 Tf [(\051;)-330(the)]TJ 0 -8.967 Td [(subsequent)]TJ/F111 7.9701 Tf [-447(Insertion)]TJ/F101 7.9701 Tf [-447(cap-)]TJ 0 -8.966 Td [(tures)-350(the)-350(actual)-350(content.)]TJ
+1 0 0 1 451.988 316.591 cm
+/F106 7.9701 Tf 457.966 346.18 Td [(T)18(ime)]TJ/F101 7.9701 Tf [-633(-)-634(the)-633(time)-634(when)-633(the)]TJ 0 -8.966 Td [(paste)-350(command)-350(is)-350(e)15(x)15(ecuted)]TJ/F106 7.9701 Tf 0 -8.967 Td [(T)92(ext)]TJ/F101 7.9701 Tf [-350(-)-350(the)-350(ne)25(wly)-350(pasted)-350(te)15(xt)]TJ
+1 0 0 1 560.321 316.591 cm
+1 0 0 1 314.692 316.392 cm
+/F101 9.9626 Tf 321.94 293.33 Td [(The)-601(plugin)-600(is)-601(optimized)-600(for)-601(minimal)-601(o)15(v)15(erhead,)-600(relying)]TJ -9.962 -11.955 Td [(on)-436(nati)25(v)15(e)-436(editor)-436(hooks)-436(to)-436(track)-436(te)15(xt)-436(manipulation)-436(and)-436(focus)]TJ 0 -11.955 Td [(changes.)-404(T)80(o)-405(reduce)-404(noise,)-404(it)-404(\002lters)-405(out)-404(character)20(-le)25(v)15(el)-404(inputs)]TJ 0 -11.955 Td [(and)-230(aggre)15(g)5(ates)-230(small)-230(edits)-230(into)-230(higher)20(-le)25(v)15(el)]TJ/F111 9.9626 Tf [-230(Insertion)]TJ/F101 9.9626 Tf [-230(and)]TJ/F111 9.9626 Tf [-230(Dele-)]TJ 0 -11.956 Td [(tion)]TJ/F101 9.9626 Tf [-486(e)25(v)15(ents.)-487(Importantly)65(,)-486(the)-486(system)-487(disambiguates)-486(between)]TJ 0 -11.955 Td [(typed)-280(input,)-279(speci\002cally)-280(collecting)-280(code)-279(generation)-280(acceptance)]TJ 0 -11.955 Td [(data)-591(and)-592(pasted)-592(content)1(.)-592(By)-592(capturing)-591(this)-592(rich)-591(sequence)]TJ 0 -11.955 Td [(of)-590(temporally)-590(ordered,)-589(conte)15(xt-a)15(w)10(are)-590(e)25(v)15(ents,)]TJ/F111 9.9626 Tf [-590(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf 0 -11.955 Td [(enables)-231(both)-231(real-time)-231(interv)15(ention)-231(and)-231(post-hoc)-231(reconstruction)]TJ 0 -11.955 Td [(of)-539(de)25(v)15(elopment)-539(sessions)-539(in)40(v)20(olving)-539(CGTs.)-539(This)-539(data)-539(forms)]TJ 0 -11.956 Td [(the)-424(basis)-423(for)-424(CGT)-424(usage)-424(analysis,)-424(beha)20(vioral)-423(modeling,)-424(and)]TJ 0 -11.955 Td [(personalized)-350(feedback)-350(mechanisms.)]TJ 69.295 -21.42 Td [(I)-50(V)79(.)-550(T)]TJ/F101 7.9701 Tf [-43(O)-61(O)-62(L)]TJ/F101 9.9626 Tf [-299(A)]TJ/F101 7.9701 Tf [-63(R)-62(C)-61(H)-62(I)-62(T)-61(E)-62(C)-62(T)-61(U)-62(R)-62(E)]TJ/F111 9.9626 Tf -59.333 -17.027 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-539(is)-515(implemented)-516(as)-515(a)-516(modular)40(,)-515(client-serv)15(er)]TJ -9.962 -11.955 Td [(system)-428(composed)-428(of)-428(three)-429(primary)-428(components:)-428(a)-428(VS)-428(Code)]TJ 0 -11.955 Td [(plugin)-668(\050client\051,)-667(a)-668(RESTful)-668(API)-667(\050serv)15(er\051,)-668(and)-667(a)-668(back)10(end)]TJ 0 -11.955 Td [(database.)-355(This)-355(architecture)-355(supports)-355(ease)-355(of)-355(maintenance,)-355(de-)]TJ 0 -11.956 Td [(plo)10(yment)-350(scalability)65(,)-350(and)-350(\003e)15(xible)-350(inte)15(gration)-350(with)-350(w)10(ork\003o)25(ws.)]TJ
+/F111 9.9626 Tf 48.964 733.09 Td [(A.)-500(Client-Server)-350(Communication)]TJ/F101 9.9626 Tf 9.963 -16.067 Td [(The)-466(front-end)-467(component)-467(of)]TJ/F111 9.9626 Tf [-466(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-490(is)-466(a)-467(VS)-466(Code)]TJ -9.963 -11.955 Td [(plugin)-595(written)-594(in)-595(Ja)20(v)25(a Script.)-595(Operating)-595(locally)-594(within)-595(the)]TJ 0 -11.955 Td [(de)25(v)15(eloper')55(s)-409(en)40(vironment,)-410(the)-409(plugin)-410(is)-409(responsible)-410(for)-409(unob-)]TJ 0 -11.956 Td [(trusi)25(v)15(ely)-461(capturing)-461(interaction)-461(e)25(v)15(ents)-461(within)-461(the)-461(editor)-461(such)]TJ 0 -11.955 Td [(as)-359(code)-359(insertions,)-359(deletions,)-359(and)-359(focus)-359(changes.)-359(This)-359(is)-359(then)]TJ 0 -11.955 Td [(transmitted)-374(to)-375(the)-374(back)10(end)-375(API)-374(o)15(v)15(er)-374(HTTP)-375(when)-374(there)-375(is)-374(an)]TJ/F111 9.9626 Tf 0 -11.955 Td [(end)]TJ/F101 9.9626 Tf [-377(e)25(v)15(ent)-350(type.)]TJ 9.963 -12.233 Td [(Communication)-357(between)-356(the)-357(plugin)-357(and)-357(the)-356(serv)15(er)-357(adheres)]TJ -9.963 -11.955 Td [(to)-317(RESTful)-318(principles.)-317(Ev)15(ent)-317(data)-318(is)-317(encoded)-317(in)-318(JSON)-317(format)]TJ 0 -11.956 Td [(and)-316(sent)-316(via)-315(HTTP)-316(requests)-316(to)-316(prede\002ned)-316(API)-315(endpoints.)-316(The)]TJ 0 -11.955 Td [(API,)-323(implemented)-323(in)-323(Python)-323(using)-323(the)-323(F)15(ast API)-323(frame)25(w)10(ork,)-323(is)]TJ 0 -11.955 Td [(designed)-452(around)-453(the)-452(service-repository)-453(architectural)-452(patterns)]TJ 0 -11.955 Td [(to)-350(promote)-350(separation)-350(of)-350(concerns.)]TJ 9.963 -12.233 Td [(The)-450(API)-449(e)15(xposes)-450(a)-449(v)25(ariety)-450(of)-449(endpoints)-450(that)-449(support)-450(k)10(e)15(y)]TJ -9.963 -11.956 Td [(operations)-404(including)-405(user)-404(account)-404(creation,)-405(login,)-404(interaction)]TJ 0 -11.955 Td [(log)-467(re)15(gistration,)-467(user)-467(deletion,)-466(and)-467(permission)-467(management.)]TJ 0 -11.955 Td [(Input)-289(v)25(alidation)-289(is)-288(handled)-289(via)-289(Pydantic)-289(models,)-288(ensuring)-289(data)]TJ 0 -11.955 Td [(consistenc)15(y)-339(and)-338(inte)15(grity)-339(prior)-339(to)-339(storage.)-338(All)-339(communication)]TJ 0 -11.955 Td [(is)-357(routed)-357(through)-357(a)-357(remote)-356(serv)15(er)-357(running)-357(Ub)20(untu,)-357(where)-357(the)]TJ 0 -11.955 Td [(API)-350(and)-350(the)-350(database)-350(are)-350(deplo)10(yed)-350(using)-350(Dock)10(er)-350(containers.)]TJ/F111 9.9626 Tf 0 -21.044 Td [(B.)-500(Database)-350(Sc)15(hema)]TJ/F101 9.9626 Tf 9.963 -16.067 Td [(The)-549(back)10(end)-550(database)-549(is)-549(implemented)-550(using)-549(Mongo DB,)]TJ -9.963 -11.955 Td [(selected)-242(for)-243(its)-243(schema-less)-242(structure)-243(and)-242(\003e)15(xibility)-243(in)-242(handling)]TJ 0 -11.955 Td [(di)25(v)15(erse)-433(interaction)-432(log)-433(formats.)-433(T)80(w)10(o)-433(primary)-432(collections)-433(are)]TJ 0 -11.955 Td [(part)-354(of)-355(the)-354(storage)-355(layer:)]TJ/F104 9.9626 Tf [-354(user)]TJ/F101 9.9626 Tf [(,)-355(and)]TJ/F104 9.9626 Tf [-354(interaction_logs)]TJ/F101 9.9626 Tf [(.)]TJ 0 -11.956 Td [(The)]TJ/F104 9.9626 Tf [-302(user)]TJ/F101 9.9626 Tf [-302(collection)-302(stores)-302(all)-302(user)-302(credentials,)-302(metadata,)-302(and)]TJ 0 -11.955 Td [(access-le)25(v)15(el)-761(permissions.)-761(Whereas)]TJ/F104 9.9626 Tf [-761(interaction_logs)]TJ/F101 9.9626 Tf 0 -11.955 Td [(contain)-416(structured)-417(records)-416(of)-416(all)-416(IDE)-417(e)25(v)15(ents,)-416(each)-416(annotated)]TJ 0 -11.955 Td [(with)-350(metadata)-350(lik)10(e)-350(those)-350(seen)-350(in)-350(T)80(able)-350(I.)]TJ 9.963 -12.233 Td [(Ev)15(ent)-330(documents)-331(are)-330(stored)-330(as)-331(J)1(SON-lik)10(e)-331(objects,)-330(enabling)]TJ -9.963 -11.955 Td [(dynamic)-479(schema)-480(e)25(v)20(olution)-479(as)-480(the)-479(set)-480(of)-479(track)10(ed)-480(e)25(v)15(ents)-479(e)15(x-)]TJ 0 -11.956 Td [(pands.)-313(Mongo DB)-314(Compass)-313(is)-314(used)-313(for)-313(monitoring)-314(and)-313(query-)]TJ 0 -11.955 Td [(ing)-350(the)-350(database)-350(during)-350(de)25(v)15(elopment)-350(and)-350(analysis)-350(of)-350(phases.)]TJ 61.032 -21.044 Td [(V)79(.)-550(V)]TJ/F101 7.9701 Tf [89(A)-62(L)-61(I)-62(D)-22(A)49(T)-61(I)-62(O)-62(N)-374(A)-62(N)-62(D)]TJ/F101 9.9626 Tf [-299(T)]TJ/F101 7.9701 Tf [-63(E)-61(S)-62(T)-61(I)-62(N)-62(G)]TJ/F101 9.9626 Tf -51.069 -16.761 Td [(T)80(o)-423(v)25(alidate)]TJ/F111 9.9626 Tf [-423(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [(,)-423(we)-423(con\002rmed)-423(the)-423(accurac)15(y)-423(and)]TJ -9.963 -11.956 Td [(completeness)-275(of)-274(the)-275(data)-274(it)-275(collects)-275(and)-274(transmits)-275(to)-274(the)-275(serv)15(er)55(.)]TJ 0 -11.955 Td [(This)-551(includes)-552(ensuring)-551(the)-552(tool)-551(captures)-551(the)-552(correct)-551(e)25(v)15(ent)]TJ 0 -11.955 Td [(types,)-332(attrib)20(utes,)-331(and)-332(timestamps)-332(during)-331(de)25(v)15(elopment)-332(acti)25(vity)65(.)]TJ/F111 9.9626 Tf 0 -21.044 Td [(A.)-500(V)111(alidation)-350(Methodolo)10(gy)-350(and)-350(Results)]TJ/F101 9.9626 Tf 9.963 -16.066 Td [(W)80(e)-374(v)25(alidated)]TJ/F111 9.9626 Tf [-373(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-23(')55(s)-374(ability)-374(to)-374(accurately)-373(and)-374(reli-)]TJ -9.963 -11.955 Td [(ably)-315(log)-314(user)-315(interactions)-315(by)-315(designing)-314(a)-315(set)-315(of)-314(controlled)-315(test)]TJ 0 -11.956 Td [(scenarios)-304(\050T)80(able)-304(II\051)-303(aligned)-304(with)-304(the)-304(follo)25(wing)-303(k)10(e)15(y)-304(objecti)25(v)15(es:)]TJ
+/F37 6.9738 Tf 9.963 -14.534 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(Corr)18(ect)-281(Ev)10(ent)-280(Detection:)]TJ/F101 9.9626 Tf [-272(Each)-272(user)-272(interaction)-272(\050e.g.,)-271(in-)]TJ 10.059 -11.956 Td [(sertions,)-353(deletions,)-354(cop)10(y-paste,)-353(\002le)-354(start/end\051)-353(is)-353(correctly)]TJ 0 -11.955 Td [(identi\002ed)-350(and)-350(logged.)]TJ
+/F37 6.9738 Tf -10.059 -11.955 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(Field-Le)15(v)10(el)-576(Accuracy:)]TJ/F101 9.9626 Tf [-522(Captured)-522(metadata)-522(\050e.g.,)-522(time,)]TJ 10.059 -11.955 Td [(te)15(xt,)-350(line)-350(content\051)-350(precisely)-350(re\003ects)-350(the)-350(editor)-350(state.)]TJ
+/F106 9.9626 Tf [-600(T)74(ransmission)-420(Integrity:)]TJ/F101 9.9626 Tf [-388(Ensures)-389(e)25(v)15(ents)-388(are)-388(transmitted)]TJ 10.059 -11.955 Td [(to)-350(the)-350(serv)15(er)-350(without)-350(data)-350(loss)-350(or)-350(corruption.)]TJ
+/F37 6.9738 Tf -10.059 -11.956 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(System)-252(Rob)20(ustness:)]TJ/F101 9.9626 Tf [-248(Operates)-248(reliably)-248(under)-248(realistic)-248(and)]TJ 10.059 -11.955 Td [(edge-case)-350(IDE)-350(usage)-350(patterns.)]TJ
+/F101 7.9701 Tf 352.003 657.534 Td [(T)93(ABLE)-350(II)]TJ -76.385 -8.966 Td [(V)]TJ/F101 6.3761 Tf [89(A)-62(L)-62(I)-62(D)-21(A)49(T)-61(I)-62(O)-62(N)]TJ/F101 7.9701 Tf [-299(M)]TJ/F101 6.3761 Tf [-63(E)-61(T)-62(R)-62(I)-62(C)-61(S)]TJ/F101 7.9701 Tf [-300(A)]TJ/F101 6.3761 Tf [-17(C)-62(R)-21(O)-62(S)-62(S)]TJ/F101 7.9701 Tf [-299(S)]TJ/F101 6.3761 Tf [-62(C)-62(E)-62(N)-28(A)-61(R)-62(I)-62(O)-62(S)]TJ/F101 7.9701 Tf [-299(S)]TJ/F101 6.3761 Tf [-63(U)-61(M)-62(M)-63(A)-61(R)3(Y)]TJ
+1 0 0 1 318.636 713.364 cm
+[]0 d 0 J 0.398 w 0 0 m 237.742 0 l S
+1 0 0 1 318.636 704.198 cm
+[]0 d 0 J 0.398 w 0 0 m 0 8.966 l S
+/F106 7.9701 Tf 324.613 706.888 Td [(Scenario)]TJ
+1 0 0 1 397.205 704.198 cm
+/F106 7.9701 Tf 403.183 706.888 Td [(Ev)10(ent)-375(T)74(ype\050s\051)]TJ
+1 0 0 1 475.775 704.198 cm
+/F106 7.9701 Tf 481.752 706.888 Td [(Pr)18(ecision)]TJ
+1 0 0 1 516.076 704.198 cm
+/F106 7.9701 Tf 522.054 706.888 Td [(Recall)]TJ
+1 0 0 1 556.378 704.198 cm
+1 0 0 1 318.636 703.999 cm
+1 0 0 1 318.636 694.833 cm
+/F101 7.9701 Tf 324.613 697.523 Td [(Insertion)-350(Accurac)15(y)]TJ
+1 0 0 1 397.205 694.833 cm
+/F101 7.9701 Tf 403.183 697.523 Td [(Insertion)]TJ
+1 0 0 1 475.775 694.833 cm
+/F101 7.9701 Tf 481.752 697.523 Td [(1.00)]TJ
+1 0 0 1 516.076 694.833 cm
+/F101 7.9701 Tf 522.054 697.523 Td [(1.00)]TJ
+1 0 0 1 556.378 694.833 cm
+1 0 0 1 318.636 694.634 cm
+1 0 0 1 318.636 685.468 cm
+/F101 7.9701 Tf 324.613 688.158 Td [(Deletion)-350(Detection)]TJ
+1 0 0 1 397.205 685.468 cm
+/F101 7.9701 Tf 403.183 688.158 Td [(Deletion)]TJ
+1 0 0 1 475.775 685.468 cm
+/F101 7.9701 Tf 481.752 688.158 Td [(1.00)]TJ
+1 0 0 1 516.076 685.468 cm
+/F101 7.9701 Tf 522.054 688.158 Td [(1.00)]TJ
+1 0 0 1 556.378 685.468 cm
+1 0 0 1 318.636 685.269 cm
+1 0 0 1 318.636 667.137 cm
+/F101 7.9701 Tf 324.613 678.793 Td [(Cop)10(y-P)15(aste)-904(Beha)20(v-)]TJ 0 -8.966 Td [(ior)]TJ
+1 0 0 1 397.205 667.137 cm
+/F101 7.9701 Tf 403.183 678.793 Td [(Cop)10(y)65(,)-350(P)15(aste)]TJ
+1 0 0 1 475.775 667.137 cm
+1 0 0 1 516.076 667.137 cm
+1 0 0 1 556.378 667.137 cm
+1 0 0 1 318.636 666.938 cm
+1 0 0 1 318.636 657.772 cm
+/F101 7.9701 Tf 324.613 660.462 Td [(F)15(ocus)-350(Switching)]TJ
+1 0 0 1 397.205 657.772 cm
+/F101 7.9701 Tf 403.183 660.462 Td [(F)15(ocus,)-350(Unfocus)]TJ
+1 0 0 1 475.775 657.772 cm
+/F101 7.9701 Tf 481.752 660.462 Td [(0.87)]TJ
+1 0 0 1 516.076 657.772 cm
+/F101 7.9701 Tf 522.054 660.462 Td [(1.00)]TJ
+1 0 0 1 556.378 657.772 cm
+1 0 0 1 318.636 657.573 cm
+1 0 0 1 318.636 639.441 cm
+/F101 7.9701 Tf 324.613 651.097 Td [(Back-and-F)15(orth)-486(Use)]TJ 0 -8.966 Td [(P)15(atterns)]TJ
+1 0 0 1 397.205 639.441 cm
+/F101 7.9701 Tf 403.183 651.097 Td [(Insertion,)-350(Deletion)]TJ
+1 0 0 1 475.775 639.441 cm
+/F101 7.9701 Tf 481.752 651.097 Td [(1.00)]TJ
+1 0 0 1 516.076 639.441 cm
+/F101 7.9701 Tf 522.054 651.097 Td [(1.00)]TJ
+1 0 0 1 556.378 639.441 cm
+1 0 0 1 318.636 639.242 cm
+1 0 0 1 318.636 612.143 cm
+/F101 7.9701 Tf 324.613 632.766 Td [(Multiple)-818(File)-817(Ses-)]TJ 0 -8.966 Td [(sions)]TJ
+1 0 0 1 397.205 612.143 cm
+/F101 7.9701 Tf 403.183 632.766 Td [(Start,)-2664(Insertion)]TJ 0 -8.966 Td [(\050across)-1776(tabs/\002le\051,)]TJ 0 -8.967 Td [(end)]TJ
+1 0 0 1 475.775 612.143 cm
+/F101 7.9701 Tf 481.752 632.766 Td [(1.00)]TJ
+1 0 0 1 516.076 612.143 cm
+/F101 7.9701 Tf 522.054 632.766 Td [(1.00)]TJ
+1 0 0 1 556.378 612.143 cm
+1 0 0 1 318.636 611.944 cm
+1 0 0 1 318.636 593.812 cm
+/F101 7.9701 Tf 324.613 605.468 Td [(Ev)15(ent)-548(Logging)-548(Un-)]TJ 0 -8.966 Td [(der)-350(Load)-350(\0501)-350(user\051)]TJ
+1 0 0 1 397.205 593.812 cm
+/F101 7.9701 Tf 403.183 605.468 Td [(All)-350(e)25(v)15(ents)]TJ
+1 0 0 1 475.775 593.812 cm
+/F101 7.9701 Tf 481.752 605.468 Td [(0.93)]TJ
+1 0 0 1 516.076 593.812 cm
+/F101 7.9701 Tf 522.054 605.468 Td [(1.00)]TJ
+1 0 0 1 556.378 593.812 cm
+1 0 0 1 318.636 593.613 cm
+1 0 0 1 318.636 575.481 cm
+/F101 7.9701 Tf 324.613 587.137 Td [(Concurrent)-350(Users)]TJ
+1 0 0 1 397.205 575.481 cm
+/F101 7.9701 Tf 403.183 587.137 Td [(All)-1005(e)25(v)15(ents)-1005(\050stress)]TJ 0 -8.966 Td [(test\051)]TJ
+1 0 0 1 475.775 575.481 cm
+/F101 7.9701 Tf 481.752 587.137 Td [(1.00)]TJ
+1 0 0 1 516.076 575.481 cm
+/F101 7.9701 Tf 522.054 587.137 Td [(1.00)]TJ
+1 0 0 1 556.378 575.481 cm
+1 0 0 1 318.636 575.282 cm
+/F101 9.9626 Tf 321.94 544.516 Td [(T)80(o)-610(v)15(erify)-611(these)-610(goals,)-611(we)-610(ran)-611(150)-610(trials)-610(with)-611(2)-610(users)]TJ -9.962 -11.955 Td [(simulating)-310(real)1(istic)-310(de)25(v)15(eloper)-310(w)10(ork\003o)25(ws.)-309(F)15(or)-310(each)-309(e)25(v)15(ent)-310(type,)]TJ 0 -11.955 Td [(we)-496(triggered)-495(interactions)-496(manually)-496(and)-495(check)10(ed)-496(serv)15(er)20(-side)]TJ 0 -11.955 Td [(logs)-350(for)-350(accurac)15(y)65(.)-350(Our)-350(v)25(alidation)-350(process)-350(used:)]TJ
+/F37 6.9738 Tf 9.962 -14.012 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(Exact)-586(Match)-586(V)100(eri\002cation:)]TJ/F101 9.9626 Tf [-531(F)15(or)-531(e)25(v)15(ent)-531(types)-531(in)40(v)20(olving)]TJ 10.06 -11.955 Td [(code)-419(changes)-419(\050e.g.,)-419(Insertion,)-419(Deletion,)-419(P)15(aste\051,)-419(we)-419(con-)]TJ 0 -11.955 Td [(\002rmed)-481(that)-482(the)-481(logged)]TJ/F104 9.9626 Tf [-482(Text)]TJ/F101 9.9626 Tf [-481(and)]TJ/F104 9.9626 Tf [-482(Line)]TJ/F101 9.9626 Tf [-481(\002elds)-481(e)15(xactly)]TJ 0 -11.955 Td [(matched)-276(the)-276(actual)-277(editor)-276(content)-276(at)-276(the)-277(time)-276(of)-276(the)-276(e)25(v)15(ent.)]TJ
+/F37 6.9738 Tf -10.06 -11.956 Td [(\017)]TJ
+/F106 9.9626 Tf [-600(T)18(imestamp)-729(V)92(alidati)1(o)-1(n)1(:)]TJ/F101 9.9626 Tf [-653(W)80(e)-653(ensured)-653(that)-653(all)-653(logged)]TJ 10.06 -11.955 Td [(e)25(v)15(ents)-327(re\003ected)-328(the)-327(correct)-328(temporal)-327(order)-328(by)-327(comparing)]TJ 0 -11.955 Td [(timestamps)-632(to)-633(e)15(xternally)-632(recorded)-633(w)10(all-clock)-632(timings)]TJ 0 -11.955 Td [(\050e.g.,)-350(from)-350(screen)-350(recordings\051.)]TJ -10.06 -14.012 Td [(Where)-451(applicable,)-450(we)-451(also)-450(v)25(alidated)-451(correct)-450(identi\002cation)]TJ -9.962 -11.955 Td [(of)-517(e)25(v)15(ent)-517(types)-517(\050e.g.,)-517(Cop)10(y)65(,)-518(F)15(ocus,)-517(Start\051)-517(and)-517(ensured)-517(the)15(y)]TJ 0 -11.955 Td [(appeared)-505(in)-505(the)-504(correct)-505(sequence.)-505(T)80(able)-505(II)-504(summarizes)-505(the)]TJ 0 -11.955 Td [(precision)-300(and)-300(recall)-300(metrics)-300(obtai)1(ned)-300(during)-300(these)-300(tests.)-300(These)]TJ 0 -11.955 Td [(results)-572(demonstrate)]TJ/F111 9.9626 Tf [-573(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-23(')55(s)-572(rob)20(ustness)-573(in)-572(capturing)]TJ 0 -11.955 Td [(\002ne-grained)-358(user)-358(beha)20(viors)-358(across)-358(a)-357(v)25(ariety)-358(of)-358(realistic)-358(usage)]TJ 0 -11.956 Td [(patterns.)]TJ/F111 9.9626 Tf 0 -18.936 Td [(B.)-500(Rob)20(ustness)-350(Under)-350(Diver)10(se)-350(Use)-350(Cases)]TJ/F101 9.9626 Tf 9.962 -15.199 Td [(W)80(e)-627(also)-626(v)25(alidated)-627(beha)20(vior)-626(under)-627(more)-627(realistic)-626(usage)]TJ -9.962 -11.955 Td [(scenarios)-350(such)-350(as:)]TJ
+/F106 9.9626 Tf [-600(Rapid)-428(Back-and-F)25(orth)-428(Use)-428(P)10(atter)15(ns:)]TJ/F101 9.9626 Tf [-395(Simulated)-395(high-)]TJ 10.06 -11.955 Td [(speed)-350(editing)-350(and)-350(undo-redo)-350(operations.)]TJ
+/F106 9.9626 Tf [-600(Multi-line)-515(Suggestion)-515(Acceptance:)]TJ/F101 9.9626 Tf [-470(Accepted)-470(multiple)]TJ 10.06 -11.955 Td [(lines)-357(from)-356(code)-357(suggestions)-356(to)-357(v)25(alidate)-357(correct)-356(grouping)]TJ 0 -11.956 Td [(and)-350(e)25(v)15(ent)-350(generation)-350(\050part)-350(of)-350(insertion)-350(v)25(alidation\051.)]TJ
+/F106 9.9626 Tf [-600(Multiple)-306(File)-307(Sessions:)]TJ/F101 9.9626 Tf [-293(Utilized)-293(multiple)-293(\002les)-293(in)-293(parallel)]TJ 10.06 -11.955 Td [(to)-350(test)-350(session)-350(consistenc)15(y)-350(and)-350(\002le-scoped)-350(logging.)]TJ
+/F106 9.9626 Tf [-600(Concurr)18(ent)-414(Users:)]TJ/F101 9.9626 Tf [-383(Ran)-383(parallel)-383(sessions)-383(to)-383(ensure)-383(iso-)]TJ 10.06 -11.955 Td [(lated)-350(logging)-350(and)-350(user)-350(separation)-350(with)-350(users.)]TJ/F111 9.9626 Tf -20.022 -18.937 Td [(C.)-500(Summary)-350(of)-350(F)45(indings)]TJ/F101 9.9626 Tf 9.962 -15.199 Td [(Across)-434(all)-434(scenarios,)-434(on)-434(a)20(v)15(erage,)]TJ/F111 9.9626 Tf [-434(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-457(accurately)]TJ -9.962 -11.955 Td [(detected)-617(and)-616(logged)-617(user)-617(interactions)-617(in)-616(accordance)-617(with)]TJ 0 -11.955 Td [(the)-450(speci\002cation)-450(in)-450(T)80(able)-450(I.)-450(Captured)-450(data)-450(w)10(as)-450(successfully)]TJ 0 -11.955 Td [(transmitted)-438(to)-439(the)-438(serv)15(er)40(,)-439(and)-438(timestamps)-438(and)-439(content)-438(\002elds)]TJ 0 -11.956 Td [(aligned)-467(with)-467(observ)15(ed)-467(beha)20(vior)-467(in)-466(the)-467(IDE.)-467(This)-467(v)25(alidation)]TJ 0 -11.955 Td [(con\002rms)-452(that)]TJ/F111 9.9626 Tf [-452(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-476(reli)1(ably)-453(captures)-452(ra)15(w)-452(beha)20(vioral)]TJ
+/F101 9.9626 Tf 48.964 733.09 Td [(data)-682(necessary)-682(for)-682(do)25(wnstream)-681(analyses,)-682(without)-682(relying)]TJ 0 -11.956 Td [(on)-486(assumptions)-486(about)-486(speci\002c)-487(analytics)-486(w)10(ork\003o)25(ws)-486(or)-486(post-)]TJ 0 -11.955 Td [(processing)-350(interpretations.)]TJ 7.658 -18.346 Td [(V)-50(I)-50(.)-550(E)]TJ/F101 7.9701 Tf [-62(M)-63(P)-61(I)-62(R)-62(I)-62(C)-62(A)-61(L)]TJ/F101 9.9626 Tf [-300(U)]TJ/F101 7.9701 Tf [-62(S)-61(E)]TJ/F101 9.9626 Tf [-300(C)]TJ/F101 7.9701 Tf [-62(A)-62(S)-61(E)]TJ/F101 9.9626 Tf [-299(E)]TJ/F101 7.9701 Tf [-63(X)-62(A)-61(M)-63(P)-61(L)-62(E)]TJ/F101 9.9626 Tf [-49(:)-300(I)]TJ/F101 7.9701 Tf [-62(D)-62(E)-62(N)-61(T)-62(I)-62(F)-61(Y)-62(I)-62(N)-62(G)]TJ/F101 9.9626 Tf [-299(A)-50(I)]TJ 77.981 -11.956 Td [(G)]TJ/F101 7.9701 Tf [-63(E)-61(N)-62(E)-61(R)-62(A)50(T)-62(E)-61(D)]TJ/F101 9.9626 Tf [-300(C)]TJ/F101 7.9701 Tf [-62(O)-62(D)-62(E)]TJ
+1 0 0 1 48.964 665.35 cm
+[]0 d 0 J 0.797 w 0 0 m 251.059 0 l S
+/F106 9.9626 Tf 48.964 656.095 Td [(Algorithm)-371(1)]TJ/F101 9.9626 Tf [-347(Algorithm)-347(for)-347(Cate)15(gorizing)-347(Coding)-347(Interactions)]TJ
+1 0 0 1 48.964 651.747 cm
+[]0 d 0 J 0.398 w 0 0 m 251.059 0 l S
+/F106 7.9701 Tf 48.964 644.099 Td [(Input:)]TJ
+/F111 7.9701 Tf [-350(Code W)92(atc)15(her)]TJ/F101 7.9701 Tf [-373(logs)-350(\050JSON\051,)-350(Final)-350(submitted)-350(code)-350(\050te)15(xt)-350(\002le\051)]TJ
+/F106 7.9701 Tf 0 -8.966 Td [(Output:)]TJ
+/F101 7.9701 Tf [-350(Line-by-line)-350(labels:)]TJ/F111 7.9701 Tf [-350(AI-Gener)15(ated)]TJ/F101 7.9701 Tf [(,)]TJ/F111 7.9701 Tf [-350(AI-Modi\002ed)]TJ/F101 7.9701 Tf [(,)-350(or)]TJ/F111 7.9701 Tf [-350(User)20(-Written)]TJ/F106 7.9701 Tf 0 -12.553 Td [(Step)-375(1:)-375(Load)-375(and)-375(Pr)18(epr)18(ocess)-375(Data)]TJ/F101 7.9701 Tf 4.981 -8.966 Td [(Load)-370(the)-370(JSON)-370(\002le)-370(and)-371(e)15(xtract)-370(historical)-370(code)-370(lines.)-1018(Read)-370(the)-370(\002nal)-370(code)]TJ 0 -8.967 Td [(\002le)-350(and)-350(split)-350(it)-350(into)-350(indi)25(vidual)-350(lines,)-350(normalize,)-350(and)-350(strip)-350(whitespace.)]TJ/F106 7.9701 Tf -4.981 -12.553 Td [(Step)-375(2:)-375(Compar)18(e)-375(Lines)-375(and)-375(Compute)-375(Similarity)]TJ 4.981 -8.966 Td [(f)25(or)18(each)]TJ/F111 7.9701 Tf [-350(line)]TJ/F84 7.9701 Tf [-350(L)]TJ/F96 5.9776 Tf 48.622 -1.406 Td [(f)]TJ/F111 7.9701 Tf 7.564 1.406 Td [(in)-350(\002nal)-350(code)]TJ/F106 7.9701 Tf [-350(do)]TJ
+1 0 0 1 54.144 469.713 cm
+[]0 d 0 J 0.398 w 0 0 m 0 110.726 l S
+/F106 7.9701 Tf 64.306 574.162 Td [(f)25(or)18(each)]TJ/F111 7.9701 Tf [-350(line)]TJ/F84 7.9701 Tf [-350(L)]TJ/F96 5.9776 Tf 48.622 -1.406 Td [(h)]TJ/F111 7.9701 Tf 7.626 1.406 Td [(in)-350(historical)-350(data)]TJ/F106 7.9701 Tf [-350(do)]TJ
+1 0 0 1 69.487 562.527 cm
+[]0 d 0 J 0.398 w 0 0 m 0 8.944 l S
+/F101 7.9701 Tf 79.649 565.494 Td [(Compute)-350(fuzzy)-350(similarity)-350(score)]TJ/F84 7.9701 Tf [-350(S)]TJ/F82 7.9701 Tf [-56(\050)]TJ/F84 7.9701 Tf [(L)]TJ/F96 5.9776 Tf 120.107 -1.406 Td [(f)]TJ/F84 7.9701 Tf 4.774 1.406 Td [(;)-177(L)]TJ/F96 5.9776 Tf 9.523 -1.406 Td [(h)]TJ/F82 7.9701 Tf 4.836 1.406 Td [(\051)]TJ
+1 0 0 1 69.686 562.727 cm
+[]0 d 0 J 0.398 w 0 0 m 3.985 0 l S
+/F101 7.9701 Tf 64.306 553.495 Td [(Let)]TJ/F84 7.9701 Tf [-350(L)]TJ/F101 5.9776 Tf 19.173 -1.332 Td [(best)]TJ/F101 7.9701 Tf 12.917 1.332 Td [(be)-350(the)-350(historical)-350(line)-350(with)-350(highest)-350(score)]TJ/F106 7.9701 Tf -32.09 -12.553 Td [(Step)-375(3:)-375(Label)-375(Line)-375(Based)-375(on)-375(Similarity)-375(Scor)18(e)]TJ 4.982 -8.967 Td [(if)]TJ/F84 7.9701 Tf [-350(S)]TJ/F82 7.9701 Tf [-56(\050)]TJ/F84 7.9701 Tf [(L)]TJ/F96 5.9776 Tf 22.307 -1.405 Td [(f)]TJ/F84 7.9701 Tf 4.774 1.405 Td [(;)-177(L)]TJ/F111 5.9776 Tf 9.522 -1.346 Td [(best)]TJ/F82 7.9701 Tf 10.128 1.346 Td [(\051)]TJ/F86 7.9701 Tf [-295(\025)]TJ/F82 7.9701 Tf [-295(95)]TJ/F106 7.9701 Tf [-350(then)]TJ
+1 0 0 1 69.487 521.262 cm
+[]0 d 0 J 0.398 w 0 0 m 0 8.024 l S
+/F101 7.9701 Tf 79.649 523.83 Td [(Label)]TJ/F84 7.9701 Tf [-350(L)]TJ/F96 5.9776 Tf 26.696 -1.406 Td [(f)]TJ/F101 7.9701 Tf 7.564 1.406 Td [(as)]TJ/F111 7.9701 Tf [-350(AI-Gener)15(ated)]TJ/F106 7.9701 Tf -49.603 -8.966 Td [(else)]TJ
+1 0 0 1 69.487 473.698 cm
+[]0 d 0 J 0.398 w 0 0 m 0 38.476 l S
+/F106 7.9701 Tf 79.649 505.897 Td [(if)]TJ/F82 7.9701 Tf [-350(80)]TJ/F86 7.9701 Tf [-295(\024)]TJ/F84 7.9701 Tf [-295(S)]TJ/F82 7.9701 Tf [-56(\050)]TJ/F84 7.9701 Tf [(L)]TJ/F96 5.9776 Tf 42.067 -1.406 Td [(f)]TJ/F84 7.9701 Tf 4.773 1.406 Td [(;)-177(L)]TJ/F111 5.9776 Tf 9.523 -1.346 Td [(best)]TJ/F82 7.9701 Tf 10.128 1.346 Td [(\051)]TJ/F84 7.9701 Tf [-295(<)]TJ/F82 7.9701 Tf [-295(95)]TJ/F106 7.9701 Tf [-350(then)]TJ
+1 0 0 1 84.829 495.184 cm
+/F101 7.9701 Tf 94.991 497.752 Td [(Label)]TJ/F84 7.9701 Tf [-350(L)]TJ/F96 5.9776 Tf 26.697 -1.406 Td [(f)]TJ/F101 7.9701 Tf 7.563 1.406 Td [(as)]TJ/F111 7.9701 Tf [-350(AI-Modi\002ed)]TJ/F106 7.9701 Tf -49.602 -8.967 Td [(else)]TJ
+1 0 0 1 84.829 477.683 cm
+[]0 d 0 J 0.398 w 0 0 m 0 8.413 l S
+/F101 7.9701 Tf 94.991 480.649 Td [(Label)]TJ/F84 7.9701 Tf [-350(L)]TJ/F96 5.9776 Tf 26.697 -1.406 Td [(f)]TJ/F101 7.9701 Tf 7.563 1.406 Td [(as)]TJ/F111 7.9701 Tf [-350(User)20(-Written)]TJ
+1 0 0 1 85.029 477.882 cm
+1 0 0 1 69.686 473.897 cm
+1 0 0 1 54.344 469.912 cm
+/F106 7.9701 Tf 48.964 457.048 Td [(Step)-375(4:)-375(Sa)25(v)10(e)-375(Output)]TJ/F101 7.9701 Tf 4.981 -8.966 Td [(Store)-350(labeled)-350(lines)-350(into)-350(a)-350(structured)-350(JSON)-350(output)-350(\002le)]TJ
+1 0 0 1 48.964 444.164 cm
+/F101 9.9626 Tf 58.927 422.2 Td [(The)]TJ/F111 9.9626 Tf [-478(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-501(tool)-478(can)-479(enable)-478(researchers)-478(to)-478(analyze)]TJ -9.963 -11.955 Td [(the)-317(authorship)-318(of)-317(code)-317(submissions)-317(by)-318(linking)-317(k)10(e)15(ystrok)10(e-le)25(v)15(el)]TJ 0 -11.956 Td [(interaction)-469(data)-470(wi)1(th)-470(the)-469(\002nal)-469(program)-470(output.)-469(T)80(o)-469(illustrate)]TJ 0 -11.955 Td [(this,)-312(we)-312(implemented)-312(a)-312(post-processing)-312(scr)1(ipt)-312(to)-312(be)-312(run)-312(in)-312(the)]TJ 0 -11.955 Td [(serv)15(er)-250(side,)-250(that)-250(determines)-250(whether)-250(each)-249(line)-250(of)-250(code)-250(in)-250(a)-250(\002nal)]TJ 0 -11.955 Td [(code)-290(submission)-291(w)10(as)-290(generated)-291(by)-290(a)-291(CGT)74(,)-290(CGT)-291(generated)-290(b)20(ut)]TJ 0 -11.955 Td [(modi\002ed)-496(by)-497(the)-496(user)40(,)-497(or)-496(entirely)-496(written)-497(by)-496(the)-497(user)55(.)-496(This)]TJ 0 -11.955 Td [(classi\002cation)-476(process)-476(be)15(gins)-476(with)]TJ/F111 9.9626 Tf [-476(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-23(')55(s)-476(JSON)-476(log)]TJ 0 -11.956 Td [(\002les,)-301(which)-301(record)-301(the)-301(code)-301(inserted)-301(from)-301(the)-301(CGT)-301(during)-301(the)]TJ 0 -11.955 Td [(programming)-473(session.)-473(The)-473(\002nal)-473(submitted)-473(code)-473(\002le)-473(is)-473(then)]TJ 0 -11.955 Td [(compared)-383(to)-382(the)-383(historical)-383(logs)-382(\050i.e.,)-383(data)-382(from)]TJ/F111 9.9626 Tf [-383(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf 0 -11.955 Td [(logs\051)-300(using)-301(a)-300(fuzzy)-300(string)-301(matching)-300(algorithm)-300(\050described)-301(in)-300(1\051)]TJ 0 -11.955 Td [(that)-390(computes)-391(similarity)-390(scores)-390(between)-391(corresponding)-390(lines.)]TJ 0 -11.956 Td [(Based)-330(on)-330(these)-330(scores,)-330(the)-330(script)-330(labels)-330(lines)-330(as)]TJ/F111 9.9626 Tf [-330(AI-Gener)15(ated)]TJ/F101 9.9626 Tf 0 -11.955 Td [(\050score)]TJ/F38 9.9626 Tf [-535(\025)]TJ/F32 9.9626 Tf [-621(95)]TJ/F101 9.9626 Tf [(\051,)]TJ/F111 9.9626 Tf [-535(AI-Modi\002ed)]TJ/F101 9.9626 Tf [-562(\050score)-535(between)-536(80)-535(and)-535(94\051,)-535(or)]TJ/F111 9.9626 Tf 0 -11.955 Td [(User)20(-Written)]TJ/F101 9.9626 Tf [-436(\050score)]TJ/F35 9.9626 Tf [-437(<)]TJ/F32 9.9626 Tf [-438(80)]TJ/F101 9.9626 Tf [(\051.)-436(This)-437(l)1(abeling)-437(allo)25(ws)-436(researchers)]TJ 0 -11.955 Td [(to)-410(quantify)-410(the)-410(e)15(xtent)-411(of)-410(AI)-410(assistance,)-410(identify)-410(instances)-410(of)]TJ 0 -11.955 Td [(user)-539(eng)5(agement)-539(or)-539(editing,)-539(and)-539(e)25(v)25(aluate)-539(ho)25(w)-539(students)-539(or)]TJ 0 -11.955 Td [(de)25(v)15(elopers)-425(interact)-426(with)-425(generati)25(v)15(e)-426(coding)-425(tools.)-426(The)-425(output)]TJ 0 -11.956 Td [(can)-408(be)-409(further)-408(v)25(alidated)-408(using)-409(precision,)-408(and)-408(recall,)-409(and)-408(F1-)]TJ 0 -11.955 Td [(score)-439(metrics)-438(ag)5(ainst)-439(manually)-438(annotated)-439(ground)-439(trut)1(h)-439(data.)]TJ 0 -11.955 Td [(The)-253(methodology)-254(is)-253(reproducible,)-253(and)-254(adaptable)-253(across)-253(di)25(v)15(erse)]TJ 0 -11.955 Td [(datasets)-350(of)-350(coding)-350(acti)25(vity)65(.)]TJ 9.963 -11.9 Td [(The)-297(results)-298(on)-298(thre)1(e)-298(de)25(v)15(elopers)-298(completing)-297(easy)-298(tasks)-297(sho)25(w)]TJ -9.963 -11.955 Td [(on)-562(a)20(v)15(erage,)-562(68%)-561(of)-562(the)-562(code)-562(written)-562(by)-561(participants)-562(w)10(as)]TJ 0 -11.955 Td [(directly)-449(generated)-449(by)-449(an)-450(AI)-449(tool,)-449(7%)-449(w)10(as)-449(AI-generated)-449(b)20(ut)]TJ 0 -11.955 Td [(modi\002ed)-339(by)-339(the)-339(user)40(,)-339(and)-340(25%)-339(w)10(as)-339(entirely)-339(user)20(-written.)-339(The)]TJ 0 -11.955 Td [(classi\002cation)-552(algorithm)-551(demonstrated)-552(high)-551(precision)-552(\05077%\051)]TJ 0 -11.956 Td [(b)20(ut)-459(moderate)-458(recall)-459(\05041.5%\051.)-459(These)-458(results)-459(suggest)-458(that)-459(our)]TJ 0 -11.955 Td [(use)-527(of)]TJ/F111 9.9626 Tf [-528(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-550(data)-527(pro)15(vides)-528(a)-527(promising)-527(foundation)]TJ
+263.014 657.534 Td [(for)-314(reliably)-314(distinguishing)-314(between)-313(AI-)-314(and)-314(user)20(-written)-314(code,)]TJ 0 -11.955 Td [(though)-233(further)-233(impro)15(v)15(ements)-233(are)-232(needed)-233(to)-233(enhance)-233(sensiti)25(vity)65(.)]TJ 89.604 -19.592 Td [(V)-50(I)-50(I)-50(.)-550(U)]TJ/F101 7.9701 Tf [-63(S)-61(E)]TJ/F101 9.9626 Tf [-299(C)]TJ/F101 7.9701 Tf [-63(A)-61(S)-62(E)-61(S)]TJ/F101 9.9626 Tf -79.642 -15.737 Td [(This)-249(section)-250(presents)-249(a)-250(set)-249(of)-250(use)-249(cases)-250(in)-249(which)-250(we)-249(en)40(vision)]TJ/F111 9.9626 Tf -9.962 -11.955 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-373(being)-350(used.)]TJ/F106 9.9626 Tf 9.962 -12.062 Td [(Educational)-354(F)25(eedback)-354(and)-354(Assessment:)]TJ/F101 9.9626 Tf [-333(In)-332(academic)-333(set-)]TJ -9.962 -11.956 Td [(tings)-439(instructors)-440(can)-439(use)-439(the)-440(data)-439(from)]TJ/F111 9.9626 Tf [-439(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-463(to)-439(un-)]TJ 0 -11.955 Td [(derstand)-383(ho)25(w)-383(students)-384(approach)-383(assignments)-383(be)15(yond)-383(grading)]TJ 0 -11.955 Td [(\002nal)-442(code)-441(submissions.)]TJ/F111 9.9626 Tf [-442(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-465(data)-442(can)-441(help)-442(identify)]TJ 0 -11.955 Td [(when)-424(students)-424(o)15(v)15(erly)-424(on)-423(AI-generated)-424(completions)-424(or)-424(cop)10(y-)]TJ 0 -11.955 Td [(paste)-641(code)-641(without)-642(meaningful)-641(eng)5(agement,)-641(supporting)-641(a)]TJ 0 -11.955 Td [(better)-400(assessment)-400(of)-401(student)-400(ef)25(fort)-400(and)-401(understanding.)-400(It)-400(can)]TJ 0 -11.956 Td [(also)-305(inform)-305(curriculum)-305(re\002nement)-304(by)-305(re)25(v)15(ealing)-305(recurring)-305(pain)]TJ 0 -11.955 Td [(points)-350(across)-350(peers.)]TJ/F106 9.9626 Tf 9.962 -12.062 Td [(Resear)18(ch)-392(on)-392(Pr)18(ogramming)-391(Beha)25(viour:)]TJ/F111 9.9626 Tf [-365(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-387(of-)]TJ -9.962 -11.955 Td [(fers)-485(researchers)-484(a)-485(rob)20(ust)-485(pl)1(atform)-485(for)-485(studying)-484(ho)25(w)-485(no)15(vice)]TJ 0 -11.956 Td [(and)-330(e)15(xpert)-329(programmers)-330(interact)-329(with)-330(code,)-330(IDEs,)-329(and)-330(CGTs.)]TJ 0 -11.955 Td [(It)-324(enables)-325(the)-324(collection)-325(of)-324(rich)-325(temporal)-324(and)-325(beha)20(vioral)-324(data,)]TJ 0 -11.955 Td [(allo)25(wing)-341(for)-342(ana)1(lyses)-342(of)-341(strate)15(gies)-341(such)-342(as)-341(incremental)-341(de)25(v)15(el-)]TJ 0 -11.955 Td [(opment,)-384(test-dri)25(v)15(en)-383(coding,)-384(or)-383(\050o)15(v)15(er)20(-\051reliance)-384(on)-384(AI)-383(comple-)]TJ 0 -11.955 Td [(tions.)-367(Researchers)-366(can)-367(conduct)-366(controlled)-367(studies)-366(to)-367(compare)]TJ 0 -11.955 Td [(coding)-303(beha)20(viors)-303(across)-304(tools,)-303(en)40(vironments,)-303(or)-303(demographics)]TJ 0 -11.956 Td [(\050e.g.,)-262(nati)25(v)15(e)-263(vs.)-263(non-nati)26(v)14(e)-262(English)-263(speak)10(ers,)-262(gender)-263(groups\051)-262(to)]TJ 0 -11.955 Td [(assess)-372(ho)25(w)-372(these)-372(f)10(actors)-371(in\003uence)-372(learning)-372(and)-372(performance.)]TJ 0 -11.955 Td [(Such)-319(data)-319(is)-318(critical)-319(for)-319(understanding)-319(equity)-319(in)-318(CS)-319(education)]TJ 0 -11.955 Td [(and)-350(the)-350(role)-350(of)-350(AI)-350(in)-350(shaping)-350(dif)25(ferent)-350(learners')-350(e)15(xperiences.)]TJ/F106 9.9626 Tf 9.962 -12.063 Td [(CGT)-403(Ev)10(aluation:)]TJ/F111 9.9626 Tf [-373(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-397(can)-374(be)-373(used)-374(to)-374(ass)1(ess)-374(the)]TJ -9.962 -11.955 Td [(utility)65(,)-373(limitations,)-374(and)-373(impacts)-373(of)-374(CGTs)-373(on)-374(user)-373(interactions)]TJ 0 -11.955 Td [(and)-501(outcomes.)-501(By)-500(logging)-501(all)-501(interactions)-501(with)-500(these)-501(tools)]TJ 0 -11.955 Td [(such)-342(as)-342(when)-342(completions)-342(are)-342(accepted)-342(or)-342(edited,)-342(researchers)]TJ 0 -11.955 Td [(can)-548(better)-549(e)15(xplore)-549(wher)1(e)-549(CGTs)-549(are)-548(helpful,)-549(confusing,)-548(or)]TJ 0 -11.956 Td [(misused.)-313(These)-314(insights)-313(can)-314(inform)-314(re\002nements)-313(to)-314(AI)-313(sugges-)]TJ 0 -11.955 Td [(tion)-338(engines,)-337(particularly)-338(in)-338(ho)25(w)-337(suggestions)-338(are)-337(presented)-338(or)]TJ 0 -11.955 Td [(triggered.)]TJ/F111 9.9626 Tf [-274(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-297(data)-274(can)-274(also)-274(be)-274(used)-274(for)-274(retrospecti)25(v)15(e)]TJ 0 -11.955 Td [(attrib)20(ution)-385(of)-385(which)-385(code)-385(se)15(gments)-385(were)-385(lik)10(ely)-385(AI-generated)]TJ 0 -11.955 Td [(v)15(ersus)-464(hand-written,)-463(helping)-464(to)-464(disentangle)-464(human)-463(and)-464(ma-)]TJ 0 -11.955 Td [(chine)-350(contrib)20(utions)-350(in)-350(collaborati)25(v)15(e)-350(de)25(v)15(elopment.)]TJ/F106 9.9626 Tf 9.962 -12.063 Td [(Industry)-338(A)25(pplications:)]TJ/F101 9.9626 Tf [-319(De)25(v)15(elopment)-319(teams)-319(can)-319(use)]TJ/F111 9.9626 Tf [-319(Code-)]TJ -9.962 -11.955 Td [(W)92(atc)15(her)]TJ/F101 9.9626 Tf [-559(data)-536(to)-536(e)25(v)25(aluate)-536(producti)25(vity)-536(based)-536(on)-536(interaction)]TJ 0 -11.955 Td [(richness,)-426(and)-426(task-switching)-426(patterns.)-425(This)-426(can)-426(help)-426(identify)]TJ 0 -11.955 Td [(block)10(ers,)-435(impro)15(v)15(e)-434(tooling,)-435(or)-434(streamline)-435(w)10(ork\003o)25(ws.)-434(F)15(or)-435(on-)]TJ 0 -11.956 Td [(boarding,)]TJ/F111 9.9626 Tf [-540(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-562(allo)25(ws)-540(teams)-540(to)-540(monitor)-539(ho)25(w)-540(ne)25(w)]TJ 0 -11.955 Td [(de)25(v)15(elopers)-519(learn)-520(internal)-519(systems)-519(and)-519(identify)-520(areas)-519(where)]TJ 0 -11.955 Td [(additional)-397(support)-397(is)-397(needed.)-397(Engineering)-397(leads)-397(can)-397(also)-397(use)]TJ/F111 9.9626 Tf 0 -11.955 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-454(to)-430(e)25(v)25(aluate)-431(the)-430(adoption)-431(and)-431(real-w)10(orld)-430(utility)]TJ 0 -11.955 Td [(of)-511(ne)25(w)-511(IDE)-511(features)-511(or)-512(plugins,)-511(identifying)-511(friction)-511(points)]TJ 0 -11.955 Td [(or)-418(unused)-417(capabilities.)-418(In)-417(re)15(gulated)-418(industries)-417(or)-418(high-stak)10(es)]TJ 0 -11.956 Td [(collaborations,)]TJ/F111 9.9626 Tf [-495(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-519(logs)-495(may)-496(serv)15(e)-496(as)-495(pro)15(v)15(enance)]TJ 0 -11.955 Td [(data)-411(for)-411(audit)-411(trails,)-411(partic)1(u)-1(l)1(arly)-411(when)-411(code)-411(authorship)-411(must)]TJ 0 -11.955 Td [(be)-350(clari\002ed.)]TJ/F106 9.9626 Tf 9.962 -12.062 Td [(Ethics,)-557(F)25(air)15(ness,)-558(and)-557(AI)-558(Accountability:)]TJ/F111 9.9626 Tf [-506(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf -9.962 -11.956 Td [(contrib)20(utes)-492(to)-493(responsible)-492(AI)-493(practices)-492(by)-493(enhancing)-492(trans-)]TJ 0 -11.955 Td [(parenc)15(y)-552(and)-552(trace)1(ability)-552(in)-552(code)-552(authored)-552(with)-551(CGTs.)-552(As)]TJ 0 -11.955 Td [(AI-generated)-570(code)-571(becomes)-571(increas)1(ingly)-571(pre)25(v)25(alent)-571(in)-570(both)]TJ 0 -11.955 Td [(educational)-560(and)-560(industrial)-560(conte)15(xts,)-560(distinguishing)-560(between)]TJ
+/F101 9.9626 Tf 48.964 733.09 Td [(human)-394(and)-394(machine)-394(contrib)20(utions)-394(is)-393(crucial)-394(for)-394(f)10(air)-394(grading,)]TJ 0 -11.956 Td [(authorship)-349(attrib)20(ution,)-350(and)-349(intellectual)-349(property)-349(claims.)-350(It)-349(can)]TJ 0 -11.955 Td [(also)-385(help)-385(identify)-385(potential)-385(biases)-384(in)-385(CGTs)-385(by)-385(re)25(v)15(ealing)-385(dis-)]TJ 0 -11.955 Td [(parities)-380(in)-380(suggestion)-380(acceptance)-381(or)-380(ef)25(fecti)25(v)15(eness)-380(across)-380(user)]TJ 0 -11.955 Td [(groups.)]TJ/F111 9.9626 Tf [-491(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-514(empo)25(wers)-491(educators,)-491(researchers,)-491(and)]TJ 0 -11.955 Td [(or)18(g)5(anizations)-236(t)1(o)-236(promote)-236(f)10(airness,)-235(accountability)65(,)-236(and)-235(informed)]TJ 0 -11.955 Td [(decision-making)-350(in)-350(AI-assisted)-350(de)25(v)15(elopment.)]TJ/F106 9.9626 Tf 9.963 -11.746 Td [(IDE)-509(P)20(ers)1(onalization)-509(and)-509(Smart)-509(Inter)10(v)10(enti)1(ons:)]TJ/F101 9.9626 Tf [-465(Finally)65(,)]TJ/F111 9.9626 Tf -9.963 -11.956 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-281(lays)-258(the)-258(groundw)10(ork)-258(for)-258(intelligent,)-258(personalized)]TJ 0 -11.955 Td [(IDEs.)-273(Real-time)-274(data)-273(on)-273(user)-274(interacti)1(o)-1(n)-273(can)-273(be)-273(used)-274(to)-273(trigger)]TJ 0 -11.955 Td [(conte)15(xt-sensiti)25(v)15(e)-367(i)1(n)-1(t)1(erv)15(entions\227such)-367(as)-367(hints,)-366(documentation)]TJ 0 -11.955 Td [(links,)-367(or)-368(deb)20(ugging)-367(suggestions)-368(such)-367(as)-368(when)-367(a)-368(user)-367(appears)]TJ 0 -11.955 Td [(to)-466(be)-466(struggling.)-467(Ov)15(er)-466(time,)-466(this)-466(data)-466(can)-467(also)-466(inform)-466(IDE)]TJ 0 -11.955 Td [(adaptations)-323(that)-322(suggest)-323(shortcuts,)-322(identify)-323(common)-323(e)1(rrors,)-323(or)]TJ 0 -11.956 Td [(recommend)-388(tools)-389(tailored)-388(to)-388(indi)25(vidual)-389(de)25(v)15(eloper)-388(w)10(ork\003o)25(ws.)]TJ 0 -11.955 Td [(By)-237(supporting)-238(these)-237(smart,)-238(adapti)25(v)15(e)-237(features,)]TJ/F111 9.9626 Tf [-238(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-260(can)]TJ 0 -11.955 Td [(transform)-266(the)-266(static)-266(IDE)-266(into)-267(a)-266(more)-266(responsi)25(v)15(e)-266(and)-266(supporti)25(v)15(e)]TJ 0 -11.955 Td [(learning)-350(and)-350(de)25(v)15(elopment)-350(en)40(vironment.)]TJ 84.04 -17.425 Td [(V)-50(I)-50(I)-50(I)-50(.)-550(L)]TJ/F101 7.9701 Tf [-63(I)-62(M)-62(I)-62(T)31(A)50(T)-62(I)-62(O)-61(N)-62(S)]TJ/F111 9.9626 Tf -74.077 -14.884 Td [(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [-288(may)-264(not)-265(w)10(ork)-265(as)-264(e)15(xpected)-265(with)-264(dif)25(ferent)-265(IDEs)]TJ -9.963 -11.955 Td [(or)-336(CGTs,)-335(and)-336(does)-335(require)-336(a)-336(serv)15(er)-335(for)-336(the)-335(user)-336(to)-336(connect)-335(to)]TJ 0 -11.955 Td [(the)-286(tool)-285(so)-286(that)-286(the)-285(data)-286(is)-286(uploaded)-285(in)-286(real-time.)-285(Ho)25(we)25(v)15(er)40(,)-286(the)]TJ 0 -11.955 Td [(tool)-389(can)-388(be)-389(setup)-388(to)-389(run)-389(on)-388(a)-389(local)-388(serv)15(er)-389(or)-389(locally)-388(without)]TJ 0 -11.956 Td [(a)-370(serv)15(er)-370(upload.)-370(W)80(eb-inserted)-370(code)-369(logs)-370(as)-370(unfocus)-370(and)-370(then)]TJ 0 -11.955 Td [(insertion)-252(not)-252(paste,)-253(hinting)-252(it')55(s)-252(not)-252(AI,)-253(b)20(ut)-252(remains)-252(error)20(-prone.)]TJ 0 -11.955 Td [(The)-333(tool)-333(intentionally)-332(does)-333(not)-333(capture)-333(te)15(xt)-333(that)-333(is)-332(not)-333(part)-333(of)]TJ 0 -11.955 Td [(the)-362(coding)-362(language)-363(of)-362(the)-362(\002le.)-362(F)15(or)-362(e)15(xample)-363(if)-362(a)-362(user)-362(inserts)]TJ 0 -11.955 Td [(te)15(xt)-383(that)-384(is)-383(not)-383(considered)-384(code,)-383(or)-384(a)-383(comment,)-383(the)-384(tool)-383(will)]TJ 0 -11.955 Td [(not)-318(capture)-318(this)-318(as)-318(to)-318(a)20(v)19(oi)1(d)-319(irrele)25(v)25(ant)-318(data.)-318(This)-318(can)-318(mak)10(e)-318(the)]TJ 0 -11.956 Td [(plugin)-350(data)-350(less)-350(useful)-350(for)-350(those)-350(interested)-350(in)-350(such)-350(data.)]TJ 87.233 -17.424 Td [(I)-50(X)-50(.)-550(C)]TJ/F101 7.9701 Tf [-63(O)-61(N)-62(C)-62(L)-61(U)-62(S)-61(I)-62(O)-62(N)]TJ/F101 9.9626 Tf -77.27 -14.884 Td [(W)80(e)-377(presented)]TJ/F111 9.9626 Tf [-378(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf [(,)-377(a)-377(lightweight)-377(plugin)-378(that)-377(cap-)]TJ -9.963 -11.956 Td [(tures)-267(coding)-266(interactions)-267(in)-266(the)-267(presence)-266(of)-267(CGTs.)-267(Our)-266(empiri-)]TJ 0 -11.955 Td [(cal)-287(us)1(e)-287(case)-287(sho)25(ws)-286(ho)25(w)-287(this)-286(data)-287(supports)-286(classi\002cation)-287(of)-286(AI-)]TJ 0 -11.955 Td [(generated,)-417(AI-modi\002ed,)-416(and)-417(user)20(-written)-416(code.)]TJ/F111 9.9626 Tf [-417(Code W)92(atc)15(her)]TJ/F101 9.9626 Tf 0 -11.955 Td [(of)25(fers)-543(a)-542(practical)-543(foundation)-543(for)-542(studying)-543(CGT)-542(usage)-543(and)]TJ 0 -11.955 Td [(de)25(v)15(eloper)-350(beha)20(vior)-350(with)-350(minimal)-350(o)15(v)15(erhead.)]TJ 79.622 -17.425 Td [(A)]TJ/F101 7.9701 Tf [-17(C)-62(K)-62(N)-62(O)-28(W)-62(L)-61(E)-62(D)-62(G)-61(M)-63(E)-61(N)-62(T)-61(S)]TJ/F101 9.9626 Tf -69.659 -14.884 Td [(W)80(e)-575(thank)-575(GOOGLECA)-575(\050PW)1(PU)-575(GR028067\051)-575(and)-575(CNPq)]TJ -9.963 -11.955 Td [(\050420406/2023-9)-261(and)-261(442779/2023-2\051)-261(for)-260(funding)-261(this)-261(research.)]TJ 97.634 -17.425 Td [(R)]TJ/F101 7.9701 Tf [-63(E)-61(F)-61(E)-62(R)-62(E)-61(N)-62(C)-62(E)-61(S)]TJ
+-93.649 -14.376 Td [([1])]TJ
+[-625(S.)-415(Bark)10(e,)-415(M.)-414(B.)-415(James,)-415(and)-415(N.)-415(Polikarpo)15(v)25(a,)-414(\223Grounded)-415(copilot:)-415(Ho)25(w)]TJ 14.274 -8.966 Td [(programmers)-313(interact)-313(with)-313(code-generating)-313(models,)70(\224)]TJ/F111 7.9701 Tf [-313(Pr)45(oceedings)-313(of)-313(the)]TJ 0 -8.967 Td [(A)30(CM)-350(on)-350(Pr)45(o)10(gr)15(amming)-350(Langua)10(g)10(es)]TJ/F101 7.9701 Tf [(,)-350(v)20(ol.)-350(7,)-350(pp.)-350(85\226111,)-350(2023.)]TJ
+-14.274 -8.966 Td [([2])]TJ
+[-625(S.)-449(H.)-449(Edw)10(ards,)-448(\223Using)-449(test-dri)25(v)15(en)-449(de)25(v)15(elopment)-449(in)-448(the)-449(classroom,)70(\224)-449(in)]TJ/F111 7.9701 Tf 14.274 -8.967 Td [(Pr)45(oceedings)-506(of)-506(the)-507(35t)1(h)-507(SIGCSE)-506(tec)15(hnical)-506(symposium)-506(on)-506(Computer)]TJ 0 -8.966 Td [(science)-350(education)]TJ/F101 7.9701 Tf [(,)-350(2004.)]TJ
+-14.274 -8.966 Td [([3])]TJ
+[-625(R.)-654(Shen,)-655(D.)-654(Y)129(.)-655(W)80(ohn,)-654(and)-655(M.)-654(J.)-655(Lee,)-654(\223Comparison)-655(of)-654(learning)]TJ 14.274 -8.967 Td [(programming)-304(between)-305(interacti)25(v)15(e)-304(computer)-305(tutors)-304(and)-305(human)-304(teachers,)70(\224)]TJ 0 -8.966 Td [(in)]TJ/F111 7.9701 Tf [-825(Pr)45(oceedings)-825(of)-825(the)-825(A)30(CM)-825(Confer)37(ence)-825(on)-825(Global)-825(Computing)]TJ 0 -8.966 Td [(Education)]TJ/F101 7.9701 Tf [(,)-640(ser)55(.)-641(Comp Ed)-640('19.)-1242(Ne)25(w)-641(Y)110(ork,)-640(NY)129(,)-641(USA:)-640(Association)]TJ 0 -8.967 Td [(for)-939(Computing)-938(Machinery)65(,)-939(2019,)-938(p.)-939(2\2268.)-939([Online].)-938(A)74(v)25(ailable:)]TJ 0 -8.966 Td [(https://doi.or)18(g/10.1145/3300115.3309506)]TJ
+-14.274 -8.967 Td [([4])]TJ
+[-625(A.)-259(K.)-260(V)111(eerasamy)65(,)-259(M.-J.)-260(Laakso,)-259(and)-260(D.)-259(D'Souza,)-260(\223F)15(ormati)25(v)15(e)-259(assessment)]TJ 14.274 -8.966 Td [(tasks)-314(as)-315(indicators)-314(of)-314(student)-315(eng)5(agement)-314(for)-314(predicting)-315(at-risk)-314(students)]TJ 0 -8.966 Td [(in)-377(programming)-378(courses,)70(\224)]TJ/F111 7.9701 Tf [-377(Informatics)-377(in)-378(educat)1(ion)]TJ/F101 7.9701 Tf [(,)-378(v)20(ol.)-377(21,)-377(no.)-378(2,)-377(pp.)]TJ 0 -8.967 Td [(375\226393,)-350(2022.)]TJ
+248.74 657.535 Td [([5])]TJ
+[-625(E.)-581(L.)-581(Glassman,)-581(J.)-581(Scott,)-581(R.)-581(Singh,)-581(P)111(.)-581(J.)-581(Guo,)-581(and)-581(R.)-581(C.)-581(Miller)40(,)]TJ 14.274 -8.967 Td [(\223Ov)15(ercode:)-433(V)60(isualizing)-434(v)25(ariation)-433(in)-433(student)-433(solutions)-434(to)-433(programming)]TJ 0 -8.966 Td [(problems)-319(at)-320(scale,)70(\224)]TJ/F111 7.9701 Tf [-319(A)30(CM)-320(T)55(r)15(ans.)-319(Comput.-Hum.)-319(Inter)15(act.)]TJ/F101 7.9701 Tf [(,)-320(v)20(ol.)-319(22,)-320(no.)-319(2,)]TJ 0 -8.967 Td [(Mar)55(.)-350(2015.)-350([Online].)-350(A)74(v)25(ailable:)-350(https://doi.or)18(g/10.1145/2699751)]TJ
+-14.274 -8.966 Td [([6])]TJ
+[-625(A.)-303(Ju,)-303(H.)-303(Sajnani,)-303(S.)-303(K)25(elly)65(,)-303(and)-303(K.)-303(Herzig,)-303(\223)80(A)-303(case)-303(study)-303(of)-303(onboarding)]TJ 14.274 -8.966 Td [(in)-367(softw)10(are)-367(teams:)-368(T)80(asks)-367(and)-367(strate)15(gies,)70(\224)-367(in)]TJ/F111 7.9701 Tf [-368(43r)37(d)-367(International)-367(Confer)20(-)]TJ 0 -8.967 Td [(ence)-350(on)-350(Softwar)37(e)-350(Engineering)]TJ/F101 7.9701 Tf [(.)-1000(IEEE,)-350(2021,)-350(pp.)-350(613\226623.)]TJ
+-14.274 -8.966 Td [([7])]TJ
+[-625(T)74(.)-429(Hirsch)-429(and)-428(B.)-429(Hofer)40(,)-429(\223What)-429(we)-429(can)-429(learn)-428(from)-429(ho)25(w)-429(programmers)]TJ 14.274 -8.966 Td [(deb)20(ug)-577(their)-578(code,)70(\224)-577(in)]TJ/F111 7.9701 Tf [-577(2021)-577(IEEE/A)30(CM)-578(8th)-577(International)-577(W)92(orkshop)]TJ 0 -8.967 Td [(on)-414(Softwar)37(e)-414(Engineering)-414(Resear)37(c)15(h)-415(and)-414(Industrial)-414(Pr)15(actice)-414(\050SER&IP\051)]TJ/F101 7.9701 Tf [(.)]TJ 0 -8.966 Td [(IEEE,)-350(2021,)-350(pp.)-350(37\22640.)]TJ
+-14.274 -8.966 Td [([8])]TJ
+[-625(A.)-568(K.)-569(T)45(urzo)-568(and)-568(A.)-569(Bosu,)-568(\223What)-568(mak)10(es)-569(a)-568(code)-568(re)25(vie)25(w)-569(useful)-568(to)]TJ 14.274 -8.967 Td [(opende)25(v)-523(de)25(v)15(elopers?)-523(an)-524(empirical)-523(in)40(v)15(estig)5(ation,)70(\224)]TJ/F111 7.9701 Tf [-523(Empirical)-523(Softwar)37(e)]TJ 0 -8.966 Td [(Engineering)]TJ/F101 7.9701 Tf [(,)-350(v)20(ol.)-350(29,)-350(no.)-350(1,)-350(p.)-350(6,)-350(2024.)]TJ
+-14.274 -8.967 Td [([9])]TJ
+[-625(M.)-311(Beller)40(,)-310(A.)-311(P)15(ark,)-311(K.)-310(Nakad,)-311(A.)-311(P)15(atel,)-311(S.)-310(Mohanty)65(,)-311(F)80(.)-311(Garberson,)-310(I.)-311(G.)]TJ 14.274 -8.966 Td [(Malone,)-405(V)129(.)-405(Gar)18(g,)-405(H.)-405(V)111(errok)10(en,)-405(A.)-405(K)25(ennedy)]TJ/F111 7.9701 Tf [-404(et)-405(al.)]TJ/F101 7.9701 Tf [(,)-405(\223What')55(s)-405(dat?)-405(three)]TJ 0 -8.966 Td [(case)-453(studies)-453(of)-452(measuring)-453(softw)10(are)-453(de)25(v)15(elopment)-453(producti)25(vity)-452(at)-453(meta)]TJ 0 -8.967 Td [(with)-350(dif)25(f)-350(authoring)-350(time,)70(\224)]TJ/F111 7.9701 Tf [-350(ar Xiv)-350(pr)37(eprint)-350(ar Xiv:2503.10977)]TJ/F101 7.9701 Tf [(,)-350(2025.)]TJ
+-18.259 -8.966 Td [([10])]TJ
+[-625(K.)-319(Z.)-318(Cui,)-319(M.)-318(Demirer)40(,)-319(S.)-318(Jaf)25(fe,)-319(L.)-319(Musolf)25(f,)-318(S.)-319(Peng,)-318(and)-319(T)74(.)-318(Salz,)-319(\223The)]TJ 18.259 -8.966 Td [(producti)25(vity)-375(ef)25(fects)-375(of)-375(generati)25(v)15(e)-375(ai:)-376(Evidence)-375(from)-375(a)-375(\002eld)-375(e)15(xperiment)]TJ 0 -8.967 Td [(with)-350(github)-350(copilot,)70(\224)-350(2024.)]TJ
+-18.259 -8.966 Td [([11])]TJ
+[-625(A.)-345(Zie)15(gler)40(,)-346(E.)-345(Kalliamv)25(ak)10(ou,)-346(X.)-345(A.)-346(Li,)-346(A.)-345(Rice,)-346(D.)-345(Rifkin,)-346(S.)-345(Simister)40(,)]TJ 18.259 -8.967 Td [(G.)-297(Sittampalam,)-297(and)-297(E.)-298(Aftandilian,)-297(\223Measuring)-297(github)-297(copilot')55(s)-297(impact)]TJ 0 -8.966 Td [(on)-398(producti)25(vity)65(,)70(\224)]TJ/F111 7.9701 Tf [-398(Commun.)-397(A)30(CM)]TJ/F101 7.9701 Tf [(,)-398(v)20(ol.)-398(67,)-398(no.)-398(3,)-398(p.)-397(54\22663,)-398(Feb)40(.)-398(2024.)]TJ 0 -8.966 Td [([Online].)-350(A)74(v)25(ailable:)-350(https://doi.or)18(g/10.1145/3633453)]TJ
+-18.259 -8.967 Td [([12])]TJ
+[-625(A.)-389(N.)-388(Me)15(yer)40(,)-389(T)74(.)-388(Fritz,)-389(G.)-388(C.)-389(Murph)5(y)65(,)-388(and)-389(T)74(.)-389(Zim)1(mermann,)-389(\223Softw)10(are)]TJ 18.259 -8.966 Td [(de)25(v)15(elopers')-498(perceptions)-498(of)-499(producti)25(vity)65(,)70(\224)-498(in)]TJ/F111 7.9701 Tf [-498(Pr)45(oceedings)-499(of)-498(the)-498(22nd)]TJ 0 -8.966 Td [(A)30(CM)-443(SIGSOFT)-443(International)-444(Symposium)-443(on)-443(F)105(oundations)-444(of)-443(Softwar)37(e)]TJ 0 -8.967 Td [(Engineering)]TJ/F101 7.9701 Tf [(,)-683(ser)55(.)-683(FSE)-683(2014.)-1277(Ne)25(w)-683(Y)110(ork,)-683(NY)129(,)-683(USA:)-683(Association)]TJ 0 -8.966 Td [(for)-796(Computing)-795(Machinery)65(,)-796(2014,)-796(p.)-796(19\22629.)-795([Online].)-796(A)74(v)25(ailable:)]TJ 0 -8.967 Td [(https://doi.or)18(g/10.1145/2635868.2635892)]TJ
+-18.259 -8.966 Td [([13])]TJ
+[-625(S.)-563(Bark)10(e,)-563(M.)-562(James,)-563(and)-563(N.)-563(Polikarpo)15(v)25(a,)-562(\223Grounded)-563(copilot:)-563(Ho)25(w)]TJ 18.259 -8.966 Td [(programmers)-552(interact)-552(with)-552(code-generating)-551(models,)70(\224)]TJ/F111 7.9701 Tf [-552(Association)-552(for)]TJ 0 -8.967 Td [(Computing)-350(Mac)15(hinery)]TJ/F101 7.9701 Tf [(,)-350(v)20(ol.)-350(7,)-350(April)-350(2023.)]TJ
+-18.259 -8.966 Td [([14])]TJ
+[-625(P)111(.)-453(V)111(aithiling)5(am,)-453(T)74(.)-452(Zhang,)-453(and)-453(E.)-453(L.)-453(Glassman,)-452(\223Expectation)-453(vs.)-453(e)15(x-)]TJ 18.259 -8.966 Td [(perience:)-363(Ev)25(aluating)-362(the)-363(usability)-363(of)-362(code)-363(generation)-363(tools)-362(po)25(wered)-363(by)]TJ 0 -8.967 Td [(lar)18(ge)-363(language)-362(models,)70(\224)-363(in)]TJ/F111 7.9701 Tf [-363(Confer)37(ence)-362(on)-363(human)-363(factor)10(s)-362(in)-363(computing)]TJ 0 -8.966 Td [(systems)-350(e)20(xtended)-350(abstr)15(acts)]TJ/F101 7.9701 Tf [(,)-350(2022,)-350(pp.)-350(1\2267.)]TJ
+-18.259 -8.966 Td [([15])]TJ
+[-625(F)80(.)-274(F)80(.)-274(Xu,)-275(B.)-274(V)111(asilescu,)-274(and)-274(G.)-275(Neubig,)-274(\223In-ide)-274(code)-275(generati)1(on)-275(from)-274(nat-)]TJ 18.259 -8.967 Td [(ural)-306(language:)-306(Promise)-305(and)-306(challenges,)70(\224)]TJ/F111 7.9701 Tf [-306(A)30(CM)-306(T)55(r)15(ansactions)-305(on)-306(Softwar)37(e)]TJ 0 -8.966 Td [(Engineering)-350(and)-350(Methodolo)10(gy)]TJ/F101 7.9701 Tf [(,)-350(v)20(ol.)-350(31,)-350(no.)-350(2,)-350(pp.)-350(1\22647,)-350(2022.)]TJ
+-18.259 -8.967 Td [([16])]TJ
+[-625(W)92(.)-452(Mendes,)-452(S.)-453(Souza,)-452(and)-452(C.)-452(De)-453(Souza,)-452(\223\224you')50(re)-452(on)-453(a)-452(bic)15(ycle)-452(with)]TJ 18.259 -8.966 Td [(a)-487(littl)1(e)-487(motor\224:)-487(Bene\002t)1(s)-487(and)-487(challenges)-486(of)-487(using)-486(ai)-487(code)-486(assistants,)70(\224)]TJ 0 -8.966 Td [(in)]TJ/F111 7.9701 Tf [-693(IEEE/A)30(CM)-692(17th)-693(International)-692(Confer)37(ence)-693(on)-692(Cooper)15(ative)-693(and)]TJ 0 -8.967 Td [(Human)-629(Aspects)-629(of)-629(Softwar)37(e)-628(Engineering)]TJ/F101 7.9701 Tf [(,)-629(ser)55(.)-629(CHASE)-629('24.)-1232(Ne)25(w)]TJ 0 -8.966 Td [(Y)110(ork,)-779(NY)129(,)-778(USA:)-779(A)40(CM,)-778(2024,)-779(p.)-778(144\226152.)-779([Online].)-778(A)74(v)25(ailable:)]TJ 0 -8.966 Td [(https://doi.or)18(g/10.1145/3641822.3641882)]TJ
+-18.259 -8.967 Td [([17])]TJ
+[-625(R.)-592(W)80(ang,)-592(R.)-592(Cheng,)-592(D.)-593(F)15(ord,)-592(and)-592(T)74(.)-592(Zimmermann,)-592(\223In)40(v)15(estig)5(ating)]TJ 18.259 -8.966 Td [(and)-692(designing)-691(for)-692(trust)-692(in)-691(ai-po)25(wered)-692(code)-692(generation)-691(tools,)70(\224)-692(in)]TJ/F111 7.9701 Tf 0 -8.967 Td [(Pr)45(oceedings)-362(of)-363(the)-362(2024)-362(A)30(CM)-362(Confer)37(ence)-363(on)-362(F)75(airness,)-362(Accountability)55(,)]TJ 0 -8.966 Td [(and)-345(T)55(r)15(anspar)37(ency)]TJ/F101 7.9701 Tf [(,)-345(ser)55(.)-344(F)74(Acc T)-345('24.)-983(Ne)25(w)-345(Y)110(ork,)-345(NY)129(,)-344(USA:)-345(Association)]TJ 0 -8.966 Td [(for)-510(Computing)-510(Machinery)65(,)-510(2024,)-510(p.)-510(1475\2261493.)-510([Online].)-510(A)74(v)25(ailable:)]TJ 0 -8.967 Td [(https://doi.or)18(g/10.1145/3630106.3658984)]TJ
+-18.259 -8.966 Td [([18])]TJ
+[-625(N.)-507(T)80(ang,)-507(J.)-508(An,)-507(M.)-507(Chen,)-507(A.)-508(Bansal,)-507(Y)129(.)-507(Huang,)-508(C.)-507(Mc Millan,)-507(and)]TJ 18.259 -8.966 Td [(T)74(.)-442(J.-J.)-442(Li,)-442(\223Code)15(grits:)-442(A)-442(re)1(search)-442(toolkit)-442(for)-442(de)25(v)15(eloper)-442(beha)20(vior)-442(and)]TJ 0 -8.967 Td [(e)15(ye)-557(tracking)-556(in)-557(ide,)70(\224)-556(in)]TJ/F111 7.9701 Tf [-557(46th)-556(International)-557(Confer)37(ence)-557(on)-556(Softwar)37(e)]TJ 0 -8.966 Td [(Engineering)-350(Companion)-350(\050ICSE-Companion)-350('24\051)]TJ/F101 7.9701 Tf [(.)-1000(A)40(CM,)-350(2024.)]TJ
+-18.259 -8.967 Td [([19])]TJ
+[-625(E.)-531(L)55(yulina,)-531(A.)-530(Birillo,)-531(V)129(.)-531(K)35(o)15(v)25(alenk)10(o,)-531(and)-530(T)74(.)-531(Bryksin,)-531(\223T)80(asktrack)10(er)20(-)]TJ 18.259 -8.966 Td [(tool:)-390(A)-390(toolkit)-391(for)-390(tracking)-390(of)-390(code)-390(snapshots)-390(and)-391(acti)25(vity)-390(data)-390(during)]TJ 0 -8.966 Td [(solution)-315(of)-315(programming)-315(tasks,)70(\224)-315(in)]TJ/F111 7.9701 Tf [-314(52nd)-315(A)30(CM)-315(T)92(ec)15(hnical)-315(Symposium)-315(on)]TJ 0 -8.967 Td [(Computer)-350(Science)-350(Education)]TJ/F101 7.9701 Tf [(,)-350(2021,)-350(pp.)-350(495\226501.)]TJ
+-18.259 -8.966 Td [([20])]TJ
+[-625(R.)-287(Minelli,)-288(A.)-287(Mocci,)-288(and)-287(M.)-288(Lanza,)-287(\223I)-288(kno)25(w)-287(what)-288(you)-287(did)-288(last)-287(summer)]TJ 18.259 -8.966 Td [(-)-422(an)-422(in)40(v)15(esti)1(g)5(ation)-422(of)-422(ho)25(w)-422(de)25(v)15(elopers)-421(spend)-422(their)-422(time,)70(\224)-422(in)]TJ/F111 7.9701 Tf [-421(IEEE)-422(23r)37(d)]TJ 0 -8.967 Td [(International)-289(Confer)37(ence)-288(on)-289(Pr)45(o)10(gr)15(am)-289(Compr)37(ehension)]TJ/F101 7.9701 Tf [(,)-289(2015,)-288(pp.)-289(25\22635.)]TJ
+-18.259 -8.966 Td [([21])]TJ
+[-625(L.)-254(Xie,)-254(C.)-254(Zheng,)-254(H.)-254(Xia,)-254(H.)-255(Qu,)-254(and)-254(C.)-254(Zhu-T)35(ian,)-254(\223W)80(aitgpt:)-254(Monitoring)]TJ 18.259 -8.967 Td [(and)-437(steering)-437(con)40(v)15(ersational)-437(llm)-437(agent)-438(in)-437(data)-437(analysis)-437(with)-437(on-the-\003y)]TJ 0 -8.966 Td [(code)-328(visualization,)70(\224)-328(in)]TJ/F111 7.9701 Tf [-328(37th)-328(Annual)-328(A)30(CM)-327(Symposium)-328(on)-328(User)-328(Interface)]TJ 0 -8.966 Td [(Softwar)37(e)-350(and)-350(T)92(ec)15(hnolo)10(gy)]TJ/F101 7.9701 Tf [(,)-350(2024,)-350(pp.)-350(1\22614.)]TJ
+-18.259 -8.967 Td [([22])]TJ
+[-625(A.)-486(Gurioli,)-487(M.)-486(Gabbrielli,)-487(and)-486(S.)-487(Zacchiroli,)-486(\223Is)-487(this)-486(you,)-487(llm?)-486(rec-)]TJ 18.259 -8.966 Td [(ognizing)-347(ai-written)-347(programs)-347(with)-347(multilingual)-347(code)-347(stylometry)65(,)70(\224)]TJ/F111 7.9701 Tf [-347(ar Xiv)]TJ 0 -8.966 Td [(pr)37(eprint)-350(ar Xiv:2412.14611)]TJ/F101 7.9701 Tf [(,)-350(2024.)]TJ
+%!PS-Adobe-3.0 Resource-CMap
+%%Document Needed Resources: Proc Set (CIDInit)
+%%Include Resource: Proc Set (CIDInit)
+%%Begin Resource: CMap (Te X-ptmr8r-8r-0)
+%%Title: (Te X-ptmr8r-8r-0 Te X ptmr8r-8r 0)
+%%Version: 1.000
+%%End Comments
+/CIDInit /Proc Set findresource begin
+12 dict begin
+begincmap
+/CIDSystem Info
+<< /Registry (Te X)
+/Ordering (ptmr8r-8r)
+/Supplement 0
+>> def
+/CMap Name /Te X-ptmr8r-8r-0 def
+/CMap Type 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+15 beginbfrange
+<06> <07> <0141>
+<0E> <0F> <017D>
+<18> <19> <2264>
+<20> <26> <0020>
+<28> <5F> <0028>
+<61> <7E> <0061>
+<86> <87> <2020>
+<93> <94> <201C>
+<96> <97> <2013>
+<A1> <AC> <00A1>
+<AE> <D7> <00AE>
+<D8> <EC> <00D8>
+<ED> <F6> <00ED>
+<F7> <FB> <00F7>
+<FC> <FE> <00FC>
+endbfrange
+50 beginbfchar
+<01> <02D9>
+<02> <00660069>
+<03> <0066006C>
+<04> <2044>
+<05> <02DD>
+<08> <02DB>
+<09> <02DA>
+<0B> <02D8>
+<0C> <2212>
+<10> <02C7>
+<11> <0131>
+<12> <0237>
+<13> <00660066>
+<14> <006600660069>
+<15> <00660066006C>
+<16> <2260>
+<17> <221E>
+<1A> <2202>
+<1B> <2211>
+<1C> <220F>
+<1D> <03C0>
+<1E> <0060>
+<1F> <0027>
+<27> <2019>
+<60> <2018>
+<80> <20AC>
+<81> <222B>
+<82> <201A>
+<83> <0192>
+<84> <201E>
+<85> <2026>
+<88> <02C6>
+<89> <2030>
+<8A> <0160>
+<8B> <2039>
+<8C> <0152>
+<8D> <2126>
+<8E> <221A>
+<8F> <2248>
+<95> <2022>
+<98> <02DC>
+<99> <2122>
+<9A> <0161>
+<9B> <203A>
+<9C> <0153>
+<9D> <2206>
+<9E> <25CA>
+<9F> <0178>
+<AD> <002D>
+<FF> <00FF>
+endbfchar
+endcmap
+CMap Name currentdict /CMap defineresource pop
+%%End Resource
+%%EOF
+%%Begin Resource: CMap (Te X-pcrr8r-8r-0)
+%%Title: (Te X-pcrr8r-8r-0 Te X pcrr8r-8r 0)
+/Ordering (pcrr8r-8r)
+/CMap Name /Te X-pcrr8r-8r-0 def
+%%Begin Resource: CMap (Te X-ptmbi8r-8r-0)
+%%Title: (Te X-ptmbi8r-8r-0 Te X ptmbi8r-8r 0)
+/Ordering (ptmbi8r-8r)
+/CMap Name /Te X-ptmbi8r-8r-0 def
+%%Begin Resource: CMap (Te X-ptmb8r-8r-0)
+%%Title: (Te X-ptmb8r-8r-0 Te X ptmb8r-8r 0)
+/Ordering (ptmb8r-8r)
+/CMap Name /Te X-ptmb8r-8r-0 def
+%%Begin Resource: CMap (Te X-ptmri8r-8r-0)
+%%Title: (Te X-ptmri8r-8r-0 Te X ptmri8r-8r 0)
+/Ordering (ptmri8r-8r)
+/CMap Name /Te X-ptmri8r-8r-0 def
+%%Begin Resource: CMap (Te X-cmsy7-builtin-0)
+%%Title: (Te X-cmsy7-builtin-0 Te X cmsy7-builtin 0)
+/Ordering (cmsy7-builtin)
+/CMap Name /Te X-cmsy7-builtin-0 def
+27 beginbfrange
+<08> <0C> <2295>
+<12> <13> <2286>
+<14> <15> <2264>
+<16> <17> <2AAF>
+<1A> <1B> <2282>
+<1C> <1D> <226A>
+<1E> <1F> <227A>
+<23> <24> <2193>
+<25> <26> <2197>
+<2B> <2C> <21D3>
+<3E> <3F> <22A4>
+<41> <5A> <0041>
+<5E> <5F> <2227>
+<60> <61> <22A2>
+<62> <63> <230A>
+<64> <65> <2308>
+<68> <69> <27E8>
+<76> <77> <2291>
+<79> <7A> <2020>
+<A9> <AA> <2295>
+<AD> <AF> <2297>
+<B5> <B6> <2286>
+<B7> <B8> <2264>
+<B9> <BA> <2AAF>
+<BD> <BE> <2282>
+<BF> <C0> <226A>
+<C1> <C2> <227A>
+81 beginbfchar
+<00> <2212>
+<01> <00B7>
+<02> <00D7>
+<03> <2217>
+<04> <00F7>
+<05> <22C4>
+<06> <00B1>
+<07> <2213>
+<0D> <20DD>
+<0E> <25E6>
+<0F> <2022>
+<10> <224D>
+<11> <2261>
+<18> <223C>
+<19> <2248>
+<20> <2190>
+<21> <2192>
+<22> <2191>
+<27> <2243>
+<28> <21D0>
+<29> <21D2>
+<2A> <21D1>
+<2D> <2196>
+<2E> <2199>
+<2F> <221D>
+<30> <2032>
+<31> <221E>
+<32> <2208>
+<33> <220B>
+<34> <25B3>
+<35> <25BD>
+<36> <0338>
+<38> <2200>
+<39> <2203>
+<3A> <00AC>
+<3B> <2205>
+<3C> <211C>
+<3D> <2111>
+<40> <2135>
+<5B> <222A>
+<5C> <2229>
+<5D> <228E>
+<66> <007B>
+<67> <007D>
+<6A> <007C>
+<6B> <2225>
+<6C> <2195>
+<6D> <21D5>
+<6E> <005C>
+<6F> <2240>
+<70> <221A>
+<71> <2A3F>
+<72> <2207>
+<73> <222B>
+<74> <2294>
+<75> <2293>
+<78> <00A7>
+<7B> <00B6>
+<7C> <2663>
+<7D> <2662>
+<7E> <2661>
+<7F> <2660>
+<80> <2190>
+<A0> <0020>
+<A1> <2212>
+<A2> <00B7>
+<A3> <00D7>
+<A4> <2217>
+<A5> <00F7>
+<A6> <22C4>
+<A7> <00B1>
+<A8> <2213>
+<B0> <20DD>
+<B1> <25E6>
+<B2> <2022>
+<B3> <224D>
+<B4> <2261>
+<BB> <223C>
+<BC> <2248>
+<C3> <2190>
+<C4> <2660>
+%%Begin Resource: CMap (Te X-cmr10-builtin-0)
+%%Title: (Te X-cmr10-builtin-0 Te X cmr10-builtin 0)
+/Ordering (cmr10-builtin)
+/CMap Name /Te X-cmr10-builtin-0 def
+7 beginbfrange
+<07> <08> <03A5>
+<23> <26> <0023>
+<28> <3B> <0028>
+<3F> <5B> <003F>
+<61> <7A> <0061>
+<7B> <7C> <2013>
+<A8> <A9> <03A5>
+78 beginbfchar
+<00> <0393>
+<01> <2206>
+<02> <0398>
+<03> <039B>
+<04> <039E>
+<05> <03A0>
+<06> <03A3>
+<09> <03A8>
+<0A> <2126>
+<0B> <00660066>
+<0C> <00660069>
+<0D> <0066006C>
+<0E> <006600660069>
+<0F> <00660066006C>
+<10> <0131>
+<11> <0237>
+<12> <0060>
+<13> <00B4>
+<14> <02C7>
+<15> <02D8>
+<16> <00AF>
+<17> <02DA>
+<18> <00B8>
+<19> <00DF>
+<1A> <00E6>
+<1B> <0153>
+<1C> <00F8>
+<1D> <00C6>
+<1E> <0152>
+<1F> <00D8>
+<21> <0021>
+<22> <201D>
+<3C> <00A1>
+<3D> <003D>
+<3E> <00BF>
+<5C> <201C>
+<5D> <005D>
+<5E> <02C6>
+<5F> <02D9>
+<7D> <02DD>
+<7E> <02DC>
+<7F> <00A8>
+<A1> <0393>
+<A2> <2206>
+<A3> <0398>
+<A4> <039B>
+<A5> <039E>
+<A6> <03A0>
+<A7> <03A3>
+<AA> <03A8>
+<AB> <00AD>
+<AC> <00A0>
+<AD> <2126>
+<AE> <00660066>
+<AF> <00660069>
+<B0> <0066006C>
+<B1> <006600660069>
+<B2> <00660066006C>
+<B3> <0131>
+<B4> <0237>
+<B5> <0060>
+<B6> <00B4>
+<B7> <02C7>
+<B8> <02D8>
+<B9> <00AF>
+<BA> <02DA>
+<BB> <00B8>
+<BC> <00DF>
+<BD> <00E6>
+<BE> <0153>
+<BF> <00F8>
+<C0> <00C6>
+<C1> <0152>
+<C2> <00D8>
+<C4> <00A8>
+%%Begin Resource: CMap (Te X-cmmi10-builtin-0)
+%%Title: (Te X-cmmi10-builtin-0 Te X cmmi10-builtin 0)
+/Ordering (cmmi10-builtin)
+/CMap Name /Te X-cmmi10-builtin-0 def
+20 beginbfrange
+<0B> <0E> <03B1>
+<10> <15> <03B6>
+<17> <18> <03BD>
+<19> <1A> <03C0>
+<1B> <1D> <03C3>
+<1F> <21> <03C7>
+<28> <29> <21BC>
+<2A> <2B> <21C0>
+<30> <39> <0030>
+<5B> <5D> <266D>
+<AE> <B1> <03B1>
+<B3> <B8> <03B6>
+<BA> <BB> <03BD>
+<BC> <BD> <03C0>
+<BE> <C0> <03C3>
+<C2> <C3> <03C7>
+48 beginbfchar
+<0F> <03F5>
+<16> <00B5>
+<1E> <03D5>
+<22> <03B5>
+<23> <03D1>
+<24> <03D6>
+<25> <03F1>
+<26> <03C2>
+<27> <03C6>
+<2E> <25B7>
+<2F> <25C1>
+<3A> <002E>
+<3B> <002C>
+<3C> <003C>
+<3D> <002F>
+<3E> <003E>
+<3F> <22C6>
+<40> <2202>
+<5E> <2323>
+<5F> <2322>
+<60> <2113>
+<7B> <0131>
+<7C> <0237>
+<7D> <2118>
+<7E> <20D7>
+<80> <03C8>
+<B2> <03F5>
+<B9> <00B5>
+<C1> <03D5>
+%%Begin Resource: CMap (Te X-cmsy10-builtin-0)
+%%Title: (Te X-cmsy10-builtin-0 Te X cmsy10-builtin 0)
+/Ordering (cmsy10-builtin)
+/CMap Name /Te X-cmsy10-builtin-0 def
+%%Begin Resource: CMap (Te X-cmr8-builtin-0)
+%%Title: (Te X-cmr8-builtin-0 Te X cmr8-builtin 0)
+/Ordering (cmr8-builtin)
+/CMap Name /Te X-cmr8-builtin-0 def
+%%Begin Resource: CMap (Te X-cmmi8-builtin-0)
+%%Title: (Te X-cmmi8-builtin-0 Te X cmmi8-builtin 0)
+/Ordering (cmmi8-builtin)
+/CMap Name /Te X-cmmi8-builtin-0 def
+%%Begin Resource: CMap (Te X-cmsy8-builtin-0)
+%%Title: (Te X-cmsy8-builtin-0 Te X cmsy8-builtin 0)
+/Ordering (cmsy8-builtin)
+/CMap Name /Te X-cmsy8-builtin-0 def
+%%Begin Resource: CMap (Te X-cmmi6-builtin-0)
+%%Title: (Te X-cmmi6-builtin-0 Te X cmmi6-builtin 0)
+/Ordering (cmmi6-builtin)
+/CMap Name /Te X-cmmi6-builtin-0 def
+%!PS-Adobe Font-1.0: Nimbus Rom No9L-Regu 1.05
+%%Creation Date: Wed Dec 22 1999
+% Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development
+% (URW)++,Copyright 1999 by (URW)++ Design & Development
+% See the file COPYING (GNU General Public License) for license conditions.
+% As a special exception, permission is granted to include this font
+% program in a Postscript or PDF file that consists of a document that
+% contains text to be displayed or printed using this font, regardless
+% of the conditions or license applying to the document itself.
+/Font Info 10 dict dup begin
+/version (1.05) readonly def
+/Notice ((URW)++,Copyright 1999 by (URW)++ Design & Development. See the file COPYING (GNU General Public License) for license conditions. As a special exception, permission is granted to include this font program in a Postscript or PDF file that consists of a document that contains text to be displayed or printed using this font, regardless of the conditions or license applying to the document itself.) readonly def
+/Copyright (Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development) readonly def
+/Full Name (Nimbus Roman No9 L Regular) readonly def
+/Family Name (Nimbus Roman No9 L) readonly def
+/Weight (Regular) readonly def
+/Italic Angle 0.0 def
+/is Fixed Pitch false def
+/Underline Position -100 def
+/Underline Thickness 50 def
+end readonly def
+/Font Name /AUNWEG+Nimbus Rom No9L-Regu def
+/Paint Type 0 def
+/WMode 0 def
+/Font BBox {-168 -281 1000 924} readonly def
+/Font Type 1 def
+/Font Matrix [0.001 0.0 0.0 0.001 0.0 0.0] readonly def
+/Encoding Standard Encoding def
+currentdict end
+currentfile eexec
+oc;jtD[1ƅp To9`.:yp J*l'e }#)&7+/^ W{LZ60VQR^ λ3r)#v$p~c &'ſ+ %;a~!ty`rcv7s՜WUwzu $13 g A0@b Kw 2>, CTJ^I6>:k9i 洋G#5V(@HԛZd HV08QYV=74?%E>@ɪ@^t} = TñP-=i-1wq<0@@Yj*R4?<ݴBj?w K%3Hm :I%|^[E5 ?`´Ky YH K >N~4ZbŴ,[\B6; 4&v?U xkӎŰJ_/g0l JX ;Z[f EmbLCVwܠp&%p |vvՐ# u{Yѥ\ppvۖhbkc WT>QJxvx Tk LQoe L%W;K|+Gd#XHLD5mm_xs Vvxp1P3A P 9XDAW"3id R_Q@d N~O-D4n3s_nxi4Ayg>j+ >Qa0En>N]L\D⩟؆ZN)CӚ^J\8.-n;9od1$X g ID3K큳VZd0!PWa\|"a~s8.X CG+&zr T*z)jߤ}o5ͫ2U176;ܺ@w G뛵 )s31}Lɉj ,؋3а5+5l~a7 +dƤ6 1bs QMWg Ur3ѰS{oKS@՝+g CD N$y |fж| %T Žm ]Eu@G{ʨ&G qэ,FS<^DLP Ch S3D ;ΉA TPQؚN?;
+4 p`y%u7н;i O|f 9å כ5
+Z C; >Jo"`e\; G !1m WqglwАqƁV\sי medrb`\D9ӽ V;8Bv}ٷ0a d L(/c5p{ƺ7{Hc=ZG*e* 9i:ڦ<>cz7P\Z<q
+ͳxj V&"u@5TFe Xؑ=ޟ;$R%OOo MdJ ~H?,4U+~~W~Y
+H d O4y Y~p;:k-d9I%e^;|t H`Haj Dg7'@bw&>$ka`ޓ$>Tdl Nv:0!E0 ہh NG z Y gŢKx* Kcy)~8
+y@ py+\
+@n< =*!\Z*g#X45$xh^Ts, II95DԽKX2JK n%p Tv D d F2 ]^/{Wy֧1o& 1ߪ;An .9R& o*|9 9܍|wj#|U Hg Y j ZCIbxy8:{;Թs!- 6r F7O|O$Ze"^ܢ.=V(@#9b Z]=h98nXEn`lպ~/| EYTC0f{wܗb g$N #t6POԭp?g!)gf<!2  6Af G'мf"!%i m UKMXA Mu 0 OO{2/ձ U;t C)])dum Pᾑ,47g7I ɻ`L oB͆v K,H[i F;ٞh|-%8M{ y`t!8'ȇCݼWyz Czכн? a XM0>qp B8#mc RTA:kmC>>ƺlρh϶LKsyl|a]}n X)#m՟K﷒?=n%!j Y4gw Whk\e鋒o JB~{ ꣑G x~c,٣ Z 4W XB6  "Atnr$ 'ZŞ&@ߞ3f6}Z2a Vd Rc`Ũ-؊$_}܀ٰ1
+zԨ\E婽ӵMt2
+yz87m Vd2 x B#`?z)W-B4L6|f \ b-$v0ŵ a2E)O#lǊOKE@Z^| VbOϸO (gԈ퍿$C? :NC h EX&:HVI,w P>[h .G'_-rk J+ٻ&r SXAYy$M?Ef6ڈ.^UQj!1ruwTlۈۘJe 1 y Tۀy V < Èr GCsf B ,
+ AMF.n =, ^̼} Sr;DX@5ZDY_p Ql'r*/$xx Vrk +/jMa>SKgk
+ol L%9tz0WЃLrcxl x4{'0THeya~ ? Kj Vom1|iu E 8%Q ^UnӚޣx  /"惌v!hĩ .pߍu Afw3~Ƹ1&q8neep@$u V"%.N f JdN /W*o4
+4h]rnޤ (ꟗC'qi EL{ ̪O̈a)3L֔c"/Fq%<,bq
+^L"Noq# &&t~iq M4mVq]a HBLr@  8!xi_ `  EFg;UY"?6o-EB 3ɐ
+Lh W޴,B X1de+<X9u
+`qq Y{e y F :]RI Bkafm X kd" Mg ZZ ĉ!"|IT s C͊KNwy NWx16Ӛ;"Fd_r Qb|(5f4 ++0Os6`̘0r6 CIQ7\lxN1q=DYr APП9i=*Ru R<b$}eu?N:.Hi= u ;m#y}Pe|1|f>OL2e6 u?gz&Dr⡣药$ɤm7gd4mrr JW.ӝ|e6 N F9 Αq B7(czg<  [ Ztdow R6:L~@Q wί4bꪪ fz<П5L )Cfb$#"W;6Ue5!WJO/{;<9K$q DvӖy
+KG $GoyVwǙvx>ޟ0lÒS SY k Dy(wzl QP?7:Ti Xp L,cd $#\ؚ9= D%@GGZ ( $K^\A 4Hn H>L@g Rx6ـ콇:k$n_8(<`S50Q1)r9Xgׂnxy69 <yi F]dk S`tr N=ȯX>rȀ!|
+="c^rʰ[ïr Vz8 x=VZ]w L ^*5Pb"Yr GAXz,g H4v KԮAJn RBf |/?k C߰ؿNQ Xlfm,ͺ͠R@]dmxkd=!u.r D+ r֟0 Bo W0 ċ*r8z }w.ق@ag َ 3} M❉_PU/-:uly M "~# Sc  RF02uޠB{==~"ݿI*#X(z Fv;ZC/򰮄J+L'O{i__<K* =YH;l#TQX|l E'=岚fi V(y I Mir5%pѸ-Rxr0||l MǢw4&|^N[޷k R$E`,\q~θPS4/ \oqJ|r7(5J9 V&3, g U| 7f Is?8w!(QLL䚿@ 6[Ox3a P@SVl/ivp}x@ (a
+ԋyKdi#դ'*yg6c XJKV'D؋7I;GGp/ Z(O䜢ANFjлd J:*4ٴ Jৗ%c U/p Ty;URWs <NɷޣZiztVFl]P7l/_P#tw)}bfɹC7~D۰5&fFTM'D+爦~zդi?(s3 Ա7DX!ϸڝmE(E(񬼨xฉk:w MXo#Kemt&p`%蟼^np S|gᲛ+qeP<Q;4$H>~r S@{6:9WCL-y&Pf~QM-v ^^'M*4AIVDi\OCay EI -NFгD|  ;X$ +rӓo P1Y!sw̖ ﰟ }y32Of C`08/-[ H-F[X54P]S#4dnw GJT|VPCy= f|IH$HK@!==o SZֵ(p)5؊N:[! ?+?ںb!9&`Gn YLψXRSR 5g{? Wx XBG-u9GÉ Y/cͭǽx Ls KOҪgl BƉj.n\.%leofnf=XLpml6 '>XՖD4o chol OW' вK/;ɒZ[U1/<Pm KQr Ϸctr&Pb42uTFM&଄_
+|lO* <7"%UcȍYK)ꬷ/?&n<vڱ_#^)s4bf"ځek U\klrѣ2 Z([6Zm"NK߄(ὴ&@n5]]6rʟCgNo=f Ok tupe# AIRLc)YC`@L6 @IH8"dPJla H R[rÖ l D ȃ׉Uަ Pp-Ac9pq'85f4U\5(;ED7̋>Z<͑QX  FOy`%sx~< jd\&SՍ-_Enbf[J1[?5 [2bm\~R+0Op Ep R 꽃E^ zM<KgDPmej_@\n Pwm P`[ʵev < %Ǳoah&Eݝ2\ȯyzsm Fgg VeϘn..p#@&Vf WNRC}1/6ihnd5 9v JRYhߒ>yk
+M *%zI:RW0B Y e.Ou/42]LC?]sf*9p NUGC"p(6( [i-^mdtl`MJ)`h-1WzȾ̖!W5 d
+HҒ=fm'GFqd1ȒJ+ul&ѨAz5.q_P9^#i:9`{*ب~!T?t6.@_x[̓!^}=#1yaɎ)\ c ꌄ6x]Ö[Uz|H z I2gs W%OӍ @58Cw F2< ?#+ḙ́(t N3t8i Ehw M$Ak >l]狒 %a Bp Vh O3P\g^H`.@i ԾS=7-đp T =^2·PQ?ᱸow@pc ϺJkr$0*|Xo@Xj;FZXN t20d W[4g`q99> ͉s HSq]FӶ|]~$k T Y1o{^WkNKV\ӷ a.NsɃ82
+pc20d!9̝G3k7qr L3A22-͢8w Z,c񉲄Z'aߓ c Z}20 ܘ•ø+k
+WHWLL*D*Blp;JS':Dm M } dzG`q:Iw{ i6H&E6~zx*l E}[h=h0c3Y1@t>w쾋q.i X,dia J|{m?/ON p ^i C= q׮ o-dՆgϜ89'.<<74ADE1 @nz Tf %@KD05}#MJ 5<Yb N5y [A#_B/_{Utd P<ٟu0$^'c Oٰ%AS( c>Gi H5y Z%?0 UQ}jj7δMa`'K
+` P7[ÇFT;KN7j P4o Quo 򉱠 eq;+ ` K*3ݕb> !-s 5f B\Ts+PH];4祳j1o JV*m(p@ Q+#̃K1Ѳf Rw DԶc̯~Ji`h9TX*
+Vu A>]4B xg]qȶ/ Y3/)GSi7Qp I4Rԛ>+a Ol RCt 4v@m Qg Gj Q/KZCKBz]I+p Xwj,((["w J:Ք-1ݕ/ok{4S> na E]r8| Ȃά)] ䷿V'ƌсj Zc__^ \?\n HUqn9xꁚq>-#zw ̥-͕Ԥc!$:KUY:[d*4Crm
+B~ P40gu XnC,+h ?"UJ(b} d 4>=0 5]ZDj&8T/=~Kf MC  ЙZP cy]9!8~Dm WفFx7|m<M"w&91Qm& P ѧNB#ˡQT4Z/_ `P[!]! &"Gg[3BOw DAGr S ʛ-YE4uҪ;G0 ~x]z.E01[TCӳi)D5J/p
+0/Eӎ Ν .f Wow M`Va YPZbD[Y&e!DBj@co PhK&^rx~ [d6e5l N,n Ak&'Q89OV +m K p/w 磘3$:ۿчjږD )Aa I63r EQBmp+>0Z+@q ҸB?|IHѻDu Xݕ1^rÌFag|ۦjy{SK1$_b JAh{݃k
+o UDR<dTt HQ0WA ^,>Ћ?"1o\bo V,OP' Y@;*X΢m(8{MWǓSwۉl0Kc@Pj*( ]V5x ZAޔ7J`a A2hШ  " j TL&Ͷ~k +7HBn }\>tI/ pt z>0/|,c
+TXЈ9.턹g1?_t?ʥN8>E[5Ӛ e/2?v OR8c{}h Pyy6o O I -\o{T;=/.ER^̝z_lytމ%q;:[tq K7m/NǉN* r OCoɌӱn<+ y G:fzl N3|V;ǝ/;??8Li4 *c~$)w2ez-9 /t; [qtpԵ͝zs+HߔW} p
+}Ţ$9$\&#&Y83IJj4f L1,MJQ!|=`oעN{AWW?)P*}uyڎ,,,y͸,=ڐ
+X@(Vh1$H] ?Z6ys=rp$<6z`1ϧT |> b G$x)0a( N6|9%lHLg)8QK] #1Jg]WqZor 9 @Tc֠. *i5:쵂 X_e s FPWf(Br Ν^u<}6 Xl JƘӷ!DsขM,% m/bs EML 9 \um
+/a>1yޱ@/# 4 Z x JIk,bXBrc?YUFqj-j!p B_< c8 q_ճe߽ ?PE$37>ͩGċOX %! ?V .Rb1q HeۉUV .l ذh ^"-Al<Flڡ+zm_ڀz3ͯvר:3f U'4ԓ}|)VA:-IQ=Ht}`ȣ)*3ۀ.8y VB9p WӭX$G 6^D=<T;0 "eDf8?S<V5}e q[*9G FRg\(>.<,k E(px1?tu G <x]%۳rn/ek F5c P'IT:S4KVk Zb7l'o Fx X .q7?S Y'ZǔҔb H+g 45T . 0r MIדN P1~ޙXNʃa>4*'<) yÈ1DL_:r 8͈T) Jm?{)=ܮ[ Q%{σC\.ǌ O7A I p7ohzf`4D 2Άu2ID9w Gfb M
+N M]T[c9X S8{՝Y<R}38ţu-μz$-T5(o4rڴTz P;?u_R Ge Q 7{ I1B6?Rc PWt Ss
+3 .X F|PTz Lу$Tu H[=E%b)2N{~FNd XL)
+Ck㩷Tt8W;fakfvx B_%={WB^DȖ Xs KX%h^ªnl Hր`m"W>BK\ c~ee0\H"/c oj Y|Nʁi OhB]v Sti JLߞQ`\'۽@Nd謺v !+ o Iel rrn#rfڿs{H VRl9!Ϥ6`j(,`+V d M}%z i ӛ }r JEk!Xi*$>:*4o]F67rM M#v+Q6|S:U. 3^ &_x Mu<K$WSiv RG-`f F#kr  w=l2a{lsy+ [lm%y6X=02n73 Dy I<M+$)Gۧ Zaf>J1u~];K:>mɢ:E.WR{M̉rv/*Fǐzvٸ*Oa Kׯ=` = -QVE`
+-c TU 2dbaj KN!7,dtrq 0O!z!-,͂a985::WVMv>| O_ʶTЗ Ҩ7?C%P+;t VR2expd JL%gұ >7"Ge~ċh N1 $r (v!my"rTXqi^-cl!+M aw֩0S3X8/ny<1kATB\%#dk9(%[Yte 2ia SK:]p}z I1l:2}v W U_c D6:rQ*۟wM<c Su+b1'=I9%Z`[Գ"k'e#KWXg Tju E;P1 3(کWb1!hM*h G;$/V  %GYЀUIܜՁ;f Aw>(L1֘9?D4
+1VCCyʼ 9=DmӕO !_fk|+:?Aٯd Ny N/k O^ йڋg Za  N=}>!? ~GJ(3Y;Dr\i _aux Fk QaH*avu R0Eّ,\GR×YF`W"lw8m? ML ?$s{Mu H^ Colk6J9=Mfvcxl\3%"d %wl57@ e* M4Eg Lm񖎗;G42m Bŵ|dpa X@b/w |{_rei  #e_9`cgC #lt%рOf Jf D>Kb˓bxyd|6z$('@a:6z}OO  'SHYf9<`B SBSa*Sk Fz$ac5}D
+may  j sq a6L+
+VB P^NYc^4Җ=%6h?eb Np۹!ߖYgz?Ŀ
+E{̋Bg0vMZ߅Eug( ^<*,dt/DE3"m KYsO\Y f]BpiO*u`M$8^z6.wh&/Zͪc S5 d
+OI DqĹt1]\VcKk[Aed W
+mb:c,}%oq. A"gm:I4[a \r),<y Do >4ўd Ew#5T<Tb]#'# 'E, 0}l Fwd3PbB 옦r. AM,eY#'3 h Sq)I )q OAcis Fup Tԝ#p-÷|@_W $
+ /&>TM5Zs Hgn84i Koux}¼EP@s &I ` c$xb1v LBW?`Gq53:P_ I$qw E?@ f6E<r_#8j0g [2
+&"ehcb5z TV$z#[t|.Vc瘒X` l"1<Cw KFu Lm` m,f c(pmaLIe WLW
+}p\`̗=; q]*jۂB~GYy Jd <ma{z-oc BrI1_ԟ?-k]n Rdṳ \%5S51  * HL.66Ǵ4Ixv#\N@)r ~șnYe URɡ- (CiܤKm.U |!TUM#|X@-':*|6i OX=s\3 cw˨{#ƥTnkӪ@^ n$9 7hv G]u 9 4P"%pi8.
+hy2>X0? 00.4Ʃʰ>z}Ha SIO ʙ)`k._@?,z7̎LOEN{AQ*˺l(Jm<Z?ĀM$Y>2SΣC?.x V.__2@4K u_
+:f  u+u@[V O'uԻp^Ѱ;Di Yr;8/G Bs Ah /b| \+ t7 \+ઋa Qqܖu J q>$6CC<Lx|5m{ކKa:`d D|n,\BȐTH 볁Z Smx\`͏w؍]9?Ɖ_faFR~>3=Dn# d C7@Cd&u,R  L=`j$8x i KK+dy P۔8% :{jꦠI LK0K~ML h RD3#'ċ;w&}1Ln^#~c~Of/X(t>@}r B`Rb Y"=D+^%^Vin TC<`D)X6r(΋1|; 'H^XNٚ f(39o)h Mߺ~/Q,O/k O팁)~Y&c(_SٰZX`<5Tis ]9h[X Hΰu"p AXo Yex7  V?A,%`G(Gm@f N#އjǛFV1'( =pҩ\i L\̳Yf~y/kh U,+EBn TӶ鑪`#ao:ca XF+M$w*@G I []pÞ](.tsA'h=YEHR,o+l^c /Ȯ[gi$x*}Nqxl,ٯn K7ˎT#eu/ **d˺Ś0 d?N&2@TJjӵw LXFK9Ebp W=0(W%ًj޲o^x|B"ejaۻ^B/ a n I;Ώ; [-ASȌ= ?UG] ~L h VNyզ<f7|JYFt7^1[#C] `)[f?؇p Pb"R*e,)|Syy F M lzu E!v q|qk1d^ӄq M k ci+
+S#Mw7B$_(vx^J{Y *2AB"JOeg[XŮ65_e C# .Lh=^]:N M7C w^~:%+ɓ'7~"t8ke ·w1m T3'2w }\s JC(9So38c "U.Q0>bKw#f1{Sa_y$ϚՑ3s;Ƞi M\)0W:/M?gj*ao;G9H.ԬdѹK9~P
+[H >S)U@W֤}Uv\5z{z0 c{ DWmlzO/mѝ] eI8";ed6TQ) 31|l P6Wc7b V!ͪ;a AdȪ' w\Hr WW Dg;T Aؾ]PGz Baf f'[~t B!.ѝ c O @!=/a+'?s Qx\65q.p).<X8i VEّDa {Ư% .n6M}y HBq D<wWi 5b+s L(ADAt5Ajmw EwN}SX5B8%u5<$*՘˷ ` +"?Kݑdį`-sǤN&,Z^@p U~L,MB^ մ {
+W L<'.)k e) )k33- |\ 6r Rc8 B5QX
+fb%Z>B+ <Nw N"Բ
+574T
+f/W8.6$ !l* ȟ5^ͯ2Wzr+ lh Ga DU-Dd T+Fw:Sd6TZk YDMWǳ}Q2%A[
+E ^X (Q÷Ʋ$Qw-2ȑYp=0f HW8ȅZm?D0c Qb O`7;SBQ=?嚉wb W<j ,Zk,2 b9Ybt:.;ވn +'z1Hg0 !VD2FҦ)'+v klmu ӨD47 M6Sԅv P׀|b YJU=Sٞ@ Yj|q3;јs)J e^;- KFGa[UҌݳ$DPH^'y+CA-}RJ:&8z[-n Sǅr^RT^62ܨ2Q%:`E$p. "zse$d IDe/Ե]o NI)T>h5['' \AabߜFam~_HEKGA=r벏nG+z|2#Ib s>Q.n.pגGhϾ O4%sf BʹZ;=, 8p&'{@M>%9۫7鯇ؐn~-ct UVw'o Z# > CW 99 >ko@Uz'
+4qz0DUٴ&8!așgRJ:D
+Q~< چb
+FZd K5 rFOOx N j C٢鴜L, ![G `*k=&%X⡞2Rͨj*N X5Q W]:1} FH ~p#s(vX\ $mo{[4yg }K; 9OƐכ^ +
+A1n ( q-`r AS2CC|I)kg EN)wUZT,em$:DPRr I@?1i F(n|+#kYԼ0+p鏀Eu ,1 ١U :7v`]b\u|"-e E j
+K4Dbab=ha^7 6Bz8o9;5}`2Ot. Q2SXvFFx W~Ȍɗ8o(s!J
+#7B)t@WYO/ҽ'M`˦TSk UFk= >J b-γ~D dҾG$h R*3x E RZh@AǴ/1Twr Mue Wn=
+E>6Yۅu.?ݥ4(<=$N. yI# gӮS<G}ء(@Ja&SO2T[Z1 >ptzE c{벨q L6x D|i!q O͔_)_Sݣw A! ^=Vl 4{ k҅%}f]=5ww T֣J`zvن䫨N #<G{]Bz tJN.i(Xp'Xv<ضd_5j Wtc  Ʒoޯ*u2&WmİV; -SџZ~ʢY`T́v#q R;; NM1 N횙.g Eܿd `-<b >}6<ڷk-!=b=ectT _f)[*b KGj&$jl237 *0 0G F@k Cj  :)D Q V4;=~t94
+''q 匱3-8y Bf>87`ϣ򖆎XX}YCؗJ@((Z  Q "#b+LEXB~QW[X}PS<X7q9?B$wq bڠ i1˞Kͧ Ͻl)p r?s) 4#@װ$ ]LKzΎ ;w4 ^Ffsm B2{
+a -?b  7 #? ouftϻ#}8[VOv B2c"܋8ww`bqɓ*b V !k 'W#{Lri3趰6%$ݷAq3E,;2t Sy=߲r-mr&GEݬuRLZTV78+/סI>5qy:Z~ƣ~>h x F6kj.}o$2|Bpr S7 2a PGHE *O  _e~$;8= 9 ?
+ (I=f+,cd)5]+ \= sh^ K}h:>'Y+%.6h&+YԐ# g=&#( ^b#;
+AĢ;[:)= BUk M ڟTXg 5"gg*-?ˇɠNX'@[34-,ؼϋNi"+sc"܂uɜI)Z~ɂH4w4>g:rbn 
+`n E (!6n'=Rw|@<&\*`Qsꑿǽas $ F]^% !Ob}ͪs K+oڲSlMu MJ{e3 Z~Dz>}'A@bbewϼ?'yfc JIE/z.nod F-Jf >}NB`5]w 㿃1^j9 O? 7
+%!PS-Adobe Font-1.0: Nimbus Mon L-Regu 1.05
+/Full Name (Nimbus Mono L Regular) readonly def
+/Family Name (Nimbus Mono L) readonly def
+/Font Name /HKVCJS+Nimbus Mon L-Regu def
+/Font BBox {-12 -237 650 811} readonly def
+oc;jtD[1ƅp To9`.:yp J*l'e }#)&7+/^ W{LZ60VQR^ λ3r)#v$p~c &'ſ+ %;a~!ty`rcv7w;Q.딸}t YA{Aƈ7j%Qt S2ɥ F)´0 _ %5)ෳr]b,g=6>xx4n C֊6 #@"Hc:ulwb F 2ALr3ae81G|)/K +L, Oe||5q7\ d er,]6 Ckg_ BK)6~$_Q>4B+ڋj# r?#,)U'tl Lv OǲPg d<Z%c Gͅ8AA`B 2 F^¦UD1=<e Snrh~j* Qd4 ?u_'G/ [1g~} (h泬6 I?YNO~c QGj>QA]p~Ь:+f6N܎=QA녮/K S4,ɤq PRPKltѱ!]b
+OZ<Ǧ/+:Kɦbb#B)u"IL#L3PDf$FV֮6p ~@<, 4HԼ̫j1 z|x K09A t䋚t UD#E-N_.~֮$Q `<Rq e *$nۇcX՛\i{C2pחئ1Xm 2|LX!cѶg\Gbu/9V7B*1;GzɆᄼ2Ӯɒ 8bib̘I7p Oi T?X׀ɵ 6g Zf Q<C5Z3}L#rǯ!<=ĺs S\+39> !3<߀8p93<H@S7c?H n8߹8c U[C+hӠy3 _o.$U:w{ym P}ۭ
+(/'e*E   X㔋Cv W A CY^4*t#џtV՟UA& JP3 q|T gmwe AP 7q 2\ {Ov&[ȇS5KӍ1B_h@:|Yٽv #u㕛Nf5u y?wjb5MܠDLl|bc7T9Xj2IvDK~q# |#sq3 @AVlf H?LXȄփ   t<{.RTP^5; Ad'Yc )UM 6SF[ר; 7)Wc#f3
+=c3[lg P"G6?ʛt E V"_oX>?c+H % -kӪKUf 33WsA d㟻ܕ" Dd4ďSd UaL M(A2u.'L/GM^h K-z RTk1k
+us}R V)?F ˳W >n Ntn鋖g(t_"Z Ȱk O7Ll~{[c B,G8wup RYأMӏ`j mbfĞ;z I֔O,DƠ pm@ } 㸿 G#w'-o!oES|ؒxX:@M x^g?)9 |@[UBb(SnAy P4߂)՛,w7 a}^ uv%Mj0{Jjj ZY<o Q QdrwΏm k
+[RD /.C"RNZ^F:Ö -\`
+QEWej y0 ֓`x#߲Y'  jګk+N(Ufʣ
+hۗU:|Q|N'.MxŌ>sm~\z]yo J D eqg?ٱx GP=bܴDr+\_P%ě Ju) q Euۛd@])8M9ZhL.2%nl` S%g M1o Kcm Td1- ?\㭑2K89 Aɵ5j،&C
+R<56rwˀt
+Jw ¥/v KX ʯ*Тv^@ c*+3Af]kz\K_سxy H%7 o L$/{f Bi aa Nˬ%H | MOqx Wڰd*z Jx K |lb#]"Nh~Ht9c,(tG6X y3 e H_w2}c#FA0
+ZcӪS=By H4ǧmŜK͗f_ ^S龈{va (_b X-B-uޯu Pk M#yzl+~F!i Af^>3Ի58J3 V*t"'1
+/ؤ[i BU$Lc嫍\Zojyz LOs7͊M "m{(L݊{ CQT" #3ltufm<{dvV>dT= =Z89?~x(DQe G s
+t6J!a FS*@ {t҂۶ _//Ⱦ ch$
+N~Ui  -A1_̻쾄A)Xf ]%=UO ; <^C~\#AաDe UAEp$&b|En\k{V!?1*ތ=  (s Ds@shy]c ERִf]VA1[ 0@^S
+:elm S 򜼼Fn+w;>u 9Gˏz1
+a PV/&NIu|S̺[F`F #+ѧfPIlnӹFrjqU>3;Uz HYԃa XO{k%v/| F B tx[/=H,~R $?
+_lmz Ia1od{GϠZ, rܾJW&1φ+ Pdx]Wt N} ^ X1\,5A:m4hn=%A܌Mc Ca Whpr]|<DJ|H~Zl{gl rb0U) FşYQb\U::ꎞc Co|Oq HECR^:@٭ .̦;z\֝6u Cf B #i6?J~;c !:th<1px݄:ĳ"#8HI϶SGgo3{9%Uz}d>JˬH-X?A0G'/AĨ\ Eh)k ~t#&Tw75H #h{ʙ6R I(3^x+y=y 4p2G=w g J)iǺ p^ąY*o6a ;˓ip L_^ m]ٕfBkv N&~ $ &4|;Yi91Z 9(9_{i Lj Bx #j,k_[EJIѕQЃETgw} zٰ 3~#Y9}%Qm =Gd&f]Q^D~ V.,km%ra I u AG80"tk`۠.& h7q3{U$l;ޯƥW|Zzoqz Xy LYS} |*#YY?S*ڡL\ EE -v;nx` f ;x޹X>
+-`e Ew$ m4PA\o n\' س秘YZY`%OJDnDTlc|wc)r- Yy\t H @"|Ƣ E h2[Όjޢ{.1Gqu YM<UQh zhq n%C_p`H<֟ BN}5g_) UXC^N?>E[MFS6M/
+3bߪi S\f)b vS,v Li 4n8+24jhTf C;AEE,І.'em  lH} e*h5<}\LףF9^keӣ|)#v7,E Jx=j^:ol E)+nc C>"ǰ`g Q$qxe6 Hӳrc=%RX"1
+~ 1+Q6FKnԏf2b S\Χ&p59g6vf4J&G<w( _8RABHQ!H!57L^Oζ;j.P˗=;ꉘ<hs>X*[C~TgȅADF/4`LJEtg
+v.4D`HN7 |n1$i ',<XM5z MNR+Q)ޠǋZm WXɋipj#^;ESM~y-V<__ݯ˶,`y *d HEx WQ{qf7 珰v:R,+ ;x IF5/cc Y= m Ds HgތE8؄MX6"CDU%> ?Y%")^haL Mz Uk4S  \R?v͐r O2 ͢ *u !okո zhB]~z lLыWXJx[Cx⽖,c Z U;x f Vpe:!w RL'
+*q M)kg;>hkr M>Y˷J47<I9W3'I?%*m;&|d׳纎T$Ш!I
+h#6j YM'<7MigjC&n P&Oֵ=^a& +c -@F(-uĉg_m} ):n7}1%o|м>9kOfb D,p*7^Y Z> Ht
+>rh%ѿT]*"c1t6Lcls3%TRh H_ 59@й Ieo ANP/oޙ~h X G-a.FW GZa",ghw0@T@ λvp M*u
+#Z6frR۽Ԏi P$hy2eū@b JFe;V7+ET
+Eq<š#؏QCs J`([0x Cq'w$pE3 i Vn KR.*Ɔ,ɟdTBm N_)CوKnb cvd VS_䦐?XL d^Lj&ܿFE@: fzv BWk BY.j$7q=:>Y~tę|󩿀FXe $B'8WPJܦu[c4ǱF: %؞vopobk MЎWݒBF" 4QJ; DX\ޱ%j*~&u): qᒌrmW Ed m?/ʵkv] sq J Vg J8˨[X{V8?\t Zxk}u$}:@^%p Z~
+yk8A^r=d U?<T#s+s)&t B [_r:! `: ԍ ၦ&t@ꖒ"*#>"*憆^u Tot6JB{.xop!/~SXv J3)-&Cx5KJ#x񝛻Kp (D[$  Z2<! Mhju]S^c5v Wh7Mlb'o8$ukbo R'Le-9FBD! wΗw幵 'A#NlV l A0`H]ˬ A<m XO_+nw AӀݨW2qyš-DHԭKM `)Kz Cޠqv G1C.G$+ P񹻅~k٬y%G# $7 B)@iׇy-#~a Ǔ`cӒ^o={i!Fd I),RE-pѓ^P`%J;jo%1Сj a=>2Mr8V;$\sg=FH=#9M <^`wċ^%Vy I" ^fsa8T /  TYY{׫ 12!z?BRyi "Fl
+ ^M~(||{W<Fy~2y WièBA2 g]):%G6r uY* ۝+a\LBfbp5N!Dh/y; D|a;virv*hhwzfӶH\yЁݫUq#Jjư6'UM |vS {b#9({_2eĕHk?EU91c*%l R{L`?+ζWV$) 8Ya CGD?|~޵Qk"Q rV 16.?k`C"ww \Cy?蚈N ՚Y|VWO/($|oa Gx'IOe\@j[f||m Vyc0Bn
+Iˋ8o Vs'werg#BOfG|8 PNn'o87VkIbow Gk`<y{Q[-י.o қ= a)drl{knbb Bx[Cs/ q XaU[DDI{ w Gh55~@NMޙN!a E] ̫UM& DZHRw M_3X/X\ed[Ns y Q/ JE^h$^ )@Zc J͜@6p %=ēW
+w S3K.9yq320 ݶk52\)V!*v Ml T*դ:: F87BTC[5 E \4Ne L}"m L6|<8PE'y|Cz6&bqd1m IN]F5, :Qc>q̬=oј&&¯4䜤6(Nw?YBy _{ k)u<4)>+y ʄ{ ʥof&b΁=1g!)3\= !`K<,m-E
+u Z٧/_ZDObx:@
+} 3Z Wy&MzygN;? UE͋DK(MLƤ )SB*R<ݢ)C?"x W9XDK@9 ELj E#J>9ip H~S8ax\~],6_3cit"$6@[ǜGD|Z3[c Ni0W-*Ch(gdlzll!H3hmy V8P z-1J <4~\r8ƔUF+| kz Pq_( 8g5[IU]l OIJ*? yk8 =_j1XW6;>5ep (ԜWytՙ#C&}
+& o5
+>ݞֻ8ӣB|q d._}۲&LؙVNAv 8 iqq̇ `&~R[c2
+=$!6ؿC% 0l;,Z{>7uΰIos @D03z軧`,v#Tĳx%F0ְ,!]5 }tk;&XUPASt!t Di#l<g I+v c M<!*&+'/>z>=EgYWKUU Gփm c(*eb(˥+]iy᷼a,tu=!T|m 8.v V^kp0!7DNJp Z)X3y+ Y~dFg |_귎,Ɋߑ C  *n[9#z >¦Ț[ʮ/e8=޵n Eu^:HO"T\2m 0Y* ѮӢPB%4AR?Ѧ焔.5TB7K6k;]Ano`!g RZJN/{RO.(N4?,ȽXzf^ Ͳ)x- z3-tc~]Dc Q@ PY$n= +s A)P[NtɊ.bs#V u5aRո3OW3ړz A 'BDI/j> k U1t OԀ<+71J/I1f R((Rd/Tm$푅7=+WYHޝ"b  XD7~ +<K]A^n%-T ؑ;Uv Jc N.?euo Ey 7
+;\DUIdBC1j Gx*ź\i qs Ck U< 쥔:/lf1k x Is[G #Cz2qπ 䓇U9 uv RIw-6}\>9#6YYI7v֟YTٞIp} /"KG4l# b؞z O"W61+}Fpbg R)Ab Me TH>v+j R E-NI&& JUe?R#3q nc 9o`; /40
+%!PS-Adobe Font-1.0: Nimbus Rom No9L-Medi Ital 1.05
+/Full Name (Nimbus Roman No9 L Medium Italic) readonly def
+/Weight (Bold) readonly def
+/Italic Angle -15.3 def
+/Font Name /QWISGJ+Nimbus Rom No9L-Medi Ital def
+/Font BBox {-200 -324 996 964} readonly def
+oc;jtD[1ƅp To9`.:yp J*l'e }#)&7+/^ W{LZ60VQR^ λ3r)#v$p~c &'ſ+ %;a~!ty`rcv7r A
+exe@P?GX
+~G]ًD_EF\]ʫc}t_`2,@ҩ pշ( o џ?WI 8wu T j5Ʊ\87%y\q:UC< k$x WӵUlÁ- $δ<;e Fy 0d y VJbY3淁f WܶZqhi'܃b' tmW-l FƦAc Y=@Ǘm P?P
+y Z٠J JYMc Cr Syo N0`pfqC}Ao?&Q {CP۶R "t Q Rjf J9B/v @޸},Jm Zv R\Үe,B}(d@
+N(KAܼqJfOm<EqI3LZ>IMaū<e\ q Lmgݪ샩{ t HE[fno^YLk4\r1dk Iٮh3"!&\̞ a)щ$k QW^
+p;NAEښ
+s{l-O 3ĝ{s Lޤ!g;^?  "}yg?QV 1Tk . xj{<Hz ~ s޹ng'cX.H #_s{},C `, \f jhm# o 8 䅺pm}T-B;\dnݶY0ݍI\<ڙcϼ7N̒ȶХm@0B/bf bxmg C4{X[@?(F٣ H#;$ZK[0V:70ҒR~4u%!VEWK0l''ġ;J37_3؅4=m SWO <<TS}mR3o A3: + Z|#m|Y}#u Y6#4Hz[y+P0;"NV2VE}Sc 7`%Dd[i-C>>\ *y pƞMe YM[0 +4(2*&a } jy?y}U$1}$= KͅМ{\4^[ab=֠FLf=c>EX1^" ^ҁܔ ) Kzv_]J<7tj"ӝHB]~_I#m WEM   Ҡ<I÷F$F3.ڴ=4K[?*_;di Y?Voe>򒊲u|0"w)AG=,&Ԍb̫rwvx]ڊm)5e"+5^ev]Se(šaƂA u
+7mڕߊh LRt2^X l,m| P=P`"!C F d XE m$6}?X4ĺxct>o2   ʰh/ p|t{~}/d3+X:N*Jjmp; v!7o-H'˒Lwǿ5E7}ɑdk6ݓq>x˹W} ͢ŮN ߥGg Uv Z 2|B ZmwkՊh't\<ݗ
+Ñ d Z˫"/?:un MD[:@˟o7u:U (j,Iv U tyt IWD՜>Ifrx  mn+{:@$E [kó V  8 媰J; 0 ("ͦ&KWr]fkĳ_#͉1Js Ec Hu Ǳk-ÅW~0\NZEm? Tnߌq J-w-Ɉ+}u(.YP .#F ̏}LEEŷd X:t VM2f LQ0f Bu [6 FH0n$x
+;m YC|Cv f&᪂_ T7/+9Ct,Ǒ֭ u[f Sn"{;*h^b6֭  R1)ٝ4 >od(Gz p[[N!LdāXO  ypL *<gj\B-^J|k&;u.x~Ff۲Ijn&I&Lv̙$K"Xe1Ժ&b BP@>k*I9~ש
+s_ t.d9y a Qim  Bɶ 7§F`vҍz97c Bk T䣨#*7*3o|^u'_Wat)\n"K2G'_g5?)Wb?7w k ɹ .k j Ia ^)^ s)Rch1$*P3瘚вАo," ~=V)R3^Bϔ|Yl&A X@;Ld MWPp/HH)l" z˥ *t*r RK:# n q i5oq0 6?x79*p/b) x U)8q^2қX"m6ٛf T1)[- V昃;.GvoVW7f !*3,e6~y[m Q /KVxtx*äoμdĭ$<^ګɓp2ż\ċl ߒP0ĭ0Rq٘ ~ޘ,Ҧi-t5:`6Ot Sj?;/,k1O M|c Iz)t KET4p M_{/y Qb$V fb 0d")` \l Hh]9tǪb Z;8 l§&MFT]/NY`t$,:p_N뎎L E&CQe >lc~O\ y6&s *5ԨOcm 5Ԅ6l[Ժ f?L7L_g4:J i Wgwh";c(Bh+N'fv Udx0 {Pj?}* DQAGS|٣mxgl% ֟ E/\֎p_Zyynr B b I&ovdw Mw@qvMxeڻ8v
+2~9)d6Pp NOs Lw63Cq~L؁W;a5(=S%n# U(UZ t Ku G\Q8䫣n`= 7"^>h I⹈Cb P70q}o~;(!3}>:Iv8˖ :;BDYt@PC) , [`mbs]h,񖪹(H=;+׭2-2=.7HITsshf IPb[q}Kbu38=ܦyr ĘKR"$o}+_ó#:\/s}(lүvr#LT9Qt D7+"o3q Ohuil ϣXF I:n\m9d.V֦o H>ralf>m Peކu(+"o*~8WӖF@2/*u D.q''qSݴw N0 KR]a ߋߋv L||4 тYH\Q֒@\ $ո(z Q6mr#tB} +:R'i'].疳:z T)=ے"L$Gt`c"U6I {Ɛ ($#%CCQltb V$@'xyq8vh Kt h Pչ!> &HӐD}4s ,οa . S%l=mqr2>X 'VQZX "6.܉Uo(2n0CO ]jws:ݥ.il: ^h##}LE-/M"I*MV/JtrmT!|쉾<GH _q}1r,gLq}lhϡͯ1 8T%]^[ܚO+Fe31!Vpo3 XZ9 'j zm V:& l~Dmv P Y\G<v4,'W{ܚw DE˜5M4PGGo 4qѯn2:
+~ҟP𠉈MзM@*Ei= z#Ж*K63zm \OE.QEDA|df S*<s Mt'C*_= wx= -s FǶGh V!*gؼfw ["_*H5 4o7v+A of:߀G,y vs Wes7O mlƄKA90 -y,ڒb Z9PÐ(3솟CT8Fu9ҁA9K1tݠN+₂^7J~ޗ@mg l}-*[ H-F[X54P]
+667/45ڲM1+ *xR+<A.ZS Vgj]Ӭ!m=ܡP8zj Dln/uj7ڢ+w7%7O^C Ft Sb\^v*,XRͽd Z 뛖v$ e ;Տ]Dl?=Ә%/R.ytӘD2}M 8bHZl Cִp Y9V8UU۸T X 1Up X`Ǿaf$| z^EMk\$>j .Ԟ )<޵7;Y@] "ys p݆9N=d<a J!{M"9 "n<-ɚqdk9<ehެR#YT |P2p
+؃k.x]&\]S,$]Z{l8un H̊]g F4{k{轏M?3> &.Uv8/i uxaa"`RT^5FE]àF\NbE. Q ̥O wj AEd颥t W?"bf K BK@DG`x X@Sǚu-,\A'xdf C/{Jˤ>,c@f YӪA#1ӻ!$u;T,`ATP2CO]c Aet9G]K`#"PEM+w O>ʹh KZFa U{=<,Ds,7@s* ,j!#r $)W1w=ȍ@()<97sΆDU1l`I 8?QM*}2~̦tʋ9'Lf ZO4@e KWs Yj X-˒%z[O)\cy-Ԉ%NHՄ'
+ڙovz9_jhsЅEq?f<_.`u SW !&<ge8ж} -z&,,t=k GJ9E5҃n- %& m KNIX&'  )њpRDk1 Z#= n}K v(퍻NN@"6VK.,4 O\f(;ז6Z,T ee\n(فT a Ne[ xzi CR <w $gm&o; 5PUu P!n2G3}B%{˥{`u?r6 鬾Wp.p-SV'3b"c  ?`Yf Rdq7o ;o Iz`|4{c \'i Ss*2^o
+t 䕫c c9Ӻ=MGE鴤:`}}ZbCJ
+.g Pm ?1%`a7:M)Q
+_wlx4UC"q'v Ie2*^=_3SQ Jw Z'DHGlt|kn T66 u An NỗJ dkJfrwt Y
+] |6Iy&쥨qu C c,%9{1X ,lKV;Huo
+Mǲ)$;Pd Ab D>Laܩ( t I;>7N+i:$oFNn7xc[42 {
+hܪc,Y/PS9Dv딐&) 1F'\Q\횫VM~ l T]ĹŽ? OAK)]T Z: ah2ه ͣa\%_f ԊN5s[cZu Q5G y S+˰r U}^Ｗc O]=q3X 3>t'AZk6]\RUr²t D:.W_X
+(δHZnfkv$\G64
+Nb-m5POY>&y29Vs&u N4ψ 'f#le`-&+>D1Q2  S":̿ ;O-7\
+%!PS-Adobe Font-1.0: Nimbus Rom No9L-Medi 1.05
+/Full Name (Nimbus Roman No9 L Medium) readonly def
+/Font Name /WBTCGD+Nimbus Rom No9L-Medi def
+/Font BBox {-168 -341 1000 960} readonly def
+oc;jtD[1ƅp To9`.:yp J*l'e }#)&7+/^ W{LZ60VQR^ λ3r)#v$p~c &'ſ+ %;a~!ty`rcv7p Uup ZJC.d Mf*/+X.կm MV]Bm DQuұGq  !Ut
+705/J3(g - Kx4z=25Ϥb~5N>be:B9YzbڥX< Eu':L9z(bǘ@;)Xb:ȥ"ޟ:-j y
+iޖXg-=׃. ԥL+ FCe2_0E= o Qp*9g5 [8^q K9i&Ǘ험 .G*t M4OiTyu= Otq޴Or k.;@|6@%huT. XE+@R@{i H3^ ^ݐl]Hyİ;j Fd D;.VI_`\q U.8tsf n>n ]Z|f7G /D?h*_f/pm Q2-Sʺ&o4c|ӄ!`bw+w9WxÅa)` 3wj=?*r$@BS/sp!C9y_3 S onݜYH[3[֓^ߤd}-`<]V0ht JΧo >؀xb P䱵x G M:#gg+,h  s2<MOpc.cـks KRYu6"~ Bd MP [y=[yj49]&Qq=)Xi t(l H<Q"Ϲn L?o=p XxbB+͌]e Z#J0ck7]33ce} {by2Fo
+ܱ`zսѩs)ƭ[AwyϭSe+/j T5p M~Nu Qc m0W-*j]l-։>,h<FW6f]Nc% /Wm: ĢV<62U/hz+z X e@ޯK YYĎ l Ou#-f D&7ruo#bzv`eƥdMF$la F}ӌI$̈ !V"[( ?[E 7;|z Qzfjy.ʜ}, %&⮠RPzeMDjy P Bm  9SPa̙MAj{V} %')P!6-wt (,GQ rV 핮B|̫??ʕrd>m4Hh U=^p S (Q4̆SUi Ypǡ:7;>}YJB9B I㾖t?X- y Vb+/WU2џy"8 h F=$0tp{ti Kڊt PEn G76m~8Sgr%1o7Enlۮlf'ģX֝r',k0~t":UVn6T]J%9 n X@F*)φP>,*Z ? _3 o /"$4Ng]tߚaq AJv0ˮ7r9"⁶f9m4. 9|xsy` 6HP@!f P1^_Q.^n'ZIj Q,2 ýM
+N5 b<zmue%H
+XW]%8uބ,m0_@KXDb g J_ cz,]l If NM2x9M Ko*Kֽ q P4W+.%]DG-@@)ea V]*n0w۠k0 H@Lc HZD+55Z m d FTo̪CV|޿Oh%.7Kd.Kh|.XQk#R0B"H^;k,Qx8TƊ3T~w'o0Pj4%ߓ?"}yn͚F(&T Nt R QBDB+$pס"4F;ju67ѺM:vʮz3| ) QP4/s$&q,`!i Ix P(2 +%n;J;#W(VC&"yamcreءwdoAI .H?"<ҏCKtgVt~+Uh@Fֺl ID 5oߟ[nwi)?_ǛmൔRu dqM(B{٥N`|V'o %g{]_4m.j LS |VFR_YL5Զ;4"v SSfi Hmc8רQlj Eh4--)u M{
+Azʋ.-k 72 cJ 1; Zs"%+#ES᪽E v=`-JKhb Ri0.:;G 8 s!Ls3RBrDpt7ri[й ^Iy}4$ ۉ ۅq MH+n}v GR ^H+f&>՛cB M!C 7a(
+JG%JZDs R Dt7] i!&١?Pt  Q^GպϐO*D W>}5š#3 -У9a X#Ya"V w +o>bNKK-(<%&o5L 1m F ط(*q2j5,KOUL|6Fw'I>e]e>e{w/bqS@D)a1=v$P]fq--98*!РPJ6n煉KUp,Sv]!9B?O0?/J=i Rr`v Uko$r!U. "z 9k6o x ZzqӳںSkmo S _=5?+_ :ITe PʉK缲F2 ON 9)}==HR¸mv fb3ǂRE`{̅ RY6k`R nbz ֽeWgm Os}؇~`싫 g&}$ l L׍Y 4l+BKV2t1W楴7@"Td>$ %fp"'`M ȃ!Od U6v/=܄kٓfï:k  8+U,g IY^JԼ%X9p{ܕ7C 7b L<:\)8|>Ό(TV[bϑ^ Yz*o$gxݾ<WǼ<;sۑ Nș)`]U60`ű"c<4 9 +s A)WG=g FȒ=󭖑"5W/g\ gl ԛG۰tgኌ s L ډr:l Z Po Xl3ه3Eɣ٧JA-,ţQa"|I\֙hxہ!Ii)mr CIMO KDJꟗC'qw1Gct w4>,Λ8 ;l AɻnP@_ޘ=紴0px ~`(m QH |  %WV7ϯ=Rv~PB\ o]{lj;>{P K+
+z9jtK&j M𴺼S> 1Rv R kej
+7vh Bci۪#N΂2h$K4LG=%nh1/֜ݛ)/UE3W~'K ̣ so Znwqd3VE| et+}c R7W)'>66q LyזUm;1GMCP1m W*Z)!t1C *^Y i
+.P[OD3 H3Y[8[B>߼Fg]7 ٺi})= }[@Z:ɉLRMz-<J+Ě{{F#48uff/ x JJ3?e mu>z Ok E&4ط+\l Q CV3%IK#spot I.R[O 6ǕZJ< ;0!שr%.*U0f̯ 2|s Kr0u-?Io_!RT ۠ 03/! XŇ7 C!L :Ե쨭BA:e ME}i~ J Oq-tß ϴ[%r Fc*J~K\jc:YQ +F2<9u|[c VZd.nh?p)4n UXf[C'&Ģ;S6G}xPȂ0I JJ3%$BWY;+r G*Ы+WP~e J?L.Wv\J,e=#zp X#(@!B-Xk*4Nl Ⱦ+ ; :)E~v P0i17uLwe Of}|]g3Sb Kc ϋb&8Zp Xp ϪM "J] S(8L {刂Vs
+^`k߻Hof۫<VTM3C g M9sGDz`Z 2y HJ3cO4We$Sy  k PVo"L!ܵf=$n VQ ̀'>[d(X8zyd Ro6:g MɲZ;/d؟ڭn V3D(m x˲{[Kwrs}! 75 TAd LG1[ @&;w BEx$[V/ ٞދV,c=^,zp}@P\l O4i \0[b-c]H|.Cp TVW
+[qp JFFvz H ucko%<% wn,V m Zyi|Gzl.Z=j/Oo^f+4ƎW|Dt ZKJ@!a%ܶ+wE8 ͭ*s.ڌv C6ˁ̮/% e8pλ3 zcRեIG {']PBg+ y%T[6,:5Ak@A g/i άI))ØWA=-5i2BWy?
+,<+}[ SmR3B@ō\!Vغޮ0~#p<M̥|2@Kef[:!qs HʕJ ^&e AB LպㄢȶN$q SxܽX~~+R G(ɅL)hf,0 9l CVottm.62m?q顺J)"ҿ@i Ps%A=W 4X5r~I Xi Q"Y߭8H3g*4k or VœSzw vp OF]n,PsklJ ؿ'֔ORJ8j;J̿,BS~ +c IވHзg8c NLuq h Nh  #XՒ6m sr%rq<6
+孆F:wk H
+ȝj|#sQ82Iy/֡p8x Y<W2- ׶ Cpp1\< ;$k@ =8 WC2
+6)ж*w Muas3W BV\o?/Z@ˁֱy-c)X!d| 4+ӥa(k^ 7O6lp 7g Fj1F.Yd,lƑ? ^c ci&_m Z;߉?䄺xB"3Fq!.raóXS}M:9` <(" "kk5tf6H ;0Rύr4x!P[:<0m} E'=}`ꐭw&h Mˑa]=|u]A.ined<2홄߯鈀-64I`Wؼ%= 9:3<Hހg?yq<QF~ 2Gj M6K5@O5 2<& ҏZ^J$cκg X &p=Y6 Qd L?%Z#j^"y IY&mֿ b;#,lsݘ`Mk IU?1O0_LW !>2K a;JE* &I]QT5Zמ20/ 3 %r7Ǒ6s}DPc@BHYBXfk Z#r DI!#fd AU-'%F;*Op Z=n3)]Y$6_g CߢR<ft`pjkw Y^. 2ƝAw VlF]<a VMrz Bf]ᣤzpn Y,%> !Iu!6BE@@``k岲=f>9F~z P ot X5"ޤ S^vX'Vs K 
+FJ}Sw8)A>:e?=9d}|$j.?X]d
+9xwq15^TY>A ںߊݻT U|p C$c3z61Dđgw +j)5,LU
+Pf j=@v B Tm~K+O62qd(H;۰'U2!k <W8Ќ5v Z d(`gB1IbsԠ9*g|s Mm Np.0Kf A /|T¤*Z4+_]Q<OуoȃE?5[n:h D xir3[ 4~p ۋ 쮧Wwn OK"x2W|'S<lc<j,#h΅V8 .OGQm{0|k E,TŗH0ru
+n8вQbD9Sm ("43g)2$LK^;
+. .U G"_mI;3g. 02 Re2r@St#ԩoe2|yI6zxn\>0ձ#p&YKGs#o W6S9%ڠq4ZO)x HՙEN3?/u.?j0 q>'n"@#h6*֡g C#7M\2Y *v $p0s B όB&o U^?(؉EŁwcػK"`m~;LPE15ui!<?2G-x ]O -@$l s&e Od(YtSR]Œd,>#ʭ (a?w*jew `d Sj\L3<cz Ro">olm T !Cp e[ -]>s'Vj Za'2FC=6|_L2zjkcӄ2_#o9} /#gr! dy"``k Xx~ʓAGTP4 $ -bm1t!,]Yno}ߡ=HV4UK)Vg TN%lI%_qҟQEl]o v:ҵPC]s G;4 ' wn,-Zh
+D&Tː7~AއKVd U5n#蜞[6 m^ EQԥ3d_I4Ŕ!Hp?Smn)eꜿDAgfݼ:o  ; <^C~\#AաM.M& o UТ
+}Ty VYڡǉN* r OB
+5 mђ,Jݠ.I|hgȘd`7gz
+2H$O+*!IHL )/IFi Iɗt*A]-\_:NNT>U@ԐUl;xAAm M u
+?h(;_i4p'OK-+`W^'BK&ʌo ce "u5d3Fsr Wh Zg P$dr H&Vv*++S#M 4~Z],K }&2Qn\qkZ-HɎ憴2e R8,/Lv#XMԡ W4ˈGn2Mf.cp+|p{ffc G,3y/c Cq)V-E!}J "o E_#g J#^- m KClp QA,4`l Ww%Y+]r;<V 1ҔX%v1n.K?>09aƯs Ah` 99+4ɀXQ\h86i$W[7Δ>owуJ96( nc Fgr95C{ĺZ!N?CKO'QTj~SimNV3 W>tr G0 e] c Fo%ql6V 1YQ bal Fr1Rxҹ*c'u XD!1 9Lz7_]3v $d I;K"ڵ3r j ß=I9g\%4s 1{UUI>2 _s k K| XKXzcqv=1xωQxʥ=Bl{,ӳ勅ʲZqm0(^ l Qqdy OVl_k f NAFX. HJ3Vq XÄWA0Ǔ- z<| ="!w^<PCK^t Ra I'c c֒"* =-ٲݥ<͝u{#L'ɇRO6w LSq{F} }ʫIQy ?苾LTբ K.â+B2?W' *ʑ )*DljLo"Yx W9;MK) d F T|7L'*n~飚 8к=ayª,a C6*/rdvnٙv2r0y.)b`er~f@8i A3k ﬜/f =jt4է4+H^1q Tc T5 [4ZZ'"wu O5c3L3\A|ʟ|x<ʣ'ns¯Z{9A)\kf DK }3- 䒠v~z軸V̢ nck0\h FP D=SN%L;C#g _1t$VN9 ga CR60<g\mf^`Y mFN [z'T~wָi DvsҲ<Y#*w4 G7Rܦa/ٹA>"7(=R.$
+fav^ީ N. R]i M*Eiq Yl1؊:k<Ffd>ϼ 7Vfm [6]9@vӬj`v[K9i2f.B58 9N"+Բ Cq smnu-U-H&y9d ^۔[x{%/S=Zd Tdu.HJI ]f)g CPc1*u  ܶ2gp ze FVJ&HE^ 2̦E\[/`\`PSt A
+B+1Ck F BN %E(xWd!@h F?, 7j_pq 0,R^g)o FA mxh J{^Va(]Zi1 ~L1=g u,9G1V@V'Is6f3|8?隒@Obȿۭ\ 
+?v H;:OU>E*;+c$Php
+k+t`ض3
+RǣٔFؾ>I {a19+s \ޔDv;)B_7*Pc-D 1Kƨa Qcy6\ieL*wp JŊ4RE#<B-(8ߠI<O!`'" EJM0RrP˓FWtg'qәm W2SF hGB}KHXokXu'e\/Ę}" N HUlSc L\n Ytqeq5'..9Y^d&D 0(EYm0x Bu*u.Qt IЀy V>r D X]Gfz L Up]9
+قL7{\C[h MXȅ
+m Wqyw?I4?zz@h;-Dv[z= gc E lۗu1i Yj M?̀v0, ogk~ψY? Z p\܋9{&e[{P RXvv?Zd LA!]{E8jR˗#;Ol Ia[k OQ\+y<;ڔ/x(h+P  #, caSȰIb hBBTd A'8m HY/K=ll;r WC͘=Ϊڒz4זZ-d 8l @n.(}>'Lf IE%d2 - !O @v- 5"z Q 蜎v: YAX=Ҁ&Ka` kpe YԮm-*$&C8*CDm Jo3[ ; 8Z"0g6 ""y[LޮQ>d M!| V(ng@l KX":}xy5t)a L#܍)/=zl Dp [( 32 o LȓJ,;j Mz檏u CϝYձBnm Y⬵h QP} MhzY:Z^SP6l(p Yh+Wq B 3LMB 4"T 9-R5ו_;9 Yf D+ P % bs)v U5ŉ S ///?00U\[j We5"O}O9 V)3m IS})0u;! E+1m `c X CB_} y;,8Y%G<ng Eh W \du LCP
+SKµj J@۠+7]GM9ۏܸ=*ޕ*>ak !5׾Z Aw Zou K&~|G`ݶ|(9ػDE
+â^<W:'+ f O Y w Ht
+V LO:Dw6~QO_ˆꅻ@]w@shv ~F` u2g B+$;Ug}L]2+7 H '1P) ħ 3RZTۆv߆1"DZzhܢv,`/G1-E˩kR;ڈb7,I2$?p4#_]Dm%%"aa RGe IݘH{DE<Z>7Nr R[mc(Vz+g*r5)o =81f[ ]@m A1 0qz TLս>7ź_h/Yq&r1ʤ Nfi >=+shޠ?w] ' ;P# |ԏ-~U`aiɇ{0 v r AQ=b Nm;蛺obY, $(<; =f z(:BޞNt NW.o]o W,q Hu e Zm/y@E g p&lewxk:=Ɠtl Dx0>+߹6Zc% Z i  WD>&S " /   9!˳E \d Qt SWҲm*!_%w"B2%Kw2˂߿;0g(i.x;#@xarߋ3CboĽ1%7t5I~ [J0> =Ert4rp$@#Vw0S!x V! ԟ?N^b}V`! ]T`'Pg0ڡq $<Fo"v6- q N PF$v.62O(y~SR|Fd3^[l Q8%KWz ƌt IԷT̃j V3K]sjϖ#DcVgj
+ּ<c 6m IДO PȅwߘM6Xnm V4rsnq ʬa R$"k4s3H@Y(r JWlhwf-ADDFda 3z Ax I:ZlsnŁ.XEK 5$Ku3gQ CK\ĸ4#xҤK% k B ,EGA׿.ml5 ""ٰX ~n\p UP[臫Ta R^y^B " ݞyðXJ״ Xm=ZATږ< ƹk X+ U
+GEŋ}[MEnQ<%  p G˽C?p4A"FX0CeBCK`uth`_{{rcb*n?DГs 9Ip˹o|r E%?o E [v^8&Eg֛+ tmcyڧq Hd.|'O"x K h胪+&4,?z W61i z,$}<Xf no S.h Q`G]gta~'k M &z y!_+.9J4g CЧ *c#l xow!:0_
+%!PS-Adobe Font-1.0: Nimbus Rom No9L-Regu Ital 1.05
+/Full Name (Nimbus Roman No9 L Regular Italic) readonly def
+/Italic Angle -15.5 def
+/Font Name /NZJLUG+Nimbus Rom No9L-Regu Ital def
+/Font BBox {-169 -270 1010 924} readonly def
+oc;jtD[1ƅp To9`.:yp J*l'e }#)&7+/^ W{LZ60VQR^ λ3r)#v$p~c &'ſ+ %;a~!ty`rcv7u w {u#n"o Cz2(\Bsh0zh C=# 7|F#c;0 +JUv Xؖ |F/(3Ixa Wa X4h;F(R SBu Qtơп Kn E'w H|MT3l%z"r BRSf/>ۢ0jٌzh7H~R}^I|/1Db C޽6Ѕ6<*@QW  \{EL>.C>b׃TL d*Mh Q ~`Ⱥ H"j[4
+Y{ D>: c~bIN<W[qb = "غ/R-:I'  <6^A Z[ +յF'Tm D}p.F yy Mw 9(ʪO>SYX%eyΥ%M?8J~l' +m Cx M$9.\9:/ ii e߲׻U$i Kyu RL-7}ژc^ úADm@  ?dyh Se 2UL7u ZS3W4b
+͛鋊Pضhfg=w% Wwܷ%S3; JB 1P НLDz an .RW4F <[kq Z_tt(k tfa-UC]= K:N^I?Xnzt8lo9\Е 痤;"I) ^_}%z=Kifu;ǧR>a;_\D06ڬӯu)r3n`F}Wc.(Jo tb޲ |<Jhs&Ov? Ĉ}^P^%u: H O;.&koVԙ#1se%":.2xӺ+Az Tj: Xv H^'f"W%k𧼫INA>XHgv w2~7C CVrȮԃr Q\(;|{;ЍuәX _._8.L~P>c
+q=iČȼ'a$ v ѩj11Zv RH}QV&p'p^''q%h
+:qd Ax_ ӿ_x~r࡬?OSs H>R$ž>51XLf3R)ZF|ZVj!7y=w2C7A>M{#by;;= 3c"r T BD8.t B{K2l1x Jev>E(m8t f dk V5M{r\$,6鶧cj !ΒSDwHo22N9g᳨,  Сx$4\(Ɩ`f_^V
+g FRJB
+˗ߌ'țş '6-ڻgc5ܬ?FXE¨6Q m"/?:d O8%Ѥ9k<Ud[JK綌 *.Qhj KW1/@fct Yb8 ®'L}Gy f X۠Lxl  ƨ: jft #? Wqbȝb3CRzl G 0:P" z6;!L E3ޟB.In`[&Nv@^#hԸYumt GTV
+JՈ"6H;V ?nؕR;iЪuwɎQ!]>2۠s^Ã  1:(^-,7Q0!Y8/]NL9@c:/56$ =9a
+2)..2!4( ~wj YT 1GDïi ?͗ѬP խi` n D%ȬuA* a1 4_1w=b8 2iw&y G
+T ^ c R&U<HR~e~sa DX!K{$I]|Zg7?w h_uo.-(i M N~0U3LN ǹ}{بu Fp UoT*&;;P&J$H=|%:z CvkܱXS'4/e{>SUge66:`T Z|HҾ7]}ܣȔR|؎kz2B[2\d뿃F`r@M" c Jyq&W:x Ds CÝd3_g T=j URO=GIֳY< Zaɛ8+haiv$q H?ޞn Ms*2$x=!/T{ث@+wGӰj J # Clk Op&Cvm&&bz"w<7U QARy\%Ao*5 B%d̄9m381-Ȍ ԕ= j g$G~k̒]H몢3bѻrr<oXaIχٿb E{$$8al&<`Ӳ҈eȑ& Rk T%яD և0G,e粽 HȠU jn}^唒6
+U >ro Vk9um5&霈j ky WҗM;ޞY\&Y47(iu(j13R }F_w P@5ma Y>z4i<ޝ%L(]5D
+4Z,]o Iу V"<[k K4X-s`orV8@s U-a G8*h J ;jf|
+i8v=/v OX q[ ]gh t%[~ ֠[Oj O : #U Y# R q.5ˏ7U띋au$a Lفfw֯NҐa Q30<8 )8Mǀ ? Z.*ޫ>(!.΄[JM=h J x / ?&Eɶ\Mnv XYv Af Xd 7Eys+ڕɩʳbj5q GO (<(Vۋ $7I^ۡ6 NK!x؟3D=6?Cj'qȓo< z Wk+9v ݁'mw Z{6+W-L(LE (=xp SɜԤow" 0-j:J
+vk K>+EߠH;יZU'u edz L(`1p=NW8u#V ͅQ ~VQH`G=#i
+`K z Jn Xp sǱKmZ^Tski9[V_Ƒr`y%Aj.Z  /"Gγ#gtpw%͡ Yۓmf1h8r Xx YX䋑D!H!R3)ݣf46c֑|ti%>PIF,!s S̊]8\@Srږ?+hr P~<`!eİn"W1Aਪ ;qn C2`os g3HH j! ?AJm٤?i2KPI_q_ , 0L{Kk;Fgb EN  qO*P a @Iy^(bnl ho& um겾c$u F;9$2job L+pyj#AQe DrKav? +& O`й1o*՟$CxS
+Μ;? P]صiwZ֔"Ni|Mfi[974e6SQEfab6tt 0m%_ Oõu| y2i QLb>;yk 8 V-$PZ2.tBqoyp QEl d:?Tyk=4qcrǾJ$s+Q/òx W h7>~إ,n"χB*]8M#. 
+Gc A^ȺQL)P\R:[E>Dk!UR  K-JYHBuq|b Yݿ;p IeޛAI$2(#,#43D-K4]u ?盫II";5{X _Z H&6 oyJ)` "&΁KCR}35[$Q_ߊýs2# SdΚiJUΆNͮ
+l_ vv0>- `d V; If I_Xl BMR7"BO$ףupѱ,qv FNg({/(@Blԇ+󿉈Mϝ}x>' ^h :GH` ~Mƿ?)blo E(@\z.SO`Q+2  Jyr䂃Mi C2z X[ ֓u|:[oYwbʫ5=̋@ ~XN:~+ZQ$]3ʹI9 /w\ W Oo J]]df ϐN0ia
+~3e29B}ghE+<=?I|Zi |} 3`G7=uؤ8+v.Z K)M \PLъYWQ\7cq6Itζ < b-8`<~
+ohȲ~L Z@p-88єg O_*<vkp' ${[{`8ׯ@qV˩f Hl L ."I[.mo $"y{8 ~e G&D/|Ij KȑͩA/ Μ?6{(~nc )߆YZ_j$<a<xwi¹GOħ8-$3%ɻM;Yυj fˮ&z ? j(Tpʲh D زl)30  8=c M v v, [Hh Lue;8G,mcj B9 m c VAH , k VzZB4Q )o&k= n CzzJ=OGo :˲ {g>5GU/ 4O9s:m=f=~|9U9/BCڶ̍ cc ܭ~RIfbnb2~ h3r Pl!c.81 j>۷(ަs GĿbs!wT?a Y*64NR(cGi~nh YYSE(Sc AɈΨXff Q$ Y6.m K!uIkrqj/2p׉ˑjԖ 12J^!{^v_W=U5ɚǥ"0 ::QĄ8x[]v Exf
+J< ! - uVq^J{ m׊Mʲ#HiiRKnf G4!%i/,"бG==x KLe\wцP獢h I4Ve@QPưw Z3DI)$5e O7u:9nӉb/ j V[| s,# +MW+ -BB)Ysp4jg~à;C1>&iE}@1(7`zzM&%8~;f C/ ф۷œo C(+܍)/ڏ^ \J b Q;b Am8EJզ uc1b"t )n;s|= 2s HT#l/}5 k.1sa Tf õrGҵ@ȶ!NLbxķrD'$i U |R c M + %I"Z.k+$u AP5n. QY=+wMӆIom\/.*# j*<s`~y Ut էnd/Dcl 7DF\4?
+_h  T R9vSc B0_!d[T>`:G5W) h؍Szޒ"][`1}a;  k G ,v]R *Ykh P
+=YQL SG T¹O]ޥD3fӰDp L c_Ldil㽣r+&hIOu Hev֢gf/{` 2rKSGFe WQ>+]k5,׭*hc D!'3L5e0Lpo:_tu#~P\d Hb2ya S$hh T<*VC/ me#ѻ@W:lol Umpp/x6Na L>
+ukf9E'|~%'q7@˅:2wL_k C4*t Yeܑ=p Z d/
+u݊h N*T0ی6W8Jꞈ ԝ;[#j L=$6Ndt'>huC+  E LJa QP?7A񷂆
+^uБf ݼ*ҵ&ƺMK4}Av R8Yfۅh Dl XwW51A5,CXi\NJ !th>~ĻVF hl X )Irvf\m"m6x F?)ĸm `x|{c$ZŎv_k: ǛR)=h@J FCj AͰϲ"%n=HRY8Zsr뇙R{MWVL( .БO|3IXε)ger{Wz':z1Ӂ9d~e O7_ 7Gš9T,_ m٫5׎  la NIވHзg2_%N w#C}7 좾؁Otq =[rq@USv C KZ|ߒҭVQXivP$*aΏ1r!׶*I陼B\j ooáPY}zȱאf+:xz=L,C B0°ё؋Dr2#˯UN8
+,PC~~ژx^x P?gc(ﳤo<i\~p Xϙ #zrؕ>%TO r c DAFx\ J=Z"ÏE\ 7j FFk ȞJ'.)4k Xţ8GI؉ f$"~Thv6rbs#Dȇars:_11:m  t}n4e U齢Y˫Bp d>F =@w~Pcm# ;=?L$GLu_^*qٟ0m`_[2X{I g3UA X6_D$H;}{; (Gz px+ Vc [o|VAkb J'969 q-iIo1$? xr[QWtg OLV$S60
+H|NP4`ox63"YA@g9=fzp Fa\:ĂE`x?(V: ^!l[|Y_Hih>t
+Llg6a Pz Dy L>N3䘙79r֗[X0%.̽2nrȒR֣L|ZxԊԡ(G&=r TkӴAX
+m ZE@}n V= E8К 6 f<J xq\0/wa Uρv"ܰv#v;Ub T0LKH8cAYl0bؒd Z=u HG⍀r Jg Yt NF Pgg#h<:o ;|70t J#CNqݘiϕRjh^ wl Y#z/w X2z!/kuߢ;,x4y$d4<RK,Vb=mun X9r {@P[h X\FN
+AɅ=y Ft F6O:-:5e,XMH.4rr\(]/)x  '3}}{GZJ?s:5ap9
+RF^Α_ ߗ"ߗIhw Kvf:_9p͡B!GSR=[#Q?,Yu@&⇛?bz J+STC U \;c"C0 @kt#*ae L >,vԭՠ 2=-(Xo F*az JĎ4YEq B.i VaĠ("ly E -rTAyw AL$zߩV,~'QΗzbϐQy U}A+,jw{M|\V1It L=^l`߁gZ=.҂ʌȹhqt U1\92Wֶ֜yys v; ĜWs2/n Moxz([ 6C Qbs Wb$bk!HI^+4J0o Q҉ 'Ԍ B;Fe F}N^$>}3-u.ѵ Au72}'O=< B,,4a!
+![l?kb,² qj XؗM7LV-4+p EN; er.0BLLo$֜S^<¾jca;?~' ?瑷1u n E~@(%v3&,AOIZt T+ Zfc|79QQu WVN5.U
+Up O\ATP/Gm~pˏ#ۻ;b D0^8J$?Xwࢪ+X%Y0Zzn Cy= f| 'h@m r|') gj2,2؊Ѐfd QFz Fv/&ۮ'PjbK U;.h i^6r㱙82 U&Φ{nkj
+p VǞEX n}̶
+E Qthu+'^5Y{a܁{Sw_ؗcב;TBm U"c JaJ}GY5B8St {ow{m֖Ink Ƣlf Butu,zͪJ`( 
+M #Owlk*3ص4sf#q V!Z Rq޼1!:s WFԇewb{ߣI ~D{ӒNPe Uc0m? R<D`l*U`X1R;Qh I
+*Ww!5C
+z JOVl: |'"+9&͜;{Ff<
+_O k h-=v SNt%=3/s<cm0;<n|Fr Kչ5>B^,c&=b?8;؄]LEبP>i+U`41Zl Ma FVoՑi ŬӠPIW0p &
+XZo; Нy hv V_` }EՁi H }k T7PZKS.Ĺ@̚5; Uv AP RGQ|k`030:}b5}+mj+ 5PWJ3 \r 3/J)Xm9>h y JK"T ,c Awv TNXh=SB{g}`aq<Ӷ#Vw KgXm[aw~1 / ph{o$}Wv>3*"?K q]g5䵾hr%p VOΪ{p"{}W ^J
++.њns>RE! )n(d Q뵯EXæ9ǌ\Z=x̈́+茤 hsca DL1Hr!-~A6D3K$2ׯ'kmm]Yr R[@*HUhl.IO FNP Tg!#nM޿"@BZj#[..<ĲgIK^pݽZFnhu OX"[^楰B^y w{{( !誩e3v SYh MQ1ɢگw L؋֘ǭBb  " x Lt< ] $L׆\Qmsv^n,i9ej1=ui0m}GYnqx:r G"@-Zuv9A~0"N Rul,w#ȔpJ[jY @!Sycgdه[.p4%='!vԅ -3k~O9\хڡ*{h V] !z[/r Ï`lXpȅ  ro C&e} 8"Azc KGYa5<v&"IXk; 1!&$ >ntgb M`to~yv,@`;&KF-M:a Xf͍:uÙ5?e Ez˟hӄU[
+،g.ZUްx$i Џe R6[^ "[ng _ޝ@h~ru9}y PSpf`G D柷j |(M-%KfЮX l><a0,j[֕V 3q65P0~m TJ~v'rfgo Ya Dl;+}R|˖г) !A:f UB
+Y?7I]6`O%Ƙ7AO'|O{p T5Ҹ4Ĥ_%b +md|ǳ 0^|4` SN 1\ER7FS\D9? ̥;@u'qmra< }=S z~q[@y Y(R'B{,6, =D_, "zij0zȏ =0l Uc(S:Я4UOO
+~؏!?q+n5đ4]D0}~߷; \`%8MH}!"=0loș@SZm Yop ؘ=a PU^۠JN>k%{ѓLˈP0 y+f 
+[j b YԊ";nn 4 Mwf Yv+܂o Ļ?~$O^ !ѿe D Zi _Hhd B͸L 3"f Ph\c<C~է L ,2Qda>FJm _Ki U Qk) &?)Yt W~}HiԤ7*F4UIY%/5`IQ#@]0BDK!E {;¿+NC
+<1HHRu^b(/ kDe7U~UL@/$U 4ǟu}~n d Jo ]?"Qu|Iuh\2eץ3#r-_ rRn +E x3ঁe?So-KS~Ɨi Xh4$uŤ۸hn B̆ R=[q{kx }Sry/ds rrw Qkt鉋;W3E2
+3>{qj!"Aѹj]s H0r날\S/~
+,J$A FlG n) k*`> a&^ ;šnvs7-VZ]zw$:  >Uo܈.6>]ʞ9 T _FM%&vA5phs`)y[4v{
+,֬k7>hj
+D2n AV]KB.)L>K ]u Ajݿ%|'Nq{1Hn A a؍|- T1Q,+ UW=JX$,؟=WYP[
+Iч ]
+/r.N+Ma:i9~ևUIDYe^4y}hf.U* ڑ;<44Q,j 8n@[X21;όp0"ݦ}p Cvuڷձb|n"#Yg[ܶ}QyߪBŗ" Igg F E׎Lf}#? & e,05A?ڵki=[ 3Xm\LJ4>E_+w Z' @"Rsv|0"h7tuu )h C,
+:0O;f W@+$sy*u&}^եN?R 5g/qm CZGMWH @uʩ  TٷK Ԩ93揎3b Bؔ"*p<
+o>| klm O0A 0?  a)QD _ /ܶ41=2}Y! >!TЌ R.0Ύ0XBs]{
+pl"z E4#9@
+<^#-q. m Pq ZYa Zhf OBfh.'{.{Pyobևt۸ y e Im ." Q16'3o͢ oa KGXcʕrar SjMɺ@9 ,Lz UĠ-8˔nk3EW{".$\@n̽ O>c JFDa a&p'g07pd24@Mݲy}̉Tfs K1ws w{v+:j#VW㷘7mל2O]{x,h C[\OՔF ꐧ4w R210@/1稍 /}L>GZypf JM2;2I6HQk5ھVt U/ 䡾kZ `*v QW&* r VM2-e=(8wy !'X>y KC^XTb_ p C4yxf%&Ll %,%}T>`gYV' e6[4$Q?/M ώ]ȭBXVM?\҇Naz׺0%Dn!ދb.w}忄%75@t G  x5 Dn@6[M[(0HU){\<Mo^<MԎo Tq+`zfnh%ds)lx^xͳ]=cq G6#m/\Ք ȟk WBM ] NY"4Nd)7}Lg :GI~Qi n7{Ix tҵJTWGNk XFOf8n4f W(!Uv1t7=w Eu  #x Ta`ix A * I ^/Ys,yk S`s]MA5<"o;eb w ˞u՘hLS1JYp Mܲ_S[?QQ]ǞLIo 2pƧ.1.0lr'8Ŏ{4*Sq $K6#@!-sv+mhG-]4,QzJvo+倏EQATߜA F0?}a H!y J TL3I.?l(
+5o 8/h*[t
+νg v v`RH KPnͅLT8&1X 5za O^z Ccv:&x EK߃}v%]m\ <@Wph뇗3ͺ.Ϫm N/v@_! U=It)$ѱDKgqf/y'9a[A \ \'\~m J-  hIј܇- ڤ5ǒV#lBsn Mʝ}{3 Nq Y( *5.LX=YίLZf LIA~-)+^k~z P>P*4<Hh Ya̯URQG$YҘxv@=l X Ggl CP62/$e S~1+~ni NiP:x6Yb Ska Om;#c|ݢζ 8 BbPz!G;O.,ʶZG"hxхr - w
+jlv
+%!PS-Adobe Font-1.0: CMSY7 003.002
+%%Title: CMSY7
+%Version: 003.002
+%%Creation Date: Mon Jul 13 16:17:00 2009
+%%Creator: David M. Jones
+%Copyright: Copyright (c) 1997, 2009 American Mathematical Society
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMSY7.
+% This Font Software is licensed under the SIL Open Font License, Version 1.1.
+% This license is in the accompanying file OFL.txt, and is also
+% available with a FAQ at: http://scripts.sil.org/OFL.
+Font Directory/CMSY7 known{/CMSY7 findfont dup/Unique ID known{dup
+/Unique ID get 5096648 eq exch/Font Type get 1 eq and}{pop false}ifelse
+{save true}{false}ifelse}{false}ifelse
+11 dict begin
+/Font Matrix [0.001 0 0 0.001 0 0 ]readonly def
+/Font Name /HJCXGN+CMSY7 def
+/Font BBox {-15 -951 1251 782 }readonly def
+/Font Info 9 dict dup begin
+/version (003.002) readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMSY7.) readonly def
+/Full Name (CMSY7) readonly def
+/Family Name (Computer Modern) readonly def
+/Weight (Medium) readonly def
+/Italic Angle -14.04 def
+/Encoding 256 array
+0 1 255 {1 index exch /.notdef put} for
+dup 15 /bullet put
+readonly def
+oc;j Aw-ᾉYň5t&נ{h LGq B`d˗Pة|*x\ޖHt EB-ge dog7Q `[['W73s Z9 m !t AY!$t Y\r[u TIUi By[Ȝŗ3Kï6z J!˒Js &B5C"m&m1 $0m j Air OJϴ2&<!zy%=r TOaa7i(cyʑGוv΀a Y$S(CXq HNOp=i] Q5DZSL |Q6eh\CC"l XךGBx  W' E[M_HM6+cbp Zb E^o4ʠ GS0\^/FL~o/;2c>7.Bb R{媀E S.9/wG<#/[ә4ػjzzq ,I˂ڣzx b-NHa?C* ֨i֕,'u?(y/$p셝srψ SCo&ͰBZ ƎJV)Hɳqa?; j!8·'(zr>0t~@B7>tXv=ֻt*c h,߭y%bwbc2
+At5qm#O:Jjݒc Z$4HPv-V[(a75fe Lԍ۱2_xgc^L|_ 7Bc콁1'mԂ W
+o b KPf AOܑ`Ax2zl 6܄x}NܱǞ̖cv[^."cvc$#;a$3|4x߽  
+(a@c Rn6phؚZfzz?K $YJo/q.1f JBw'4?}D/& Z=Vͪ7E<e{|[1e OQަ\H544+ {ٗpi L ~. l R Kc O4( Um*7q K/Ī; (-83:6<</ęY :Dn Ft:#ʆ9&B:w
+TWE57LjbҠ^|i?f%!1Y'D ?5DoІs(l3Qx Xf7n G pr11V8يm.[}<7 ڻD*L7~Vs> ɍ}ʜDtǪĿ!X96E'< m&)JSw4!3δͺ ϳVJq,UZÄ[JսQK *L8ⅳӣ@0g|ȰF`Tk2қ׍Ƈ# xb`Y@ ɞno{av Xik$i='CPEs&>#MX6E!H5&Bc+. s1(R9 PZSIA H){y,䲚9 Ө蠂 ӎTs9hoq Va#ai$%
+eq#* !24 S"x SMGd+׼d.0r MVBh Qzо;7 Xb Gǀe4oxu$]'e U5 vi Un2\=6XF%d 蛳F!@}}q Eyba W!izs KB/)P Ȁ(e Kϯ Xt-}V$3Lyg X4r G[~W 3d<Dit\_~/̦2a(V2ڼN5>DLdu N7:~%Ǐ|4=R/X)$I՗- oZk~%E :A@%!&ѯ3f8ld MR-,0Fn  'YGwu_*b Xw=AYq>\;B *Ps: yk X`ƗX ){qbudog6Ņ)Y>6!X ]|Vmby1\2=謫p@Bo=E p V 5%CWTn*q 24L&}5V $10G ^ZԖ,䴧yu UCFDcl|Nz L j -w>O`"'ň"p= yz!ӡ > okk Te A\-UuC6b lap !]/ikq U2ϡqGG5<AINm~Wア\r R" A] \nݻ2e!&붉%\i D{r$ۋ5?JYn A?+5y&H61$ z/z:k- 6>f W I2S56 k D 6آ=r E1?t0_L4*+ QAQ02|ۖ]IX۫Ջ ޜ* _R߉Y%N56_쾦fr[p SH1+ VsĤQ/yepԈ+ Zܐ50Z7sk{15ֈڒ _p ƴz h N  k C J Lg NOM\2 g +<}?j|;Oz ^h3ػ$68F~g?_8{uhx%4| BAij%Q8[7 g T{5p~kt GwԈ2O3 fXMEO ތPHb;'5  5AM#SShᘣ vq-Dn Z;ڶϪM X_IѲOp5a B%9]Z!; vK4Pmb%ۦ{) sq H;jv{{-k+HOWͦO:G2y>q(94 (kB^o R[/~ C2 %k M{p  5@ew ? O|;䁾ǆy F1 N/h XjlhwTM^ ^meHa@l U"!ZkÄ>-=IJ-RA*P@!u)v]e$z_;Wr<E :L=uD I0C Ɯzǿ70v R[` )+:|n tsy1~u
+|SYi`zr F{j GE^WH7(g}MV-*dqα[^ ׈ /yđ 'Ti<Yn/^`Ͷ D+Ix㓒(O$AXJ4TY"&. Y{qrj C#r&Lo IDM/Mw\-
+i Fz K^aaca[]qt LO;1 ꙮ=:. &MntԿn7. ) z_>:y Lie IFxp Q,i MNcg WK< UĭOr --t
+c%WR?7PQ4R M6 z ^(?NJiw/Sf
+~'|෕N5"~ 2H*/ ~/b=/j1>~Dg(ˉ^`evs $t=Eҝ;e.\- G k!*5vٿNPZKk^wc/B!co
+ךk C96M­д1z.`CMkf Q9b}L&>}x^baљ0VOH:^j J 7kw VD= I˪|΄ׄB| e J+7l ZMڳ7A4TPp MΩURf+1啿*wΫywf#Ά) }Tn$LXPY8 0m]-i)e S2o Ylu[|0j\<<[ @ w)8Áo ڿ()H)g={ѵ]?E~T(X'`Tʗ" A@a8S$S-U%
+i!PVy ZsuR}( t?i_a| h{ڹJ-س`x VD&`p + ıj O-N5VFG㝽*Kģ\k. l XSc|r[]͘Q&!a Xt[r K R_4R {! %3.}
+-B+ޙi ~Ճ<M7نl C3s s:}}3)ynT84~3T6l2o!+
+_q&÷Og P  BV9ji75 8r BĕZ<y釕>h K*,/h Pj{` DCw_h/p3e H/IA)ik#U ]`&o(k3>al =K
+/3@A|G+TBR׃ 3OABl{sl"17 k_e-QNFQ
+*i=F8*%=Mm[͡]7H/ e/c Er\4t E>I28ݳT f L C#h
+w Būdr|{ T5Qo2?PmeЄ.-Ϭ]lƿ84 <J-G@zˬ^oc@oZ򴴴n"yrge¬b$)2Q8۝ RDd CXқ
+FHzͩͣf%PJQۃ !Z 0z A_ w 
+WA#d\^>c:üSR($t}<
+H y Y>f.RⅬ j }+Pj E.Xg8KG_0!oz W*4]x Ī 3m6 rj͘uv>l LWw PNq Gލu2 p;ݐz Ih=IJ
+RX+ %FR1z
+D:g{Y}3>6 KQhl ,W y#R鑸!ԴehkAG{8e} BüX F;Ls Ku!aj M((m ZֆU wq1
+z"he O:ȧ
+;^Ԕ"-Y}G R<_ի6wy fGpxna TT5qniΟ w|&jb
+`uv,
+d Fa AVXK tt@ . 2y1m71M Ɨg Dlu ij@Rڇ %!#̥Ճx`,Uȸ\RCm M?η} Ճ?TRu|@&YRfz8,Km 9D&6j>Um[s|S&{P%Ĕ֧!e^Cl mh+}IV0Q1M{LT룴V Uxn?|(O
+%!PS-Adobe Font-1.0: CMR10 003.002
+%%Title: CMR10
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMR10.
+Font Directory/CMR10 known{/CMR10 findfont dup/Unique ID known{dup
+/Unique ID get 5000793 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /CUGHBV+CMR10 def
+/Font BBox {-40 -250 1009 750 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMR10.) readonly def
+/Full Name (CMR10) readonly def
+/Italic Angle 0 def
+dup 56 /eight put
+dup 53 /five put
+dup 57 /nine put
+dup 48 /zero put
+oc;j Aw-=%W)-{ru)r AE(@ {빴Q|_R
+ϤA -T@|q|VkJ%qu8Pw GxŪ̆Q6K -U\%b"t- *x J+
+}3{Z2zݬT2s$Z &{BJ{x< ,-.2i Rnñvپ1䠕 '䓱_r"O_t3ke f BݼVfj 9ҳ Yh뀸{q-ɷ}W?? gw1*Eh[: tWe I,v8a<{B100Z8 5|}Nlw]6Nbh3E`(Eޏ'Q;eԃ/.Dy L5$4IG׮Ɋ\yj9.VU5Q!-赁B9d B^o Vw BɎT7Rs OGA b#TBv!mWT=w,ID%'MK<|]D@2O(  ݎ%#_ɷVBST#z !${l\4ĸ ;5l&!〚=(f Uw A eB#30>H 'L+֓jz@ =s\<=\Y$D?U 6x GQnǫi%֔!
+L2 [)!f Xc <'ȲRP3E!-:'AJ.ĲCJ Jt &{76
+#VH/Fgw"F5w S$|o Q<Η `~< 10|<mﴷ؜hޠ߭?`?7 _̠[8x P<41 =t H  ;6}r Ku13UC iHt}y ~c %\q\4O4v![_Iﳯc0 MJMY0̏v{6\ rqɚ"3=TYK.K),GK{a CZBG
+y(K'2O0V6IP$$l-[eɋK&2%gbz J,uo~M2zu6** 9Ψ?ģKc)\gt&?nTw$d N\CO@W2x 8q!LdҮo~1V/B=@!0Yoz$ǀ%ĭw2]o _?Ihu Bm F:1ؖdy6 F Ln5Sw&-ӰGz9='(Ih N{O 1Lvcmi&"Mm@WՆmb%0٘*`ġߓ/fÝl%PE2: VA)SBL/<5CAl;{ (#Xn F"  8{RoT(_Wb AK|o M _ӗW y M6^at @O1/ F 3y #cMMGZ[mzόF l"J>eVBWB }V)Si,ާRFP.Lрx_[XVQ TPv
+e,prhu񐄌`+l{e Q֐_@f63HPavzU_Z1 *ǍM+bp;{ݪ Q3VV;ء͈ O.Oi,88 Æg=\=@"FKFTb Vl(lgbҭ!Ֆ\a4Q1~ 9q V̥ s^ksdnz: Lz]r v NDMG79$ILi&Agnl6yJ FO<K PͤOAAvl&Y״' W&0K /i iu bC
+8z AH՟3
+y.[xt1Au p A.[4S2bw+c t Neh D̲ "! ~;+7p\wxYG
+^5E _ܹG( A l1`8u.u+">;,zɴ%
+oߠx0sW1Fx gmx Vyѝ"]#z~pv Ũ.r B9$n YCC1td@#8 k NԋK;ԓl F( ،N;d*<Ʀs9<G CE`Vh%QFo P$"33P99Zs9'` r W:Nsǔ @f ^ W݅&24wlz $2Ww݅O9b"OW*F]/`y Q ɔ\QF*i T^N d_M`S%TNK7+R[r YYqe} YP
+FUEKH'>ZQ@It%[)7&hn Y'a¶T'Xrߙ/n_nJL (@
+N {KF^kbn~`L]a U{v Lܺ41$rm Asn Z*=sob@{y !CC {c.WZ 0n bpgs Pd$-\ԛ&L<pl |~8.Ė+fzyv _Bzʇ2?vԼׇXa!8դm
+ۇgw!
+7F Y@y S]~lo B鬓 v!0跊F Ea[f Px4H|W;G Y"3B5H\"ӫ[1Ιc5N9p>27JBs/g(xQ,t>[8͓GsŸ: R$9]6&my)ivj WLRB^ RBalx_Y:5M/j١!}`D&W ȪQX$Hߧt I .Y @nr_n܁ Ot AN-L n?_^_g~Ə;` KB6eĶ
+>l Qp)/;S' ^:tJj@x E(0G;κQqǔk T';<qnutl LC1X 5
+qqҥ?z1CS+ P1~ eS2 3JMʄl(ӵ$ e Q/mp N5K7We|)a HZӯ4u U}U !˖Y !IYӟK%c E =BI]S1 #Ӻh[QLh Y-~Srya5 MPYG; 9 ]Y @5(
+> ÃDHjsrxܖ
+.>֯kl;&#<ښe)f Fz`Ƿ?Ic @SH&<evn 8F \V3a A!yy:+c!xb M։/f}3ߖ˦"G'f Ms XWU}Yĵ^ %j!HOH͎ _;臲Jv]#
+$'Ch?5<S ˰@ a-Aclo WM(r #`n Y{j`3|lv `'Il!P{E=pa^ h Ok`p 8uy$ru
+f}cq+5y~!]՝U,t)i:HO(_e O FVq>u-G:z HZ\%Uv  z^By%NT⸶3=X?mJ-3 i H@ܐfσk R.v'm.'SDly 7 YCm^Gu5_G1t/
+41n_D>}p+fg9h$ ]@M`^ҹGK;5wIrq A3f AYiuYr D:d R At -,)aɺh9[ԧuS9KTKa X$wgɓO[xqǃyI(j5LIc}|h $z DUw Y+Z:ϤŜ1le`u@| ܈贚^6/y`a [Ί`ҾEwa  zi La}jʰ@}xWns0n*{l?Zz>8 p-L&ȣK`> `%`ݿs?v˻^\*QNbf+ۼބo" ٧U zgga䎐u Fљ<Xyݸ*g4?X2]4H͢^q Leo U~ 7>)ƤHnA7"{DR</2t Ms妀k9IXf+٦XE짖.!"*JS7Y  j &AJ +房=N$6v STY#L4Χ? 'Fd VGL,+sG^/qhZ z Dt@ 3eM@>j)<Wh`M>ע~e VDJ|X}ѧCrTA fP};"ӼK#ΑTF\^ԓ  ; |R D\Ă Hu6QИ'Q3b;x# 3 S:jb%t J/>ʡO r Vށx]>)]l5o[F;,N&'i\NQIH ?T:@FN SX0<)h W4f FDh.سT)^S- nw}, ZNEC Y Rez3\
+t Y5`F~_xU|'XǇG@U6I \ >:V_>զ9*I0}ӵ\"{3Uzu Ff٤Pߨ)E8Uw)gq:dj#hq so -@
+KG7"|QЇ Zzs|}LմS:fm A3S 2=[dؓJ\ܳ c|tj1ƛArѮJv,K | ϕVސ
+Q[<UX: ?c+% NBS59"Ĝg T^b W(*$ w)^N!r Yz<&r;Ad IC`/}
+-j 6z\lK4*́K-WSPͮAG'E2HP7 YW-Fˇ!^ܷ R'i*:!ɰ!· ]3/N
+| 6
+Ӌko Ok Ѝ `9- :-w^n(־.#[6 R-Qr+K~Za Wbap I0͜较(-tІO.&x,Y*8: (6c KIv* M1s Ay X4kĸw ]P?.*/\iܙA޲IR'0
+:av3em Jn G#PLtm k L (H'5Ҥcr_t\ L`|nMһBo0$fe^vs G-x<ӅN9j4&! \T.;7xYM6;p0cj NP
+J`/xh֨1x8xvtೢݔd F ]߱OPkѵ]Hz K1F$h^r=T!rړ}""%j|-A_! \0_Uy5,q9fbu Q WHy V!X]"/ :II!z HO~Pwa3o ULXG J >P-l Vk%P%)?2Zwk3ΰk$0D Մso=< ->g C+v G_mzy?NDYƑo W>n g Ef32'~~O p N *΁BC*Lg4`,9к8 .;&)k&Qlj ķ oҜw,;-o mϩp(Mhd$J,b Xn-,fo\Lq UGyͿlѫFf !+ VӜPF3~VS-ůK;P2u*E,4 :b F~k Lu ykx~ (zr$ Y}A?i;V&. Yp?Ի|לw PSNG'IZw O~ǵ۸ds/ck 2K$"OPHr$$s8p}
+hOmt<'7F6E ʶ͵X<;گyՑ/[C~gѱ>G,Tw ~U`%w flr-Uf7sm te3#l#x c,6ߢ >{܁ T$F xÜ'` p n'VG DW @G`jhg #VWؑuҪ}[w: eʧJu!lc ms6BL^p8|(
+آ?/" u>Q52ˑoQU_!0 H G62ݨ 'l$2/Gje7t|st =6b3Tp#\Hu Zxi 7`ܘ.Bd/9]qډ )wu Vh#l$4nǘu0T9z~e\f XemKQEn l}@v7l} YMc E-l6s r Kjd KE!آV)'FE R~co W
+V<p E"j)R(R,*7y E ".d Qk!*"Woxc#PW
+44]̫<t X29" in'"LQa HjL1n XVU>#p V5l A ×R&=6 FL+؊ ݁)Ǆ.vc^DMR 3c ZAISa
+%!PS-Adobe Font-1.0: CMMI10 003.002
+%%Title: CMMI10
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMMI10.
+Font Directory/CMMI10 known{/CMMI10 findfont dup/Unique ID known{dup
+/Unique ID get 5087385 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /RLYTRW+CMMI10 def
+/Font BBox {-32 -250 1048 750 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMMI10.) readonly def
+/Full Name (CMMI10) readonly def
+/ascent 750 def
+dup 60 /less put
+oc;j Aw-<X2-Τ^t E_SKF1F^j NBq{ y4- Fg bԓ{ " WB :r P  ?dg S%|'ؓw&F7JNL 9VRtb T5'm\N"K<
+w Jv$tE; D4Vܢv{b G@dū)Nh]!(7h`f1z pBrd۞ >s VÙi Hޭ k JKyu KI[Ƅ(,M=}%vf'E+)}f$l(W2[8h T>9X33 vi U/Y{z4B&qnz|1/ɴc Czwm|x]Lmo}zm5o: 꿊."Ĉ d No 3
+vz N
+pzP;Vҿg6Ǣ >,>OJ4m A0R3ֹ*{+9iu MO@h}-( Qȃ钏A)ӱ =.93g= [_ bo_B VƂW" 䶝ao ZFs O)%d2w NH>D}۝Y1j Zg1b Ja|`hb)w Yc[&0j X 7yg
+hS&}p-f^ a_
+l4z Vn R _e@*z|Wi.9)ǙBSs3Ϗk,^bz˹a ˅4_B1+W2po Dx>f H[ ]TEj RȊ~/+  l8z Xܒp H!V܁d!;d4T5:,v#c K*;+zXz k Qw>aqb61IK&?e=f<j K$kl%_m$]9-ăka LTP1{Ёn՞F{b T̼f{L&
+X9ʦ>?To Rw:
+/ y}t X"7qtf}є)8SRXy<s2j O^ჺ% U{>ԍ/Cmo0%}pd{h4>^w D@e Qdaid Y^@?p i3; BŹA e "Kc_
+>To=* y#p$U a5Q2Z3:<YG{1c VI6(_r M"tdݪN2]cia4= rvyۯh^*HKٱ|\YwM3,*Ċv5}.9"6ae Y}62}K0_Vλ/6~ˉ0k Bl>w X<HYxv}F-$"b!(zk DQRbt;jĝk N44߳j A*`g҇Q (;ˁQ U Cpb@;C 9e&F[(
+?r 혼_f OW㨟u0k/&5 Ҩ -LYVZb4X[0uj>Ek!XLǑU Ml TH nye Us Aܜo3 |] ]z N&GU1@./9;IFz$U/Klf6xq y
+w}HH/*%bk Yyoxжjx S\y)n?VJ + ka[zff I*[f=M3)%q O(\-Z! J
+H) r Q Q5Tb L}/>5k=Qw O75#:,U_LP?NCSMi > 3*j#WÝD8$|!F̊L;_
+d QJI$Y(m RqJ[~f9,6_1~w S,?1? Ayl(Lt U m@*T9EWOg-ږHpa H "\z/ Ej V{11̃TVL5y WK|z|ڶtj Bd V=z3TJ~[3`vpnr U MVW.Y-t虘鰭2z񑄥 
+<S6t1l`b  I _)Z_eESt Uc5C@o5x LDͿAN R Lfx2D(n֜i܍ѩs ټ.r E[-胨zr$B L/:B &G1u60]s`
+|(4ߧ(B-kƖk K m@_A'Z,$Re m D[p~ XܓA8m Azd N;"~ђp߼CGNП|; K6A``j:/  ZU%*6\Bڑ<P$pjwt+ii JԞ Us Yj}
+\t HC /
+D {ie <|.{cl0(C+ Zp$ &a$EFHm )ޤ3t Ril$0%xk!C:9_-}k~L@ G=^h)ki 8bӑ@s^x G.OZj FTܼ ,$aR۰sf\mck1o+Eb,Cq&XIԘr\۶Reo`vrdp?Ԯf CֹWpkA (]M ܐ^Oly= ^z5Ez$c0k Sp Ahrs `J͓k GEh&? `@9!o\@La T]Rt z'*U;-E兓o Tbݿ5䯷2>Kxq3å_t |W%0=E@.2^r:( H>e Pݳ;ס}m W-MAzs`sb}s@_s/FOE«lh\G`ba 8$(^U3q C"vj ?A ӷ5.s:];H2?lc P!e-t1//Ǒb<k/{єoΠ8G%pμƷM:ӕn$c S5!0@!~D #8; s ^=g C𢑴?z;_]r~ef H/t 6C7Gg:B=9$$*6hr! e;W.d~G0E  @1䶥xi Vq ̸pg Nwy]\s2qm?.إK;{T4Nkdx Ih E=ǃ]]r T} I2# [
+Ւcuy URkQRbʉ́|XPԠV(zm{v Nt*c D _;tk-4 %F AO(sf%(p DH"2&-p K~b3!=u EQ锗(D<;jʷI2s Ag GNSǊc2r.7C^CB=r`lq(2]ݿNeK0 ?p1 ^`P~S =K?EK&+r\$2 $[׌/xp3 YUq*`r A U8o*ps Elkb@n Q+;Rn2yφٶ} KKVT#8ጞp E:wʝEc ì=I鉧J`ɔX)Rxޒx 5.h#DH0c~J ㆸ:qhy KݴF;<YЅ~| T/r Abǣl%lz0a~s DPCN4K\?E#Rn"k#ݟ@S|J )H\},v U?D<)˖]G T$IMy 84/M |#=`6t 8k i<b
++ ;= Gz87Srp&$k@a M#ʲe|b t L8ѱ0ʈ|O )qFt O=x ئ_=+O9A}\ y^,=x_Uߡ6Oj B8??D  [y Dٿm W_#ba|w)I`iaa|as-.JTp"3A@&y@ӂ/o/t x +*7H_Q<1vs OTk5d Xs Hdk Wp7qy R< x =-vG}Yzc-)im V(LWgr=/&1FT}E]3ߧS% &My YC b㸦+ AwK
+E6 l Wr<4M_]T~'v ?Qy
+jО |-c LTz~L7ԥG+Z˟Bߊ=*&́T78~#ƿl8  Žh J (jb*=|t,cғ00lﰴs<Vw 1Ҕ * F-۳zo5ȥܫdE&ƧL.?0-S`C  7qe T<b pptҰt TWO` 4.Ox$xxXg8KG_0!oz Wi:W+KTwsq Th6r L&:WYļ g Ld>K @3\SN:8'gU?)Rb%o>6 ~) O
+Xw5/"|k(e$/JG 0Mo#hp T%-R(>* Ҩ25h|I.5u`QPւ)`QQǶ(45^ބM߯o 5G*`?RFM Àgpfn 51d K[L
+yq B$@'6!W
+ΐEI6,IT$yهHpi Vch]l&ߡF:O$#Ȋ!D:  %)aMx"_L? d*:02]7x(4p P8* .v5 sb<]LQ0*K+@>e.-oӏCƀl\~R+$vo Dgya DNnr*zh[&&q. ХΥl Vx3T %Lbzb SzӴ<o:Sn~iw|P.MCa&iҲvN{{%-[-+.o@ ښL~D pt)Au@4oĨ  1)m*6B!
+a]]} ]#`b']Da+ʑ _\Tk¾Qg:&  h B.fҲbup!x<}Z Lsg5I`~HD~$6҉m 6O~-""^9Zˏc3D3Ie$%FK3ˌVT\Ĥ*_C\
+%!PS-Adobe Font-1.0: CMSY10 003.002
+%%Title: CMSY10
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMSY10.
+Font Directory/CMSY10 known{/CMSY10 findfont dup/Unique ID known{dup
+/Unique ID get 5096651 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /PDTLUH+CMSY10 def
+/Font BBox {-29 -960 1116 775 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMSY10.) readonly def
+/Full Name (CMSY10) readonly def
+dup 21 /greaterequal put
+oc;j Aw-ᾉYň5t&נ{h LGq B`d˗Pة|*x\ޖHt EB-ge dog7Q `[['W73s Z9 m !t AY!$t Y\r[u TIUi By[Ȝŗ3Kï6z J!˒Js &B5C"m&`7Ӣƻ3ug NC O~̶uo5= _T/ h,$B%d ʘ3l Mo YLڶ~3^`12]=l8B6Pl pf W< %PIN!ju#,.i X nȼo$ ҁXꑷI5V*E6t Ko_)RPG;Z@9"V3TTL N Y:Ak ڬ6̠==80~DQ Q^br/2^KZh`N'Jt4i BYҁ7ޟBU_~\f XAZl_ ZƎ ý'x Hb G:"l5CU[a Lrf 1[;4p^Npq BD '؅93M&9{ VD 8 aе2n. hf
+l?K[$Gp  /JzcF8v P3/XO6y Ao~]WqDMY4ߧY̢XPEL2_2 o H{
+1x'u|o WN RE홹&l F\LRh1 Fb}+l C] ( vfo+fM }l? c*ވ"^R]mi KOҎ!I ӲR_t W;u@(#t*̧ U{|Q}a3Fl8xt HWA­;!V CVov?³ ;=>,㧫\"Rv RCإQDh
+@_,˜kbfl AIP^wٚd IHzk(c3x ɁSUPIf{KΩs Y/v[ L%O@H<P'Jv,$"h UM??p*ք7v=P1s}G@N5^3T8f y QO) 07% G Rzf{^Dh<{B}ٞs2f'Cy_ǮӮ@]c 8n7q'K4k O=@U l,Po Ekԙ*7q[!\o^$&]8ls&/^)!TĀa гS";u^ S
+A56B=ۢvnۙTϼ"]/-}{@Ӗ+ icapn{ N h%s  NVǃa]?, btlh6Ov_R̳9S ^P!Qp r6;Zv 9k yHyp;D j1:R]ݛbz GC?"%|eݥw!豖6˥RP$淹:)ɽE#d'- 2 / %}ٿ m˅ZĢL8ٍcoLHԺK)q+c Yyͻ
+_M̌`-@0V'ϱt Sɤd?ݱX(Yk NWYF<B}kR(^2%0Am l|mo4Qy|v +~ ĔEcԲM/ t؅He PCv N"G6} ]1A+|(VߊGl7KfWzr_=G"{'4ˆXM (Õz/ܳz LZ|D 4-0EpZSAᇬظA䔹tl H[ Txs M P*eef wkڇ H1)7i"$0 V?iz8|>djy TõVmqg C9zTC/t~Řo *9r Ioj UKxj. ,+b1ֲ Il DLQZ3P-no'<Ye-1/7*E5#do{]C>$F zg!Ј*o j-Nͥͭo8Kw Qgݍp*1^.֊ LV~m la ]%."`_Qi pŎ s5y.X ͮ) T d1Kk̊jn0zG qa WQ%zJX3t Iy0ľ.#[# D#EԂpp F*ޘvr Odn7n f9*X:>Ǽ:*L f͍9&aj;+ {0 )AgðK*XKV'z ZA ) n TÙLJ^Di[:s<ܸ2!U| #5Vf Uq P}|=G5O|Ps9 }*
++gp A,,=|j25Cɂ7  ./Fɹ0t RẊ." we hPemp Jo@▁_A3QB V~$9Ej=
+]? {w_53Fgӿ4BAq 4 1Pf ,Sş6 r[v` x G$.} ̔ϾF͙c=f! *˽./wĉR8(@ًz c@N&Imݣ>X!me@lW"VCH8kՑ<y Nu aꥨ.t NĈl2k AI])MSYn&*^ Ǒ'c@ &|<Ť ٪+c<~y'ms<U9p!_Q'NG>Ũj]n3X>Jz?D=Nbn {qb Y(>"8*苾ky3o  H Dw] d{EʥËw.$Vhtzk$kk$]4cfCW@3p l QQ晉b/p Tq F8_AnQm K{&z;<տm[i7뜣'*q XTnt<Ռk/?2m)fy#(`%{!Q /0&sxf B+r E[tg OK Q$$=ל?d@3c)]3  %*M}H 饞;Cdrp1j Fcs t G'C\p))_ )( MM
+qv&C3N LZsw TPu{sϰP+-UFUP"KΆ+Ye7?0(idL;gk9(YI-l`;`AH:YH b1H{w R^Yњ,
+$FԖHDV?pyїP%F=BGKPh~N[I_ꈀCTzf <Ӗ`4|m E1J'$`}R \N2kfaou J73vKW{M3?׏M]:W;v X;B X.PI;?!T . sU]䮃=X 5r Mt>y=*b C~^ tArl'Ŧ\؟ L냡P&7ttu Gz;Kg4э ;u)";Sv C~?J/F"6U.0>+KQӄ0"ӫ=sxo J]ת!w6O.}t5V˩+ 7Us֩yēTC5Grg U5$&|~G8 Mv(jt Ϣn]]QWOؑm. R[Иo N<j#'ļ1;} \Mc(:e?Z4 Kg©@T 'a"%K|`QK}u D}&89.֧bv Bc+E+? 5&l9XP>ng IF:?tؐSUOcj2Cm[O7>k WkX' <UN8Lodjs3> #t'Xd9+E7Nd8{]m/ ׎dvYY wop!EP7F?oj P9"g BP;B^QO3*B 3un$I_Oe`
+$`}-9Q/ĥMe?Ұ h]b _2<͖+t ª[ϜJO@%MI tv\/b MVF05+k I2W9>f} Ķ3tj|"
+[LhY)o57k#%H\ ,x|ssx H<FKh Z6 m,h S-WZJ'=w N坳al:$O5Pw_ЉE0!K3"^gq90f E(;p"=fc.k Gs C O`p{ߨI6CKC/wmS$Q CLxw ྦ Fޛ& ~"E>͆|;` v% گT[c]e"GUj߫ytvx:ud Qu Zy_Td"b+O]lx'6w6XCDK Of(g@w]f V[~1F ^A3v Ovү 2v
+z T0b#[zyϒ$e1k5d RA`(Ņ@{=y W>>y@U;=H;c{<y Bb7l!&x@-d۽u\ "'u|!>30ü^ծ)ՙ-{OO2R´x Qw BgБS"תlbz;Iy\Eprk M @@e&3lʉt S% )/p R"2u
+Ee5+ٰs Z'b QSlj zv ހ~%.Kz\NE,e V2=Mo)-Jc V:U2Ѹ>1ȓ"QWOё4*Oz.cjc Y&=7Y,A5n IF/?̊ ]as.N/CջtHG50x}e b9S&0r J HN\?^4'bɻ ':K`wpc T!_ H݊ {}Hm Zto7ʫߑQǷbi>ܜZO dd Fտcc
+$" |h JQvB'\%63J)Ag+T ʍrnLON@Ez Hr$d(|*zti F Ո&{5r T[) C =t<na3嗳bm }C&ѷm+ \j=+ۗT6@@s? ,f -Ā_k{a\?e L| >M^/8u}>8Jn\]Q`xuz.{-|騤k,Aj`^id}{-|. f"2Ȗ{ŅTҳki:>c[  [)=} GR?v +!N!k閳X_͒
+b7vue| Z|-!1O&
+%!PS-Adobe Font-1.0: CMR8 003.002
+%%Title: CMR8
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMR8.
+Font Directory/CMR8 known{/CMR8 findfont dup/Unique ID known{dup
+/Unique ID get 5000791 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /IRSCKL+CMR8 def
+/Font BBox {-36 -250 1070 750 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMR8.) readonly def
+/Full Name (CMR8) readonly def
+dup 40 /parenleft put
+dup 41 /parenright put
+}3{Z2zݬT2s$Z &{BJ{r̗m1l(z NRr^&%:(/IߺHm!4Jx I7bs,Oi Ol7_gѳs6;P}tx,Iv J3Y ʫ]
+=~ Hrl;H :(x P/PL͍SI'sb~|PpNc OAͧBV")Th^Cx(Ry,s)+Hߋ;m *?>H"%N;8'bGZÕbd ^i$iaes F)l:} 3X
+ Mv%GN,Ҧ/~`Љ"JO238ڐi -]IGcf7Ԁ2ڣ}T  @ &x ߳8h
+{ga5 Lw'~=OLcg Pv9F˛z%e|O/bV K ^Ć8ԇ<)M<m;疑 }Od1]ZS m Pf4Ժ) }MPg2вl1g Fޢp V }{<[ 5i JOY>5XZ $157~Z  ڕ-UDm?3δ쩄'V+RGpy D Hvx{pc L1w¾ FMNg(S ?)?;@M̣BN߬GXDio n PSSXD[kg[tU^?f27#x U ým`jck$u:Rمi EUա<.^Y&ۆ o9s> û
+8jzIC%o On8Rg#;D2(J+|Gk9ڲփey/9+,-b3w9W7} z᣹ өUy Tpt_24a6s!O #i׌$޳\Apr$w5\pl Yn1upd[lk!l Rv4_x_ $V[HZKr\wu%_F ^ = ԝȆCf%-۷R>Qt@<Crz Dх(e}:E ?Eg = b0"аq TO]L\
+A̛ѬM͓Mo x L~u ]_ 9.ɪ@ӷ /oƞI$[Y,HI>2 )~zx6mXFVCEOx J
+j Fmh)Xɽ Ї8 {u c*;e?b l V|@- j Af9Vb 8Tdj4!Ver Zv Z,e V҆?0
+ZWGvl~و[5r L}qTvmj Cb M:gÇ VOiڪ #|ym-4-, f Fx Wps X!6q-M'ŏ"1,sxɵISĜV"^j73Ev V(T^K-k?Ӓ.;d{)pBh+4u U *:m;< %s!-
+8X+p&4jO^1Tpv D^ x$+flx7=1S6>rMz 40] XC  2ƺ_s5u D^'? jeq (ӓQEuf%x(m"B (brq Yqu]ΫH g p7:NQAdYQk(|_S/8a V%'ov"U2!k h5Q?)投g&J$ ,j S]&1Fq**X*il Sf N{q Z '@dnl {"KDŚ 4t TY9X}4he Q l_7@Z Uĩ/Ac* A\4 ;N{ 45L=!V5. }rK q S*'R=:t F_}OV-F= ;*ZGoe
+ED,A$ CÚI9: Fω/%`,miSs1 M>l搣Z՟_t JqǙJku By#+1HLab L 剙 Wb ])Qjfnpht;\܌8:,{=JE2[WD{D7ܻ 9'Jޞ#11j:n+G,,ls3݂FITHH ` v=%.ayKy MBn!Sukyv"5Dz
+֧'4 Q| &֨ӷRc3k&ӼJ 4m [[h|] 5
+0g_
+wn{QAnGg IH]E oV值4:(\TY s<N?
+M '_-T&m C\vp 5_I .u AN4t@u`YȻAnq G7,mE69>7HAe{Ю?VN,p PTlΟ fg;I?"BDyв LM>
+E,4c|
+}=xb K2^^WUAV7x Q~e#EJf/5R2 jn@FԚI&d|+.;b^ɺN(S k< q/3?׏ƚ~sďS}V7+v8kܩ!ȿ}x =7Z}ǜ]c!j~?}&b Xqi E3xmΏZ6զE7C+:Kꉓ~FdNg1Gκ% ׁۃ1y́w Cl檬q1FQf1Ż9\@¼ (ň ^ E г%( f Jz^ ' R 2͏aǃYֆZZ gd U9/|VϽT_&$_=1zGGx /"Fo<,*#Yo:a&j CȯťuK`u /uwa Et #l!} j؇'*e Rh-. h;hMoجcx( iw N̸u T=6^ V$[ f@[sk 4k J@/SOn YJ\"mz{1*JKْ|(nw Cָ 4&j_G.Yb[J87*"&! Ν&${G?`lê);&|v MÞ\SSELok.N&@`S9eϋci n " *z(N(`(j>C1*CɚIbtrjc Wqt?[Ii <qdӣYw1ƃ+@`}n+kĹ K +ss+(E1+M~%'o.{R *%D,γUPjF:̳ݐf [k{`W׺ 6a&ϋftv"FP8|+z~N+=BMwf>56 ߫AښIJ'{-Al$h;m#Q 5 dd0u3+ Cc Zы|1B]; T }݁{*!O^5 ;6Iˑm-x@ʏs[2  N Cb+i+Ɍnu}jlD=_}ٹ*13?9r5<Sy\b U[i PZP6z SHi߽0x|T#یQ ?_ u JC6m`5te\! QOlb IOȯ)kejk0A7l7{/ք n P<l"S^2Kwv A;I=e G} a L&?-t M. lf| B$ )]迭[=5>\ʥB 24"F#KLE*Bm w c,ɰh,<#fx%+ L54y R #Ss+j%rq JH엮`S|'a!7[Z&.Bv K94{~ͯ'El B9 6gn S&}FL5r1}X蝻?;Hǯ PO*E4%_Qy. +1}ށ;\Sl KE@%ŤQ"%VD󩉬y!;0j`. (9d !0;/[ċ>#qod]O>=z-)d g Wl|nLղ FEHқ\~l'҄u6UeGBn KM̉O eӁV?ho R5y?ݙvĸZ@'+my5@ :pq U`y
+2~&@ʹNt;=ΰ o Y+KۛFtz/z Rk]z,l93& ^ y&\
+v+v Xu C2I~gs="(p Q"RQSq1x̦,1fɈ[G]x& ͕k5E' z Fm]m T{ςh1Z( vt O :kТ4oP~Ԣ 豟l;ݳ1`y I@!f LE6<+w/_+XNVLTI?Yuk6 rga tq=M=?u4~h7aj Gw֖ˣՙb8|7_Aǵ2s>@rk&$n·nٿ`ϼd KDNf 60ƀ4#&649߮XGOUSV9'&F#U@Vre N)t X { bn ̷ |C'Ob^Jp$:2}osre 3ꁈ&v
+5ϯ8,FtwҒ W?"eoɌ,e i6 Źp X Sx^<nm~\z]y H}}H+΃BMӧXF:ʃI(/ XQo"l XЌN9Dq QOu9gj+@ |T(614}|Z /i/d&l9.>:ѕl$FF
+8}OaǀIˣ Ћd0+ _Ӛ| %"@)ex w G[l O': )6Οxbf:]cڶSɂet S*XBN _>z X``e2( q Y.E!0 ᆂo}t N752D)< &yS *?91ܼ(Wj Miҷ>Ma)l]:oj S?ي3py.k)W 4wЛ|v͸W1 ?%Ve Ijj~0^uqj.%KA~ Kq7a 'S" v$x Ap¥nf.W&\WUkh"Bs`0/{KH}~=tvik\2c=Fx Z:~9ݩJ(\IP`[=&9j~ame<]9 !l}zb1n7&s C],;W[u_3Dl9\_o IܢL[bx9]'1bW (6q $՘X>f D-NSQc iH#N@ &E <5HR+Gpz}]ľg V0OOйC!%0JZ9a?oèiaAfy\#@-r VФ'ӵM0Z邰Ae<NYyl B 1e F<~WT7|h.i$n?m uߚ?{<7<9`LU.֭l X|pls R&b oo|lb͍1.ZA GQhq4Mj XXA\ "!y Faep1; e{Ԁz5[[*NWN "NII0z]꘶Hjo8})/ <IydtF k G
+%!PS-Adobe Font-1.0: CMMI8 003.002
+%%Title: CMMI8
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMMI8.
+Font Directory/CMMI8 known{/CMMI8 findfont dup/Unique ID known{dup
+/Unique ID get 5087383 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /SQQXQX+CMMI8 def
+/Font BBox {-24 -250 1110 750 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMMI8.) readonly def
+/Full Name (CMMI8) readonly def
+dup 76 /L put
+dup 83 /S put
+dup 59 /comma put
+w Jv$tE; D4Vܢv{b GCSM!R
+C\#Xjh
+ho358"g{d<FRׇl л(#|h~ASjc Z-.We*wc0 G1<xŤ򘾅:Uh 8=Q6Ly` w -u IkAvu Si6P Vh  :&E'A(8ڨ{N~  9 s=Hd q{b@ Y #re E $*zn-ûr-n#>Nׅs'&X8  3/`C37Vl"ʀbNe P @KVc R8Dh89pz㠚LF]䘼m[Yմ]Ô _h V`I1J٪*<p{v? \ G]>D t U#8,e G- )1C4#9նB~DIb_ 6,=;܋o,NIMj_v Vo %h Qi 5X<ƪl0L <a P:b@m# 'fϴ"e5!)iJ:3w$ s%|ѵժ% O"w Vw0J\_ڰEfP #Qtqu>c0+$c:4#3R+h~y3542Km Wz.g!j A|v9eqy F[qlj
+  )jҙs>l2gјp T@M/{[b K1NW ^tD $;Č,,BYQ53}Q7s R |4 aĹ =8ש1Y ';l3# p Kdo 2 {P?kKu U%5@_Ba*{U-ǸG1L5UF0҄>MR 1)dqa,<ׂ RBY_1;VW*]X? ?" KZ j@Q8'e޻t X<k{s-Zmqqr Imq t/9a Ngc ZFf D|l LYBjg}`㜰h$$TH-'<g_FXz:m#[:~
+=\Eӫb٪wݴy%Й!{f~(wU}MƄ6B 0ڢް&o MB0E w x H_%/?Ëc5x JIT;~;&\( Mzk S(J1^Ujbe62 +:? 3&-EX/[vz@Kf#+s F;}0KQ\ܢZ!C~4% FGN2U9IB 56##Z5&"'گ}g[~᳻H)}SӃy*L <S |)`l GX.}/{]l ѧ"$Qv EV Y@} +%9U0Mc Ļ1^ d Y|'<YEO<A-$'݌O\BIC|w8UR@@.B}62ʣTO ]VNA&I2R1 @B"C_gu CWXh HŊL.%Tcr~ s[CIR'Xd6'^>Ru Vx#>ym֛&x ykkx H73_؉յ^0ZS%ݖګ=jx5XWYD!<(eh6h B@2OR(!K*ܯ t^";!0*
+ t G
+l8JY|
+5K9 mYөn F>-?)"ȧ9V *wj gڕo L%Y~ZM :   !P!l10{Ft'XꤞKEM8tˈ( Q3 k Z ޛ4i_9 &ysl Aʗ3*@xk,@|x/ʖ)O<AXVV:l]j4l Rkxq\l+׃O?FYa WHmꡲ\l 7>c*De E | fGv6\U8"ĝ m1a0he Af C+55o Nw^k:G <SS#Hwv6
+ 1 －G e#͂, I _̑b6 W b Kk#
+t` sf.nhcn E5Z4#$}3'Mμ~gc Q訴[.:."x
+k Z%% _Fp JP=l܁'d+[:; ?Oz5O)s H Qp^ķn L! dz <3 c7%
+CS[٫nD 27&2"z T9|j L˶p]RڱGLޱ.8m Z_A}-z d;;xp; ~֘<%rx.ؾ9+T{A 4z)caL j%:,d? o-טIn y8"Yqn"D֕MQjj.@}Q+m F 9Dա˩ l!YSn N䂌#1w$.6Ixb :Dф='Qc*T_k2te%|j H"ye0,5W .U̝<\K4IV\U~~X8!3Ĥ9Cu%~Nȶ(Q"z!f⥹sDIҝ #/Zs C
+d#xӟM㾓.;+~ k yz Ov01f Z-F_PKLK @$UGJ!ݞM u'mgY .uɣMv Zf&NʄGy @?DV~%oq4sޙQ@vǋ$p!ԭS8oҕ%2?aj-~:h14Kˣ&Du SYh{מ%x]v*<e UCq@Ō&C.'n WV>\0a#  }]xv Rf)ts LCs_W@#赡7i OXt&{biҢYn Vq̠!X[ow_ "@]J4r SE + ,09DWF"C@i[ԗ @~8xtv.f U$ ^x{m ` #Z,QRڶ  % Sc0G.;=8sy뿶'Z]Axw ZjGOIƆ7,5o߿<k@%s I\``AIF-H b`n80%Q^pus]S4/ُu C4+SZqp`Ѯl Dҙ04-Rw$0:#z,GLLwҡK^NЎb)࿏Qo5U7ˈ*AG41rm ͜=`ۃI<*V=(8#++y7?n?%DAs Gޘ;35^*jȜHU1 n /w`Sg@a's Hvx Eü^)pҏ)$ Zv FBLG8v2#a5X
+4ڄ9d N@3\9Wt TL%:қأX9-]{&_1b7}z&#4]f5(l< 
+D&-];OŘR6Bo; %.a4/-[zp_d S2ka Po)za}>焘k G~D55o>@]AIm_Ҷ Jo^ɒmφ o<pJW@ %ŗݞk ou TӍi E/ȴ4jn QtĽOF>#6PUA"X꛸/B^(@n$#H褔0㴻fr,d  "q+s? n~DL z C ⒎y CEJߢxүJs!( Ԙ>gs]8 `;ԭV =ݏhk TJXM*8^zceхE)R !6w 3''6"sɾm I`=0c%gxf2(g1Q&#p Ov Y@HbՈG[$њ\L5ʢ 
+f/6OyщT9|]O`jٳ1+W'd N(l1BD^]᣼z+L41QUq
+GB ܓVA'Sq jv)4Ћ e| iſl`u/ou>_سT)^S- nw}, ZNEC Y Rez3s p$ 2RH?. p#+Ne>PrI%y@ n-S4¶{֍Y[Oh Ei\*BxCЙ#(~#=ϑ X\y Qζ5_p&R5SJ^ Էr Xu 㝢)Ɣ1,B7GODE k\OȧY@hn:*洊@Q?PEDS\ ؠ䟥CMh QQx MϗDv]錻ҦJ*T#"hi W_5ʙa KT$# . Ɨ Yam=f W#tj&zl IX@t߸ඔ*'>`r/X V(soGR e',q6e: 5l P&7/
+Ex*Y$ݦӢ15\>h#1F̍\`AkS?j H:+S D:]+HT5f\V:\g0ﮩ IҲt}
+ôo Dks>+ D85}l S,@\.X:; }# z;d?=r XBPucjb=ځ$ E,c2{ƫ-1,t Uj34s 11hm Q4ŨSx LLIQMhƭըXT3(3o׆0ɣ Y'=g UOy 检( 9L w9r\?\ q&j DYn!/z7](Z- ><`,oQ j?$ G3"-YzK.J1c~q Y  4Jn29yt#el ] !l:b<bsl Ob Imj^koժ/fȟn5%>\u Ql Rw*P![M{
+_=T Xy"̤BTGt2d C p U -5ֆakq(άe? *f [vˌ{N=Sc\f L { ,;#Up\h-MW˾{!nu Qr<m XŬ!v{s ΆEa A2 A,1 p\,(4!΢W;)icVAkGs_p A 
+! T&Cvgih+ an36O'98V-- RUOm^#7n W(E\T̼'kђ>
+3 l bu^JVתy獲-ܾKi3c="E2LM |744a Gi UL7D8"ͽBR^%Vy>ɊØ5 ġtCs
+%!PS-Adobe Font-1.0: CMSY8 003.002
+%%Title: CMSY8
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMSY8.
+Font Directory/CMSY8 known{/CMSY8 findfont dup/Unique ID known{dup
+/Unique ID get 5096649 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /NXQXZR+CMSY8 def
+/Font BBox {-30 -955 1185 779 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMSY8.) readonly def
+/Full Name (CMSY8) readonly def
+dup 20 /lessequal put
+oc;j Aw-ᾉYň5t&נ{h LGq B`d˗Pة|*x\ޖHt EB-ge dog7Q `[['W73s Z9 m !t AY!$t Y\r[u TIUi By[Ȝŗ3Kï6z J!˒Js &B5C"m&a[9taFF!@[J-d}bŲO k1툡c J(@
+6|4M4f V >C ;̹xj RAgd@-#:ɭ܎ z Avx?RXe T&aחٿjy;Z.NxVL<pqm cwe Qy"3  O}5n#S\1l Dj1&Ƨ\=vjdk =/"Z)5 ڼ}^-?z rzq_//c< +ޥ_va@Y2,Uñyg A(BNtz0 z™Hh%5 &Ɓh2><8/2ʺHC˱_ .U+nӅ#tE[unn Vh J94 }p&G(m7[m!^=>c
+"=" pƀH ?r? ^~_[Dzv
+SU ]nV,'Vaɡ0h3];hw d轍m5zk P4:7φ6.B6QԈ<q 'ml7y0g$;HU.l*%04+1['Bw Y8g3 ]^` Ηp H?$y QP3 gdr P :6M9CV CZ0.hrj I5ol B{ mԚ|7qa{yde^h M5n Gsc#T.|[PVGJ<wn9*j Ms[<]]tsQu{J}~ٝ!p M5Uu, >i[g U@h5e.\
+K QR6r Z܊#z T!<*y]Bءx0X q$Z cۧv H1*rބ'^6Wο \Ym YR?y!G 5d%Kb[H:G~ ] L c Nӵ Zz 1[;4p^Npq BD '؉'͛Xčk|G QPE4^ј=|%Z)`>cÉ|J)_lw$[ VT6 f
+=ܟ* ip LEr
+R?qvt r ST#0g M]%{ gYՆa3WD,&h!كq^ 
+K A~7VŖBxMD26 yo:!"D ;m#' WC
+\ys& k}ZAGj R m&]뇦n Wc5&6"בD׮0ѱY$ۮD>w RǀZa8Ps:)"E66#w¨g~$}6Is m8TK$)( Yw@þ3h[Uƹ # bc
+)!. W`cɗA$w?A
+$O@c>ҐE2I]Rǿ+ȐLf: 1s O5i W Lf<ZFe H'Qj9\wqןqew a B. " )R$14቟:Xu䫰z F" ۻ"'V3-pi S-,,](>1v P &2l p2I KB'w G`r I[Lj(ybe Pm(ﲻ;e]t8!U$ao C|r?j5hm28Ouеdmv_1ƶa Eb s,c7y Pa XQO( xkqdQ7cv
+]{< | gKX op׊cz{W [:R!J0pc1c BVKV!TląYIly*2 ӶJed6C(ZL9_@Yq>x /袗O8 ">􀬪Sf-O'&MYRd W!@/!~q~#X-u Gtߟi,i& o X9+a>s\1Q N4ąe0Ht싒`H
+;`Ec!ߑ6PM#8~Wrguu CEdϮT(>E.6h3ݬLo#['b=S>p؂E㤊 4Լ_#*[;H6g T }y̒l o<⋷ I=Qo·|d E'*]g`}@P0T 8g: ֲ-D7K'!`M\緣8o鄍/f Gh㾈Q z>˶΄H[nWۭ~s C.ҙ@UMk+g߇jg Q C pn Zۇ\ߨz^oϷ5<Uѭ< R^U[<i KG{"[E^h,Ie&!n$V>]w^"&âDzl$dc$'ea Gy YA=q X7KT?)^٫|O(42 n Xk9p E=Oi/y5+86KW^6v AsЖ/ùȧRxɅPk@D:~K _ 6LeىԏQ Bz$Lq}GUgn
+ET<v=Bnr}"
+P<ޙu?)P]bn ŪTBp
+2osy R75DKO8%M\bž,e !uvs{s YX+G gh D%AF 2"+0  >R<wҼ|"v RT
+mF͹HDDܳ?v$ [HY\z P.i(Ԑa7X33ATa^y:foy U+w; r T[4 _#iv YB X;Njvk :Tˤ:Q\| U3̢Qi| JEIǵaga)%/D?}Z >Ŗu_6g, 㹹MUp-.ڧm8m29:a{ӱw YHޖ3#5Lok U#Wc@O$rܱ-#p쮗J E!+4Y'-4\^?f j#lw{PWoze&@, " r
+dr Ir K3/Α[&38.&EƖ~ZS.b칱@
+B6x8="؀|984VLq u_2R`i; 0@g(0*Ј鿢\s W4^U:-AcðA~KNSe Oc[*@郬)}v^{
+¿`ax>ee Y뜆 {%OVE㆐p,on6>}^qp VU 
+ SErSo 5J)K79I-Ƶ*l$Tatk#%5m BMdٕ96c'V;-Ǖ-i<^bOHǰ[SZ@nkd F?4 מ:g>=m ˒-67dޱ&Ka[O%5hΆR+J:. ]*d Eȴ3/Cg{?ktݒt$6ZB9Yi1 Ls&;yʌ] Y ' 7-vp OQ"
+\ay]B̗;FB_WՊ4^$"훭BBR!c c Gqˡv]~ēH*9
+]C֢- ԩRj[kk~!/"Ԓ1p V%
+׾_O30H*D.6z#sj*!(}#Hvz}ӣHV t ,.!+l؜R .o/T8Qe>z[!\`8k TC^~.ļr.c$蕉I%֨j AÌU$!@,}R"{{,kƅL2JVMW2 JAf| :IB*GsD, \~.9D[c$ +*& ~w*_.Lu ZI,D켈<
+כi X懯/]|Qs)o}O+w] u/
+<@ZABFʹst A}꾔9: dު V@w2c.ҶVKSxXU
+Lw}ao Kh,LT 6^C(eǙb#t?'m'etlE3wſL73d LKk'uv6L]k9~?"}%7
+9Aa4 ؂}y=W=u #g&us YIs5r(S#/c T C۶ =8O_Yxv5$
+u A/>̨Ůaria^LZNI>^Ƭ+ ,|>)b VºILu G:y.4>+
+} z L=w Pb A  @X"o{3SPW9Vj[E a8YÓ 8J<{3 T"5cAfWs PybУBg) K.:I]Q;'s"#kx<O_*vdǤ*$107N}E`B @$6WӸr F;Z:RE vd1}IPx|Ȣgtm RUUv.Lԡ5ZBf ɇo $#Kd Bptsqc i ޘBm;5n7X|okcu DQl (V'P FHL}\Au<;\-z)dzҰG)xxڞU[,yЄ'[m˹۰|XPE{bo Qx3YC =6TmpbӗMHx|Jj [ u ~^Ҥ! _DB1i #kl O&a=OJ+UDkӚ!BA4־ö<^X]:QP].KV ||3;&5+&ʌUx O PP( ۃ 󲧵k Ibh/C~Q;`<:(wi['Zi WڗbϚ*:?*Bz N,v I F\;a]c|a~ۓi
+Z&;Óݤ!v J2xr|W[yb>yδ
+ĉz(vWP}Ko
+gx Y$t^ڑ ZY [̛ 8Nu]Dh C}3By Gr,RMڰW"h Ng-n I5a8$g)Kq B E;qTl\  |cgm "q Jz.z27P.a Wg J?Ph NDܢ AC ݑj6f J=C\-&),2MgģYc nak|D5şUt'@*\j RHd/2^0eݛ9\z;ߩBcol X I{>t Q!c DC554C2A׾ 6{߯5 ʶ {ADc{i Tp% 8>g XRZ8}L;
+%!PS-Adobe Font-1.0: CMMI6 003.002
+%%Title: CMMI6
+%Copyright: (<http://www.ams.org>), with Reserved Font Name CMMI6.
+Font Directory/CMMI6 known{/CMMI6 findfont dup/Unique ID known{dup
+/Unique ID get 5087381 eq exch/Font Type get 1 eq and}{pop false}ifelse
+/Font Name /SIOJJP+CMMI6 def
+/Font BBox {11 -250 1241 750 }readonly def
+/Notice (Copyright \050c\051 1997, 2009 American Mathematical Society \050<http://www.ams.org>\051, with Reserved Font Name CMMI6.) readonly def
+/Full Name (CMMI6) readonly def
+dup 102 /f put
+dup 104 /h put
+ho358"g{d<FRׇl л(#|h~ASjc Z-.We*wc0 G1<xŤ򘾅:Uh'\ Ri ob [( x3t Vɪau k @;_3 qϟ [w[r D)*Qϻ$Eݥ05@
+ۘn J cbޛ^o Q'[1JB]"ِ Ai M *(7k v Qv AE S1C{&Ȅ\ڋ&/
+AHɭBf]O1@Vo1t:`D% c]\ ~ghd
+)O,3 QF _<ݣ EBa<(̌s]{ t L) M'd=:.w $^)(z)+Iδ #WQ@2ɕG@3blw JǷ/&azj-v) N1۔{3n.Aǎźn?F- :d\}ȯ49HD# Ջ? J 4Ms D=ږSe'_= #Z;)$-2}y;9p7w)z [+1$=C~b K;Pe}^r H0.-I`s6N9Htcڧ92y<q˴=n^Nos Mߋ$QQ"8:_v;!t2U/A
+hx Pw Lz茆$O@^-q2VcjwPZX?5"S/xwr Qi)er Q+l8 ]+6g,/Hˠ!f Iΐ\1%H T uo^s vr,]tab<L[q AE:Z e}<ɍ~FʭVp F, MK%Cwhbu,o^\V2(%y LNI7>WLtj昆G )l5 Ě46gf PQDL:J
+)T,Чq Vf He UܪGʖ#8܋.T,Ps,! t M q}K 6ktwa9[~>Nl ylj\̬HLcƻՐ 0?o%> Luc2uUk K0ݳx ߙzΪ 0aw5Joϛ$_֙WMZh%G@L~/G2ɜdg5Nunm0! `N1=_^k9F $2@wk dDMeyc ҈&dӘ&XY6
+ߎ &L5%h Ej4#U*'dɻg h#V\3m[q N<60!2>~f [-[؛Qwkps9CLFSĺq Sæ#rg{# fbԧ~XDI%:` mr M/IjoƼʩy Lm Iе/XH2Ӽ&!)[e-~Vҳ$?$o#VCg SOGh Q|R7uu Dq-x<STm P6I+֏HS&Ab.֒#Fa6K>GS i*ıhڽy,R gdӒT;ջA{].IW"b:fXME>N_9/! O)"M n J;89,Z ڼ ADDt'I>c I,ʃ⨄{O ~W CA#BU+4B\ǡ U-\ ^R> [֚WˑJ1͑ pV ycǞCz /?d-4zu$LG,<+U%5Sm}<O r ) 'Weqؘdx N6KfG #Me~Y Bk Yʬ k?kwr֋Ȯj"6KFi%?=,`H
+xe)TθLHe;ѽAō 4j Uk{p Ea';0 7qek JMg/7Cecc}$Fxd_d+'πa{CMx){#QÐ}qvz!܉#;$"AW+t Fg9ks/Nm B`)T|e9c&bW{U%UpC b Gz</)Fd X+ӣ `e,ͫx Cr d P@v5Eb `udi #ZӠў'JX)0V`Qt PpĊܔ@lhu 0J|  ۩,_LTc2]N0E ;ɻ[q U:`:ȺXC|pl B.{IL ը6I
+Y Q [OFAA $.G޸y#a/PFPi ZdϹS׏Fk0R`.IEQg.nûC@g!v JEs FGt X+8Ӣ몕ɲ4:oܞ1z2[=꽪x S C:Vt[ m Si}Ȋ.EdbVŊ!4.m_yہó:öTi33:US$ .M9_L# 5ҳ`j߷z B}g^W3Gy_;+i/?@F1*Mr*)5HR inww M@ k$6";{:I*pnʅ.(6'mm QZ^0kg~3d|,Y 歕`2E` $WM%mI= n͉SO - p TFqԎ6"r K
+f U,>/\~
+.vÞ@NU=x$xi h E ܪ 7 мyh Xåp2[ӽk~Y* Mc Br V Ϟ#x?Z>,dy A|
+t W d CiعGATń}_Colim3_SҢnc]S!:LF({g PpΞd>)Us (ђW1i.x 9oqklɒK4 ͯA e6e=uz J(bxo@L  Бey
+D2d-Q '> 9 .v!7᱈*y&{׷W9y M <8%c$ Zо:z knp6VS;c |v><Q#.rll N
+̜- BJ{5 9nߴ;d &Zi Q1Lm:2@+ y~HKuWvNc P$b7&̩3m Qa Xу"xxa z<C#% j Nhr66ߧG _ 6ׂs#!q8&GL:k *Vh SKœ3n FF`4p>]) ^QA|ڛh F
+G,\_j6,[t`b^S9|B &umô'+-5j' TgMhǅd
+QR#RI,FX'F;
+6fgly;I?ȉMst.c+735 Izp)ܕ7bh[ F+'Y]QU6gܶb RG}e \A 1b1i ̔v KA{gf uč[nj}cݰ6R? Zk U቙_{[ʬ \:>MZ
+vAFG U+9[ic%YttŐ駗E?[Jw Nypߊo"R5`j=&Vfu0kec Y+Lejڧ r΂LFE`V!+O*T bҢBVGgt Y's`- AZLD]4[6zRP|8h)u` i6TBz QV u~_Hv/´p%ڿOT[F\ vI5%vÛ+c5)So K38x Wo»7˜֜:Y>7G].m2Af}e Gf| ;<GJ شS0%qa!f@czx LΓ߂i/ ]dx~8(|-%v 0w`j W0-^ I}:2㴥T. t;$bɷkuMo稙cs FIz%c<Ts B_֙ J*R[fr D|'^لI. Z1[0o Dp%ke@f)M D%Sܽa4u
+JVzi S`cМY9n=斑B/T)"͇Q V;8-[L4ȷ%ٜq E#  MQ8l1ED%8̭A4Cݗ#ϵo(64^ l \ ( 97`>~(XH_-!H-72 m9B#1
+F\E6j MKZ"#K=EABO3r OZ>Fv4fw<XXiyr.rr B̿|?m UXTe&}_#D>BgڤACNN4}1;h G;ʶδAqzg~. c +ڑҖ<`!IÛn.שDT FHR,Z;4n,@A2(ԁ!L \Ogma ]x X5q M AݹS 3/ a\W@
+,}4T>v N0ˌՖJq"d8[:o6[=((=LEO0xj r X߄c%+?*# $87E($)rjqTқ'R6?<(6Q|0H@9lpȫY)Ð۸}oŐxl(]*4T=.MԘGK
+.9 ZxdK$w/Q5ƈ֛]Q~V OHI@ME7D+
+ո d J׉3]ܓ ֚`ɣjKF6X~
+b T +^_*25ExΨ7L I!`ݴG/⫱m.5p G7װ"\Zj y0${;ύGI˃0-(Terrt..!&y s Mٟ~S-aw XF P_N`Uf%l>*lz P/N84Fr Vu1ۜh)Yu0r39e
+?Ac XʁKĽ
+_COA CRja01 '|z|]qg-s&E[w L y YN#WĩܗyԿS8 4#hd D`1>"Woacr I M

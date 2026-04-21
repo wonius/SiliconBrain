@@ -1,0 +1,624 @@
+Powering Job Search at Scale: LLM-Enhanced Query
+Understanding in Job Matching Systems
+Ping Liu
+LinkedIn Corporation
+Mountain View, CA, USA
+piliu@linkedin.com
+Jianqiang Shen
+LinkedIn Corporation
+Mountain View, CA, USA
+jshen@linkedin.com
+Qianqi Shen
+LinkedIn Corporation
+Mountain View, CA, USA
+qishen@linkedin.com
+Chunnan Yao
+LinkedIn Corporation
+Mountain View, CA, USA
+chyao@linkedin.com
+Kevin Kao
+LinkedIn Corporation
+Mountain View, CA, USA
+kkao@linkedin.com
+Dan Xu
+LinkedIn Corporation
+Mountain View, CA, USA
+dnxu@linkedin.com
+Rajat Arora
+LinkedIn Corporation
+Mountain View, CA, USA
+rajarora@linkedin.com
+Baofen Zheng
+LinkedIn Corporation
+Mountain View, CA, USA
+bzheng@linkedin.com
+Caleb Johnson
+LinkedIn Corporation
+Mountain View, CA, USA
+cajohnson@linkedin.com
+Liangjie Hong
+LinkedIn Corporation
+Mountain View, CA, USA
+liahong@linkedin.com
+Jingwei Wu
+LinkedIn Corporation
+Mountain View, CA, USA
+jingwu@linkedin.com
+Wenjing Zhang
+LinkedIn Corporation
+Mountain View, CA, USA
+wzhang@linkedin.com
+ABSTRACT
+Query understanding is essential in modern relevance systems,
+where user queries are often short, ambiguous, and highly context-
+dependent. Traditional approaches often rely on multiple task-
+specific Named Entity Recognition models to extract structured
+facets as seen in job search applications. However, this fragmented
+architecture is brittle, expensive to maintain, and slow to adapt to
+evolving taxonomies and language patterns. In this paper, we intro-
+duce a unified query understanding framework powered by a Large
+Language Model (LLM), designed to address these limitations. Our
+approach jointly models the user query and contextual signals such
+as profile attributes to generate structured interpretations that drive
+more accurate and personalized recommendations. The framework
+improves relevance quality in online A/B testing while significantly
+reducing system complexity and operational overhead. The results
+demonstrate that our solution provides a scalable and adaptable
+foundation for query understanding in dynamic web applications.
+CCS CONCEPTS
+• Human-centered computing →Social networking sites; •
+Information systems →Recommender systems.
+KEYWORDS
+Search, Query Understanding, Recommendation, Personalization
+ACM Reference Format:
+Ping Liu, Jianqiang Shen, Qianqi Shen, Chunnan Yao, Kevin Kao, Dan Xu,
+Rajat Arora, Baofen Zheng, Caleb Johnson, Liangjie Hong, Jingwei Wu,
+and Wenjing Zhang. 2025. Powering Job Search at Scale: LLM-Enhanced
+Query Understanding in Job Matching Systems. In Proceedings of the 34th
+Permission to make digital or hard copies of part or all of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).
+CIKM ’25, November 10–14, 2025, Seoul, Republic of Korea
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-2040-6/2025/11.
+https://doi.org/10.1145/3746252.3760913
+ACM International Conference on Information and Knowledge Management
+(CIKM ’25), November 10–14, 2025, Seoul, Republic of Korea. ACM, New York,
+NY, USA, 5 pages. https://doi.org/10.1145/3746252.3760913
+1
+INTRODUCTION
+Query understanding [4] is the process of interpreting the under-
+lying intent behind a user’s search query in search engines and
+recommender systems. In most search engine scenarios, queries
+are short, free-form text strings – often just a few tokens. One
+core objective is to extract salient information, map it to structured
+facets or attributes [6, 26], and apply relevant filters to generate
+personalized, context-aware, and relevant results.
+Modern recommender systems face significant challenges in
+query understanding, especially in domains like job search, where
+users are seeking life-changing opportunities [11, 12, 14, 22]. While
+we use job recommendations as the running example, these chal-
+lenges generalize across many domains. First, user intent is often
+implicit rather than explicitly stated. Though signals from the user’s
+profile, activity history, and preferences can help infer intent, effec-
+tively integrating these diverse sources remains a complex modeling
+task. Second, queries can be ambiguous without sufficient context.
+For instance, “find me a job in Naples” could refer to Naples, Florida
+or Naples, Italy. Disambiguating such queries requires robust ge-
+ographic and contextual reasoning. Third, queries are frequently
+incomplete or noisy, leading to inaccurate candidate matches and a
+suboptimal user experience. Overcoming these issues are critical
+for delivering high-quality, intent-aligned recommendations.
+As one of the largest job platforms globally, LinkedIn has tradi-
+tionally relied on separate Named Entity Recognition (NER) models
+[10] to extract key facets such as company names, job titles, and
+geographic locations. While effective for narrow tasks, this architec-
+ture is costly to maintain and struggles to keep up with the evolving
+nature of language and user intent. To overcome these limitations,
+we present a unified, LLM-powered query understanding frame-
+work. By leveraging the reasoning and generalization capabilities
+of LLMs, our approach enables end-to-end facet extraction, intent
+disambiguation, and semantic refinement within a single model.
+arXiv:2509.09690v1  [cs.IR]  19 Aug 2025
+
+CIKM ’25, November 10–14, 2025, Seoul, Republic of Korea
+Ping Liu et al.
+Preliminary online A/B testing demonstrates improvement in can-
+didate matching accuracy, reduced serving latency, and simplified
+system complexity – achieved by consolidating multiple legacy
+components into one streamlined LLM solution. Specifically, our
+contribution in this paper is summarized as follows:
+LLM-Based Query Understanding Framework: We present a
+unified, production-ready framework that refines free-text search
+queries using a single LLM, jointly modeling intent interpretation
+and facet extraction for improved personalization and relevance.
+Practical Deployment Strategy and Guide: We offer actionable
+guidance for real-world LLM deployment, including infrastructure
+design, latency optimization, and cost-efficiency strategies, particu-
+larly valuable to teams operating under resource constraints.
+Demonstrated Business Impact: We report strong performance
+improvements in offline evaluations and online A/B tests in the
+large-scale job matching platform of LinkedIn, showing gains in
+relevance quality and system efficiency.
+The remainder of the paper is organized as follows: Section 2
+reviews related work. Section 3 presents our framework, followed
+by model selection and training details in Section 4. Experimental
+results are discussed in Section 5, and we summarize the conclusion
+in Section 6.
+2
+RELATED WORK
+Query Understanding in Search Engine. Query understand-
+ing aims to interpret user queries for more relevant recommen-
+dations. Recent studies show that large language models (LLMs)
+can significantly enhance this process in recommender systems
+[1, 5, 15, 16, 24, 30]. JD [5] proposes a three-stage approach, in-
+cluding domain-specific pre-training, supervised fine-tuning, and
+reinforcement learning with recall-based rewards to achieve no-
+table gains in recall and conversion. Amazon [16] applies multi-task
+learning to incorporate query understanding into product ranking.
+Our framework extends these ideas with a more unified and robust
+design capable of handling a wider range of production scenarios.
+Tool Calling and Multi-Agent Systems. Recent development
+has positioned LLMs as agents in search and recommendation sys-
+tems, enabling advanced tool usage and reasoning beyond tradi-
+tional pipelines [31]. Their knowledge and generalization capabili-
+ties have shown promise in addressing cold-start and data sparsity
+challenges [23]. For example, RecMind [27] employs an LLM-based
+agent with external knowledge and planning tools, outperforming
+prior zero- and few-shot baselines on benchmark tasks. Similarly,
+MACRec [29] introduces a multi-agent framework that tackles
+diverse recommendation challenges through agent collaboration.
+Despite these advances, applications of such agent-based frame-
+works at industrial scale remain limited, especially in billion-user
+recommendation systems. This work addresses that gap.
+3
+PROPOSED SYSTEM FRAMEWORK
+In this section, we present an overview of the framework designed
+to enhance query understanding in the job marketplace. It contains
+4 main components, each of which plays a critical role in interpret-
+ing user intent and improving the user experience. The general
+framework is shown in Figure 1, powered by one unified LLM.
+3.1
+Query Planner
+The Query Planner [27, 31] serves as the central intelligence of
+the entire framework. It determines how to best route a user’s job
+search query through the recommender system by analyzing intent
+and mapping it to predefined categories, then directing it to the
+appropriate downstream components:
+Criteria search: Most search queries fall into this category, char-
+acterized by specific conditions, filters, or requirements relevant to
+the items in the repository. These queries often include attributes
+such as job title, location, seniority, company name, and other facets.
+Such criteria-based searches are routed to the query tagging com-
+ponent, which identifies and annotates key elements of the query
+to support more accurate candidate matching and ranking.
+Self-reference search: If the query needs a user’s unspecified
+explicit personal information, such as geographic location, work
+experience, past roles, education, skills etc to successfully perform
+the search. For example, “jobs that match my profile”, “PM jobs
+that fit my qualifications”. These self-reference queries require the
+necessary information from the user’s profile. The planner calls the
+query rewriter to enrich the query with the necessary information
+for downstream processing.
+Non-job related search: Some queries may not pertain to job
+search, and distinguishing them from genuine job-seeking intent
+can be challenging. To handle this, the query planner flags po-
+tentially irrelevant queries but still forwards them to candidate
+selection and ranking for processing. For example, a query like “I
+want to be a mermaid” can still lead to relevant job listings such as
+Underwater Aquatics Performer or Pearl Diver at SeaWorld. This
+capability demonstrates the system’s flexibility and surpasses the
+limitations of traditional keyword-based job search engines.
+Trust violated search: We define several contextual scenarios
+that constitute trust violations, including the use of offensive lan-
+guage, violent content, discriminatory remarks, self-harm-related
+queries involving feedback, and other harmful or inappropriate
+behaviors. When the system detects such contents, the query is
+immediately denied, and a warning message is displayed to the
+user: “This search query may violate our Professional Community
+Policies. Edit your search to try again”.
+3.2
+Query Tagger
+In recommender systems, query tagging [18, 32] refers to extract-
+ing structured attributes from user queries to enable more effective
+candidate matching. In the job marketplace domain, this task is par-
+ticularly challenging due to the need for precise, multidimensional
+matching across attributes such as job title, seniority, industry, and
+geographic location. Compounding this complexity, the taxonomies
+for these attributes evolve continuously, limiting the adaptability of
+traditional methods like Named Entity Recognition (NER), which
+often fail to handle dynamic, domain-specific terminology.
+To address these challenges, we adopt a generative LLM-based
+approach for facet tagging. The input prompts specify the extraction
+requirements and enforce a structured output format (e.g., JSON
+or TypeScript). Our unified LLM model is capable of tagging key
+job-related attributes such as company, title, and geographic loca-
+tion, as well as additional attributes such as the ’easy apply’ feature,
+application count restrictions, and others that conventional NER or
+
+Query Understanding in LinkedIn
+CIKM ’25, November 10–14, 2025, Seoul, Republic of Korea
+Request Failure
+Candidate Selection
+Query Tagger
+Query Rewriter
+Member 
+Profile
+Ranking 
+Model
+One Unified Serving LLM
+Facet Suggestion 
+UI Filter
+Trust violation 
+Criteria search
+         and
+Non- job related
+Self- referenced
+Query Planner
+Search
+ Query
+Member 
+Connection
+Figure 1: The workflow of our query understanding framework. The components in the center are powered by a single unified
+LLM. The outputs generated by the query understanding module are consumed by downstream applications.
+encoder-based models typically lack. The main limitations of NER
+and encoder-based approaches lie in their limited reasoning capa-
+bilities and poor generalization across diverse or complex scenarios.
+These extracted attributes serve three primary purposes: (a) certain
+attributes (e.g., location, Easy Apply) are used for attribute-based
+filtering during the candidate selection stage; (b) textual entities
+such as title and company are incorporated as input features in
+both the candidate selection and ranking models.
+3.3
+Query Rewriter
+Query rewriter [7, 19] is to modify a user’s query to improve the rel-
+evance of the matching results. The purpose is to disambiguate the
+implicit intentions from job search queries and expand synonyms
+terms to increase the recall of recommended jobs. The rewriting
+logic targets self-referential queries, which often depends on the
+job seeker’s profile, such as education, skills, title, location, industry,
+or experience. When self-reference is detected, the LLM takes both
+the query and member profile as input. For instance, it rewrites
+“Find software engineer jobs near my location” to “Find software
+engineer jobs near Bay Area, CA” if the member’s location is Bay
+Area. The rewritten query is then passed to candidate selection and
+ranking models, resulting in more accurate and relevant matches.
+3.4
+Facet Suggestion
+Facet suggestion refers to the process of recommending filtering
+options (facets) that assist users in refining and exploring search
+results. These facets – such as industry, company, and job title – en-
+able users to narrow down results or explore relevant opportunities.
+The system may also provide personalized facet recommendations
+based on user intent, search queries, and historical behaviors. To
+mitigate the risk of overly broad suggestions, we constrain the
+taxonomy for each facet type within the prompt and only recom-
+mend a facet if it is possibly related to the query and aligned with
+the user’s profile. In our preliminary A/B testing, facet suggestion
+was activated only when an industry was explicitly mentioned in
+the query. Upon detecting an industry, the LLM suggests related
+industries, which are then surfaced in the search user interface.
+4
+MODEL TRAINING AND SERVING
+In this section, we present the details of our modeling approach,
+including the multi-task prompts strategy for the LLM fine-tuning
+and the rationale behind our infrastructure choices.
+4.1
+Modeling
+As established in Section 3, we propose a unified LLM architec-
+ture to serve all generative tasks in our production environment.
+This approach consolidates distinct functionalities into a single,
+efficient model. The LLM is optimized for two primary generation
+modalities: (1) Agentic Tool Calling, and (2) Text Rewriting. This
+unified strategy is designed to minimize deployment overhead and
+maintain consistency across user-facing features.
+For our fine-tuning paradigm, we adopt a multi-task instruction
+tuning approach, inspired by the T0 framework [21]. A critical
+challenge in multi-task learning is mitigating catastrophic forget-
+ting and managing interference between disparate task gradients
+[17]. To address this, we first curated our task datasets by strate-
+gically upsampling to ensure balanced class distribution and task
+representation. To accelerate data collection, we also followed the
+methodology outlined in [25] and supplemented with synthetic
+samples generated by prompting GPT to realistically modify exist-
+ing queries for tool testing, conditioned on member information. All
+samples were reviewed by human annotators for quality assurance.
+We then investigated two data scheduling strategies: (1) Hetero-
+geneous Batching: In this baseline approach, each mini-batch is
+constructed by randomly sampling from the aggregated dataset,
+mixing instances from all tasks; (2) Homogeneous Batching: Our
+proposed approach constructs each mini-batch exclusively from a
+single task. The task for each batch is selected randomly or based
+on a predefined curriculum.
+Our empirical results demonstrated that Homogeneous Batch-
+ing outperformed Heteregeneous Batching. We hypothesize this is
+because disjoint batches provide a more stable gradient signal for
+each task-specific optimization step, preventing conflicting updates
+within a single batch. This approach achieved performance on indi-
+vidual tasks that was comparable to dedicated, single-task models.
+Due to strict production constraints requiring a P95 end-to-end
+inference latency under 600ms, our backbone model selection was
+heavily influenced by performance–efficiency trade-offs. Smaller
+models (<2B parameters) met latency targets and achieved high
+recall, but exhibited lower precision and frequent hallucinations in
+structured outputs, especially for tool-calling. Larger models (>7B)
+offered higher fidelity but were computationally impractical.
+We choose Qwen2.5-1.5B model [3] as the backbone to fine-tune
+the tasks described in Section 3. We compared two model tuning
+methodologies: Supervised Fine-Tuning (SFT) [8] that uses full-
+parameter updates to maximize flexibility in learning structured
+
+CIKM ’25, November 10–14, 2025, Seoul, Republic of Korea
+Ping Liu et al.
+Table 1: Precision and recall of various tools using Pretrained and Fine-tuned LLMs.
+Query planner
+easy_apply_tool
+date_posted_tool
+num_applicants_tool
+job_in_network_tool
+Model
+Precision
+Recall
+Precision
+Recall
+Precision
+Recall
+Precision
+Recall
+Precision
+Recall
+Pretrained LLM
+0.810
+0.900
+0.100
+1.000
+0.620
+0.910
+0.650
+0.680
+0.080
+0.960
+Fine-tuned LLM
+0.994
+1.000
+1.000
+1.000
+0.923
+1.000
+1.000
+1.000
+1.000
+1.000
+outputs, and DPO [20], a reinforcement learning algorithm that
+optimizes on chosen/rejected response pairs. Both achieved similar
+performance, with DPO slightly reducing hallucinations. We ulti-
+mately chose SFT for its superior control over structured outputs –
+crucial for agentic tasks requiring strict adherence to JSON schema.
+DPO’s preference-based objective occasionally compromised for-
+mat fidelity. Additionally, SFT enabled a simpler MLOps pipeline
+[2] and faster iteration cycles, making it better suited for produc-
+tion deployment. The training objective of SFT is to minimize the
+cross-entropy loss, between the predictions and the ground-truth
+responses, defined as:
+LSFT = −
+𝑁
+∑︁
+𝑖=1
+log 𝑃𝜃(𝑦𝑖| 𝑥𝑖),
+(1)
+where 𝑥𝑖denotes the input prompt for the 𝑖-th training instance,
+𝑦𝑖is the corresponding target output (e.g., human-generated re-
+sponse), 𝑃𝜃(𝑦𝑖| 𝑥𝑖) is the probability of 𝑦𝑖given 𝑥𝑖under model
+parameters 𝜃, and 𝑁is the total number of training examples.
+4.2
+Infrastructure for Online Inference
+The unified LLM is deployed via vLLM [9] and exposed as a gRPC
+service. vLLM is selected for its high throughput and low latency,
+especially with small decoder models sharing long prompt prefixes,
+making it well-suited for large-scale generative workloads. In-house
+models are served behind a custom gRPC proxy compatible with the
+OpenAI Chat Completion API. The decoupled, modular architecture
+enhances observability, fault isolation, and flexibility. This evolution
+from earlier tightly-coupled systems reduces maintenance burdens
+by abstracting internal logic and allowing for seamless integration
+of complex request types within the LangChain framework.
+To optimize latency for the global user base of LinkedIn, which
+operates under stringent low-latency demands of 600ms P95 at
+thousands of queries per second, streaming mode is enabled for
+model serving. A custom JSON parser incrementally processes
+streamed output, allowing for the parallel execution of recognized
+tools as they are identified. This concurrent execution, combined
+with vLLM’s efficient server-side and client-side batching, signifi-
+cantly improves throughput and reduces end-to-end latency, mak-
+ing the system scalable and responsive.
+5
+EXPERIMENTAL RESULTS
+5.1
+Offline Metrics
+In our system, the existing stack only supports limited tagging, such
+as geographic location and company, therefore, there is limited eval-
+uation against the baseline. We prepare a training and evaluation
+dataset around 3𝐾∼5𝐾for each task and label them with dedi-
+cated human annotators. Qwen2.5-1.5B-Instruct [3] is fine-tuned
+with Cosine scheduler [13] and learning rate 2𝑒−5. Two H100s with
+Table 2: Precision and Recall performance for geographic
+location and company tools.
+location_tool
+company_tool
+Model
+Precision
+Recall
+Precision
+Recall
+Legacy NER
+0.934
+0.894
+0.688
+0.710
+Fine-tuned LLM
+0.954
+0.981
+0.800
+0.910
+80GB RAM are used for training with batch size 4 on each device.
+The average time per training step is around 10 seconds.
+We compare the precision and recall of geographic location and
+company in the Table 2. Our fine-tuned lightweight LLM outper-
+forms the legacy models in both precision and recall. We further
+compare our fine-tuned model against pre-trained models on addi-
+tional tasks. As shown in Table 1, the fine-tuned model consistently
+outperforms the pre-trained baseline across all metrics. The perfor-
+mance gap is primarily due to the tendency of smaller pre-trained
+LLMs to hallucinate in response to examples provided in the prompt,
+which results in relatively lower precision.
+5.2
+Online A/B test
+We conducted a four-week online A/B test to evaluate our new
+framework. The results show consistent improvements in relevance
+across multiple metrics. Specifically, the Normalized Discounted
+Cumulative Gain (NDCG) [28] increased by 33% (𝑝< .05), while the
+proportion of poor matches (results deemed irrelevant by product
+policy) among the top 10 ranked results dropped by 59% (𝑝< .05).
+Our system processes roughly 20 queries per second per A100 GPU,
+with a median latency of 400ms and P95 latency of 600ms. We
+leverage Multi-Instance GPU to maximize hardware utilization by
+partitioning each GPU into isolated instances.
+By consolidating multiple legacy models into one framework, we
+reduce maintenance overhead by over 75% and streamline deploy-
+ment and versioning. These improvements are critical for accelerat-
+ing iteration velocity and supporting scalable product development.
+6
+CONCLUSION
+In this paper, we propose a novel query understanding framework
+aimed for a billion-scale job search recommender system. Our con-
+tributions go beyond simply addressing the limitations of traditional
+search engines. We share practical insights and lessons learned from
+deploying large-scale systems in a real-world, industrial setting.
+These include strategies for building scalable infrastructure, opti-
+mizing model performance, and maintaining system reliability. Ex-
+periments show that our approach delivers significant gains across
+both offline evaluation metrics and online A/B testing, highlighting
+its effectiveness and production readiness.
+
+Query Understanding in LinkedIn
+CIKM ’25, November 10–14, 2025, Seoul, Republic of Korea
+GENAI USAGE DISCLOSURE
+GenAI is used for label generation for SFT training. No other GenAI
+tools were used in any stage of the research, nor in the writing.
+REFERENCES
+[1] Kenya Abe, Kunihiro Takeoka, Makoto P Kato, and Masafumi Oyamada. 2025.
+LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries. arXiv
+preprint arXiv:2505.12694 (2025).
+[2] Rohan Anil, Sandra Gadanho, Da Huang, Nijith Jacob, Zhuoshu Li, Dong Lin,
+Todd Phillips, Cristina Pop, Kevin Regan, Gil I Shamir, et al. 2022. On the factory
+floor: ML engineering for industrial-scale ads recommendation models. arXiv
+preprint arXiv:2209.05310 (2022).
+[3] Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan,
+Wenbin Ge, Yu Han, Fei Huang, et al. 2023. Qwen technical report. arXiv preprint
+arXiv:2309.16609 (2023).
+[4] Yi Chang and Hongbo Deng. 2020. Query understanding for search engines.
+Springer.
+[5] Aijun Dai, Zhenyu Zhu, Haiqing Hu, Guoyu Tang, Lin Liu, and Sulong Xu. 2024.
+Enhancing E-Commerce Query Rewriting: A Large Language Model Approach
+with Domain-Specific Pre-Training and Reinforcement Learning. In Proceedings of
+the 33rd ACM International Conference on Information and Knowledge Management.
+4439–4445.
+[6] Jiafeng Guo, Gu Xu, Xueqi Cheng, and Hang Li. 2009. Named entity recognition
+in query. In Proceedings of the 32nd SIGIR. 267–274.
+[7] Yunlong He, Jiliang Tang, Hua Ouyang, Changsung Kang, Dawei Yin, and Yi
+Chang. 2016. Learning to rewrite queries. In Proceedings of the 25th ACM Inter-
+national on Conference on Information and Knowledge Management. 1443–1452.
+[8] Jeremy Howard and Sebastian Ruder. 2018. Universal language model fine-tuning
+for text classification. arXiv preprint arXiv:1801.06146 (2018).
+[9] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng,
+Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient
+Memory Management for Large Language Model Serving with PagedAttention.
+In Proceedings of the 29th ACM Symposium on Operating Systems Principles.
+[10] Jing Li, Aixin Sun, Jianglei Han, and Chenliang Li. 2020. A survey on deep
+learning for named entity recognition. IEEE transactions on knowledge and data
+engineering 34, 1 (2020), 50–70.
+[11] Ping Liu, Rajat Arora, Xiao Shi, Benjamin Hoan Le, Qianqi Shen, Jianqiang Shen,
+Chengming Jiang, Nikita Zhiltsov, Priya Bannur, Yidan Zhu, et al. 2025. A Scalable
+and Efficient Signal Integration System for Job Matching. In Proceedings of the
+31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2.
+4659–4669.
+[12] Ping Liu, Haichao Wei, Xiaochen Hou, Jianqiang Shen, Shihai He, Qianqi Shen,
+Zhujun Chen, Fedor Borisyuk, Daniel Hewlett, Liang Wu, et al. 2025. Linksage:
+Optimizing job matching using graph neural networks. In Proceedings of the
+31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 1.
+2448–2457.
+[13] Ilya Loshchilov and Frank Hutter. 2016. Sgdr: Stochastic gradient descent with
+warm restarts. arXiv preprint arXiv:1608.03983 (2016).
+[14] Yao Lu, Sandy El Helou, and Denis Gillet. 2013. A recommender system for job
+seeking and recruiting website. In Proceedings of the 22nd International Conference
+on World Wide Web. 963–966.
+[15] Chen Luo, William Headden, Neela Avudaiappan, Haoming Jiang, Tianyu Cao,
+Qingyu Yin, Yifan Gao, Zheng Li, Rahul Goutam, Haiyang Zhang, et al. 2022.
+Query attribute recommendation at amazon search. In Proceedings of the 16th
+ACM conference on recommender systems. 506–508.
+[16] Chen Luo, Xianfeng Tang, Hanqing Lu, Yaochen Xie, Hui Liu, Zhenwei Dai,
+Limeng Cui, Ashutosh Joshi, Sreyashi Nag, Yang Li, et al. 2024. Exploring Query
+Understanding for Amazon Product Search. In 2024 IEEE International Conference
+on Big Data (BigData). IEEE, 2343–2348.
+[17] Yun Luo, Zhen Yang, Fandong Meng, Yafu Li, Jie Zhou, and Yue Zhang. 2023.
+An empirical study of catastrophic forgetting in large language models during
+continual fine-tuning. arXiv preprint arXiv:2308.08747 (2023).
+[18] Mehdi Manshadi and Xiao Li. 2009. Semantic tagging of web search queries. In
+Proceedings of ACL-IJCNLP’09. Association for Computational Linguistics.
+[19] Fengran Mo, Chen Qu, Kelong Mao, Yihong Wu, Zhan Su, Kaiyu Huang, and
+Jian-Yun Nie. 2024. Aligning query representation with rewritten query and
+relevance judgments in conversational search. In Proceedings of the 33rd ACM
+International Conference on Information and Knowledge Management. 1700–1710.
+[20] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano
+Ermon, and Chelsea Finn. 2023. Direct preference optimization: Your language
+model is secretly a reward model. Advances in Neural Information Processing
+Systems 36 (2023), 53728–53741.
+[21] Victor Sanh, Albert Webson, Colin Raffel, Stephen H Bach, Lintang Sutawika,
+Zaid Alyafeai, Antoine Chaffin, Arnaud Stiegler, Teven Le Scao, Arun Raja, et al.
+2021. Multitask prompted training enables zero-shot task generalization. arXiv
+preprint arXiv:2110.08207 (2021).
+[22] Jianqiang Shen, Yuchin Juan, Ping Liu, Wen Pu, Shaobo Zhang, Qianqi Shen,
+Liangjie Hong, and Wenjing Zhang. 2024. Learning Links for Adaptable and
+Explainable Retrieval. In Proceedings of the 33rd CIKM. 4046–4050.
+[23] Yubo Shu, Haonan Zhang, Hansu Gu, Peng Zhang, Tun Lu, Dongsheng Li, and
+Ning Gu. 2024. RAH! RecSys–Assistant–Human: A Human-Centered Recom-
+mendation Framework With LLM Agents. IEEE Transactions on Computational
+Social Systems (2024).
+[24] Krishna Srinivasan, Karthik Raman, Anupam Samanta, Lingrui Liao, Luca Bertelli,
+and Michael Bendersky. 2022. QUILL: Query Intent with Large Language Models
+using Retrieval Augmentation and Multi-stage Distillation. In Proceedings of the
+2022 Conference on Empirical Methods in Natural Language Processing: Industry
+Track. 492–501.
+[25] Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos
+Guestrin, Percy Liang, and Tatsunori B Hashimoto. 2023. Stanford alpaca: An
+instruction-following Llama model.
+[26] Yuening Wang, Man Chen, Yaochen Hu, Wei Guo, Yingxue Zhang, Huifeng Guo,
+Yong Liu, and Mark Coates. 2024. Enhancing Click-through Rate Prediction in
+Recommendation Domain with Search Query Representation. In Proceedings of
+the 33rd ACM International Conference on Information and Knowledge Management.
+2462–2471.
+[27] Yancheng Wang, Ziyan Jiang, Zheng Chen, Fan Yang, Yingxue Zhou, Eunah
+Cho, Xing Fan, Yanbin Lu, Xiaojiang Huang, and Yingzhen Yang. 2024. RecMind:
+Large Language Model Powered Agent For Recommendation. In Findings of the
+Association for Computational Linguistics: NAACL 2024. 4351–4364.
+[28] Yining Wang, Liwei Wang, Yuanzhi Li, Di He, and Tie-Yan Liu. 2013. A theoretical
+analysis of NDCG type ranking measures. In Conference on learning theory. PMLR,
+25–54.
+[29] Zhefan Wang, Yuanqing Yu, Wendi Zheng, Weizhi Ma, and Min Zhang. 2024.
+Macrec: A multi-agent collaboration framework for recommendation. In Proceed-
+ings of the 47th International ACM SIGIR Conference on Research and Development
+in Information Retrieval. 2760–2764.
+[30] Ruqing Zhang, Jiafeng Guo, Yixing Fan, Yanyan Lan, and Xueqi Cheng. 2020.
+Query understanding via intent description generation. In Proceedings of the
+29th ACM International Conference on Information & Knowledge Management.
+1823–1832.
+[31] Yu Zhang, Shutong Qiao, Jiaqi Zhang, Tzu-Heng Lin, Chen Gao, and Yong Li. 2025.
+A Survey of Large Language Model Empowered Agents for Recommendation
+and Search: Towards Next-Generation Information Retrieval. arXiv preprint
+arXiv:2503.05659 (2025).
+[32] Simiao Zuo, Pengfei Tang, Xinyu Hu, Qiang Lou, Jian Jiao, and Denis Charles.
+2023. Deeptagger: Knowledge enhanced named entity recognition for web-
+based ads queries. In Proceedings of the 32nd ACM International Conference on
+Information and Knowledge Management. 5002–5009.

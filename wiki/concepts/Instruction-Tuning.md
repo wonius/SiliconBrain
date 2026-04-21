@@ -1,68 +1,43 @@
 ---
 title: Instruction-Tuning / 指令微调
 type: concept
-created: 2026-04-16
-updated: 2026-04-16
-sources: [raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]
-links: [[InstructDial], [Compositional-Tasks], [LLM], [Zero-Shot-Learning]]
-tags: [instruction_tuning,fine_tuning,LLM,NLP]
+created: 2026-04-17
+updated: 2026-04-17
+sources:
+- '[[raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]]'
+- '[[raw/papers/CorefInst_anaphora_resolution_2509.17505.pdf]]'
+links:
+- '[[entities/CESAR]]'
+- '[[entities/CorefInst]]'
+- '[[Compositional-Tasks]]'
+- '[[Coreference-Resolution]]'
+- '[[cesar-vs-corefinst-instruction]]'
+tags:
+- concept
+- llm
+- training
+- instruction
 ---
-
 # Instruction-Tuning / 指令微调
 
 ## 定义
+通过把任务描述显式写成指令并在多任务样本上训练，让模型学会遵循任务约束和输出格式。
 
-指令微调是一种通过在多样化的任务描述上微调大语言模型，使其能够泛化到新的任务描述的训练方法。由 Wei 等人在 2021 年首次提出。
+## 核心原理
+- 指令把“任务意图”与“输入内容”分离，提升跨任务迁移。  
+- 在复杂场景中，关键不只是样本量，而是约束组合覆盖度。  
+- 指令质量直接影响泛化上限。
 
-## 标准公式
+## 在 Batch 1 中的体现
+- [[CESAR]]：通过自动组合指令生成复合任务，提升多约束对话能力。  
+- [[CorefInst]]：把多语言共指消解转成指令化任务，减少专用架构依赖。
 
-给定一个任务 T 和一组指令 I，模型学习：
+## 关键要点
+- 适用于需要统一任务接口的场景。  
+- 对高维约束任务（复合行为、结构化输出）效果更明显。  
+- 需配合数据质量控制，否则会放大标注噪声。
 
-```
-πθ(y|x, I) → P(y|x, I; θ)
-```
-
-- **x**：输入
-- **I**：任务指令
-- **y**：输出
-- **θ**：模型参数
-
-## 与传统微调的区别
-
-| 方面 | 传统微调 | 指令微调 |
-|------|---------|---------|
-| 训练目标 | 单一任务 | 多任务泛化 |
-| 输入格式 | 任务特定 | 统一指令格式 |
-| 泛化能力 | 有限 | 强泛化 |
-
-## 方法分类
-
-### Zero-Shot Learning / 零样本学习
-
-模型在未见过的任务上直接泛化，无需任何示例。
-
-代表工作：FLAN (Wei et al., 2021)、OPT-IML (Chung et al., 2022)
-
-### Few-Shot Learning / 少样本学习
-
-在指令中包含少量示例。代表工作：GPT-3 Few-shot (Brown et al., 2020)
-
-### Full Instruction Tuning / 全指令微调
-
-在大量指令-响应对上全面微调。代表工作：InstructGPT、ChatGPT
-
-## 关键论文
-
-| 论文 | 方法 | 规模 |
-|------|------|------|
-| FLAN | 1,836 任务 | 10M-540B tokens |
-| OPT-IML | 2,067 任务 | 18M tokens |
-| InstructDial | 48 对话任务 | 250k 数据点 |
-| InstructDial++ | 154 任务 | 450k 数据点 |
-
-## 相关概念
-
-- [[Compositional-Tasks]] - 组合任务
-- [[Zero-Shot-Learning]] - 零样本学习
-- [[InstructDial]] - 对话指令基准
-- [[CESAR]] - 组合指令自动生成框架
+## 相关页面
+- [[Compositional-Tasks]]
+- [[Coreference-Resolution]]
+- [[cesar-vs-corefinst-instruction]]

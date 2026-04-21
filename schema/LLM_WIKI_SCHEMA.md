@@ -37,11 +37,43 @@ title: 页面标题 / Page Title
 type: entity | concept | summary | comparison | overview
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-sources: [raw/xxx/xxx.md]   # 涉及的原始源 / Source documents involved
-links: [[页面1]], [[页面2]]  # 关联页面（Obsidian 双链格式）/ Backlink format
-tags: [标签1, 标签2]         # 标签 / Tags
+
+# IMPORTANT: frontmatter fields must be valid YAML.
+# Use list format for sources/links/tags.
+
+sources:
+  - "raw/xxx/xxx.md"   # 涉及的原始源 / Source documents involved
+
+links:
+  - "[[页面1]]"         # 关联页面（Obsidian 双链格式）/ Backlink format
+  - "[[页面2]]"
+
+tags:
+  - "标签1"             # 标签 / Tags
+  - "标签2"
 ---
 ```
+
+### 链接与引用规范 / Linking & Citation Rules
+
+1. **禁止在 wikilink 外层加反引号**
+   - 错误：`` `[[Page]]` ``（Obsidian 中不可点击）
+   - 正确：`[[Page]]`
+
+2. **Sources 段必须可跳转到 raw 原文**
+   - 错误：`- `raw/articles/xxx.md``（inline code，不可跳转）
+   - 正确：`- [[raw/articles/xxx.md]]`
+   - Raw 层只读：只允许在 wiki 中修改引用形式，不修改 raw 文件内容。
+
+3. **同名页面歧义（entities/ vs summaries/）必须显式路径**
+   - 当 `wiki/entities/NAME.md` 与 `wiki/summaries/NAME.md` 同时存在时，`[[NAME]]` 会产生解析歧义。
+   - 规则：
+     - 指向实体页：`[[entities/NAME]]`
+     - 指向摘要页：`[[summaries/NAME]]`
+
+4. **目录隔离优先，文件名前缀非必要**
+   - summaries/ 下的摘要页文件名不使用 `summary-` 前缀
+   - comparisons/ 下的对比页文件名不使用 `comparison-` 前缀
 
 ### type 类型定义 / Type Definitions
 
@@ -68,6 +100,15 @@ Step 1: 读取源文件 / Read Source File
         ↓ 读取 raw/ 下的源文件，理解完整内容
         ↓ Read the source file in raw/, understand full content
 
+Step 1.5: 先理解后落库 / Understand-first Gate (MANDATORY)
+        ↓ 禁止“先套模板后补内容”。必须先完成对原文的理解与证据提取，再开始按格式构建页面。
+        ↓ Mandatory evidence-first extraction checklist:
+           - 机制链路（why/how）
+           - 工作流/SOP（可执行步骤）
+           - 数字/阈值/基准（若存在）
+           - 失败模式 + 护栏（回滚/监控/验证/边界条件）
+           - 适用范围与 tradeoffs
+
 Step 2: 提取核心信息 / Extract Core Information
         - 主题/概念 / Topics/Concepts
         - 关键实体 / Key Entities
@@ -75,7 +116,7 @@ Step 2: 提取核心信息 / Extract Core Information
         - 与现有知识的关联 / Connections to Existing Knowledge
         ↓
 Step 3: 生成摘要页 / Generate Summary Page
-        创建 wiki/summaries/summary-{源文件名}.md
+        创建 wiki/summaries/{源文件名}.md （注意：摘要页文件名不再使用 `summary-` 前缀，目录隔离已足够区分）
         ↓
 Step 4: 更新实体页 / Update Entity Pages
         检查 wiki/entities/ 中是否存在相关实体
@@ -238,18 +279,7 @@ updated: YYYY-MM-DD
 - 生成报告 / Report: lint-reports/lint-YYYYMMDD.md
 ```
 
-**解析命令 / Parse Command**：
-
-```bash
-# 查看最近 5 条记录 / View last 5 entries
-grep "^## \[" wiki/log.md | tail -5
-
-# 查看所有 ingest 操作 / View all ingest operations
-grep "^## .* ingest" wiki/log.md
-
-# 查看指定日期范围 / View date range
-grep "^## \[2026-04" wiki/log.md
-```
+**解析命令 / Parse Command**：见 [[README#日志规范]]。
 
 ---
 
@@ -259,9 +289,20 @@ grep "^## \[2026-04" wiki/log.md
 |-------------|-------------------|----------------|
 | 实体页 / Entity Page | 中文或英文名词 | `LLM.md`、`张一鸣.md` |
 | 概念页 / Concept Page | 中文或英文术语 | `RAG检索增强生成.md`、`Transformer架构.md` |
-| 摘要页 / Summary Page | `summary-{源文件名}` | `summary-llm-wiki-idea.md` |
+| 摘要页 / Summary Page | 与目录名同名 | `Claude Code和Codex的Harness设计哲学.md` |
 | 对比页 / Comparison Page | `comparison-{对比项1}-vs-{对比项2}` | `comparison-llm-wiki-vs-rag.md` |
 | Lint 报告 / Lint Report | `lint-YYYYMMDD` | `lint-20260416.md` |
+
+## 模板管理 / Template Management
+
+- 模板统一存放在 `meta/templates/wiki/`。
+- `wiki/` 目录仅保存已生成的知识页面，不放占位模板文件。
+- 页面模板路径约定：
+  - `meta/templates/wiki/entities/ENTITY_NAME.md`
+  - `meta/templates/wiki/concepts/CONCEPT_NAME.md`
+  - `meta/templates/wiki/summaries/summary-SOURCE_NAME.md`
+  - `meta/templates/wiki/comparisons/comparison-TOPIC1-vs-TOPIC2.md`
+  - `meta/templates/wiki/lint-reports/lint-YYYYMMDD.md`
 
 ---
 
@@ -295,6 +336,21 @@ grep "^## \[2026-04" wiki/log.md
 
 ## 质量标准 / Quality Standards
 
+### Understand-first（先理解后格式）硬约束 / Hard Rule
+
+- **任何题材（书/论文/文章/转录）都必须先理解原文，再按 schema 构建知识库页面。**
+- 禁止“模板占位式写作”（先生成结构再补内容）。模板只能承载已提取的机制/证据。
+
+### Evidence Gate（证据门）实践要求
+
+- 摘要页的关键结论必须能在 raw 原文中定位（无法定位时必须显式标注为推断，并降低置信度）。
+- 摘要必须优先包含：机制、SOP、数字阈值、失败模式与护栏、适用边界。
+
+### Hygiene Gate（工程卫生门）实践要求
+
+- 禁止出现乱码字符 `�`；批量写入后必须扫描并修复。
+- raw/articles ↔ wiki/summaries 必须做映射校验（缺失/多余/引用失效均需修复）。
+
 | 检查项 / Check Item | 要求 / Requirement |
 |---------------------|-------------------|
 | **页面完整性 / Page Completeness** | 必须有 title、type、created、updated、sources、links、tags |
@@ -309,90 +365,13 @@ grep "^## \[2026-04" wiki/log.md
 
 ## 适用场景示例 / Use Case Examples
 
-### 个人知识管理 / Personal Knowledge Management
-
-- 目标设定与追踪 / Goal Setting & Tracking
-- 健康与健身记录 / Health & Fitness
-- 心理学与自我提升 / Psychology & Self-Improvement
-- 习惯追踪 / Habit Tracking
-
-### 学术研究 / Academic Research
-
-- 文献综述 / Literature Review
-- 论文写作辅助 / Paper Writing
-- 跨领域知识整合 / Cross-domain Integration
-- 研究笔记整理 / Research Notes
-
-### 书籍阅读 / Book Reading
-
-- 章节摘要 / Chapter Summaries
-- 人物关系图谱 / Character Relationships
-- 主题分析 / Thematic Analysis
-- 阅读笔记 / Reading Notes
-
-### 团队知识库 / Team Wiki
-
-- 会议纪要 / Meeting Notes
-- 项目文档 / Project Documentation
-- 客户沟通记录 / Client Communications
-- 决策记录 / Decision Records
-
-### 其他场景 / Other Scenarios
-
-- 竞品分析 / Competitive Analysis
-- 旅行规划 / Trip Planning
-- 课程学习 / Course Learning
-- 兴趣爱好深挖 / Hobby Deep-dives
+> 此章节已移至 [[README#适用场景]]，此处仅作索引引用。
 
 ---
 
 ## 工具集成 / Tool Integration
 
-### Obsidian 配置 / Obsidian Configuration
-
-| 设置项 / Setting | 推荐值 / Recommended Value |
-|-----------------|---------------------------|
-| **附件路径 / Attachment Folder** | `raw/assets/` |
-| **下载图片快捷键 / Download Hotkey** | `Ctrl+Shift+D` |
-| **推荐插件 / Recommended Plugins** | Marp、Dataview、Graph View |
-
-### Obsidian 插件说明 / Obsidian Plugins
-
-| 插件 / Plugin | 用途 / Purpose |
-|--------------|----------------|
-| **Marp** | Markdown 幻灯片制作 |
-| **Dataview** | 动态查询 page frontmatter |
-| **Graph View** | 可视化知识关联图谱 |
-
-### qmd 搜索（可选）/ qmd Search (Optional)
-
-当 Wiki 规模增长到 index.md 不够用时：
-
-```bash
-# 安装 qmd / Install qmd
-brew install tobi/tap/qmd   # macOS
-# 或 / or: 其他系统安装方式参考 qmd 官方文档
-
-# LLM 调用搜索 / LLM calls search
-qmd search "关键词 / keyword" wiki/
-```
-
-### 图片处理建议 / Image Handling
-
-1. 使用 **Obsidian Web Clipper** 剪藏网页
-2. 使用快捷键 `Ctrl+Shift+D` 下载图片到本地
-3. LLM 读取：先读文本，再单独查看图片获取额外上下文
-
----
-
-## 维护节奏建议 / Maintenance Rhythm
-
-| 频率 / Frequency | 操作 / Operation | 说明 / Description |
-|----------------|-----------------|-------------------|
-| **每次新源 / Per New Source** | Ingest | 单源摄入，保持参与度 |
-| **每次提问 / Per Query** | Query + 归档 | 有价值的答案存入 Wiki |
-| **每 10 次操作 / Per 10 Operations** | Lint | 全库健康检查 |
-| **每月 / Monthly** | 回顾 log.md | 理解知识库演化轨迹 |
+> 此章节已移至 [[README#工具推荐]]，此处仅作索引引用。
 
 ---
 
@@ -400,7 +379,30 @@ qmd search "关键词 / keyword" wiki/
 
 | 版本 / Version | 日期 / Date | 修改内容 / Changes |
 |----------------|-------------|-------------------|
+| 1.1 | 2026-04-20 | 整理文档体系：移除 Use case/Tool integration/grep 命令至 README；增加文档体系说明章节；修复 summary- 命名冲突 |
 | 1.0 | 2026-04-16 | 初始版本 / Initial version |
+
+---
+
+## 文档体系说明 / Documentation Architecture
+
+> 定义五类文档的职责边界。所有文档的内容应遵循本表约束，不得越界。
+
+| 文件 | 受众 | 时效 | 核心职责 |
+|------|------|------|----------|
+| **README.md** | 人类 | 长期 | 项目介绍、目录结构、适用场景、工具配置、人类操作手册 |
+| **CLAUDE.md** | LLM 会话启动 | 长期 | 最小化工作区上下文，仅含快速开始 + 目录 + 操作入口指针 |
+| **LLM_WIKI_SCHEMA.md** | LLM 规则执行 | 长期 | **权威规则书**：页面格式规范、操作流程定义、质量标准、命名约定、交叉引用规则 |
+| **memory.md** | LLM 跨会话 | 短期 | 跨会话经验教训、工具路径、踩坑记录。不属于正式文档层级 |
+| **wiki-ingest SKILL.md** | LLM 操作触发 | 长期 | 操作程序：门禁步骤、批处理流程、源类型差异、工具降级路径 |
+
+### 分工原则
+
+- **SCHEMA 是"规则是什么"**（What）：页面必须包含哪些字段、质量标准是什么、命名怎么定
+- **wiki-ingest 是"怎么执行"**（How）：Ingest 时走哪些步骤、门禁依次检查什么
+- **CLAUDE 是 SCHEMA 的入口指针**，不是 SCHEMA 的副本
+- **memory 是临时便条**，经验经确认后可提炼进 SCHEMA 或 wiki-ingest
+- **README 是人类的全面手册**，包含 SCHEMA 的操作性摘要和工具配置
 
 ---
 

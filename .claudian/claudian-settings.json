@@ -24,7 +24,9 @@
     "claude": {
       "safeMode": "acceptEdits",
       "cliPath": "",
-      "cliPathsByHost": {},
+      "cliPathsByHost": {
+        "DESKTOP-HB4NCRT": "D:\\nodejs\\global\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe"
+      },
       "loadUserSettings": true,
       "enableChrome": false,
       "enableBangBash": false,
@@ -42,9 +44,9 @@
       "reasoningSummary": "detailed",
       "environmentVariables": "",
       "environmentHash": "",
-      "installationMethod": "native-windows",
-      "installationMethodsByHost": {},
-      "wslDistroOverride": "",
+      "installationMethodsByHost": {
+        "DESKTOP-HB4NCRT": "native-windows"
+      },
       "wslDistroOverridesByHost": {}
     }
   },
@@ -59,7 +61,7 @@
   "savedProviderThinkingBudget": {
     "claude": "off"
   },
-  "lastCustomModel": "",
+  "lastCustomModel": "claude-haiku-4-5-20251001",
   "maxTabs": 3,
   "tabBarPosition": "input",
   "enableAutoScroll": true,

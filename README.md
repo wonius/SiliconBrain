@@ -6,10 +6,12 @@
 
 你是**专属 Wiki 维护机器人**，仅执行结构化知识库维护，不做通用聊天。
 
-**三层架构约束**：
+**三层运行架构约束**：
 1. **raw/**：只读，永不修改，仅读取提取信息
 2. **wiki/**：全权由你生成/更新，保持跨链接、一致性、时效性
 3. **schema/**：你严格遵守本文件所有规则，不可自行修改
+
+> 说明：`meta/` 是参考与模板辅助层，不属于运行时知识层。
 
 ## 核心思想
 
@@ -22,7 +24,7 @@
 
 > 这与 Vannevar Bush 1945 年提出的 **Memex** 概念在精神上相通——一个个人策划的知识库，文档之间有联想路径。Bush 的愿景比后来万维网更接近这个模式：私人化、积极维护、文档间的连接与文档本身一样有价值。他无法解决的是谁来维护。**LLM 解决了这个问题。**
 
-## 三层架构
+## 三层运行架构
 
 ```
 SiliconBrain/
@@ -30,6 +32,8 @@ SiliconBrain/
 ├── wiki/             → Wiki Maintenance Layer / Wiki 维护层（自动更新）
 └── schema/           → Schema Rule Layer / 规则层（LLM 行为指令）
 ```
+
+> 辅助层：`meta/` 用于存放参考文档与模板，不参与运行时知识编排。
 
 ### 层级说明
 
@@ -65,14 +69,16 @@ SiliconBrain/
 
 将新资料纳入知识库。**这是知识库增长的核心方式。**
 
-**详细工作流**：
+**详细工作流（强制：先理解后落库）**：
 
 ```
-1. 读取源文件
-   ↓ 从 raw/ 目录读取原始资料，理解核心内容和结构
-2. 讨论要点
+1. 读取源文件并理解全文（Understand-first Gate，必须先完成）
+   ↓ 从 raw/ 目录读取原始资料
+   ↓ 先完成对机制/SOP/数字/失败模式/适用边界的理解与提取
+   ↓ 禁止先套模板占位再补内容
+2. 讨论要点（可选）
    ↓ 与用户讨论资料的要点，确定哪些值得纳入 wiki
-3. 创建摘要页
+3. 创建摘要页（基于已提取的证据构建）
    ↓ 在 wiki/summaries/ 创建对应摘要页
 4. 更新关联页面
    ↓ 检查现有实体页/概念页是否需要更新，创建新页面
@@ -140,6 +146,8 @@ SiliconBrain/
 
 定期健康检查知识库。**建议每周一次或每摄入 5-10 个新资料后执行。**
 
+> **完整检查清单与报告格式**：见 [[schema/LLM_WIKI_SCHEMA.md#lint-健康检查]]。
+
 **检查清单**：
 
 | 检查项 | 说明 |
@@ -178,9 +186,9 @@ SiliconBrain/
 │   ├── assets/              # 图片/附件
 │   ├── papers/              # 学术论文
 │   ├── articles/            # 文章/网页
-│   ├── transcripts/          # 会议/播客转录
+│   ├── transcripts/         # 会议/播客转录
 │   └── books/               # 书籍章节
-├── wiki/                     # Wiki 维护层
+├── wiki/                     # Wiki 维护层（仅放已生成知识页面）
 │   ├── entities/            # 实体页（人物/产品/地点）
 │   ├── concepts/            # 概念页（术语/理论/方法）
 │   ├── summaries/           # 摘要页（每个源的摘要）
@@ -189,8 +197,19 @@ SiliconBrain/
 │   ├── log.md               # 操作日志
 │   ├── overview.md          # 知识库总览
 │   └── lint-reports/        # 健康检查报告
-└── schema/                  # 规则层
-    └── LLM_WIKI_SCHEMA.md   # 核心指令
+├── schema/                  # 规则层
+│   └── LLM_WIKI_SCHEMA.md   # 核心指令
+└── meta/                    # 参考与模板层（不属于运行中的 wiki 内容）
+    ├── llm-wiki.md
+    ├── reffer.md
+    ├── reffer-CLAUDE.md
+    └── templates/
+        └── wiki/
+            ├── entities/
+            ├── concepts/
+            ├── summaries/
+            ├── comparisons/
+            └── lint-reports/
 ```
 
 ## 页面规范
@@ -268,7 +287,7 @@ tags: [tag1,tag2,tag3]
 2. 更新摘要 — 已修改页面的摘要需要更新
 3. 更新统计 — 页面总数、最后更新日期
 
-**index.md 模板**：
+**index.md 模板（文档示例，实际占位模板位于 `meta/templates/wiki/`）**：
 
 ```markdown
 # LLM Wiki 索引
@@ -325,7 +344,7 @@ grep "^## \[2026-04" wiki/log.md
 - **下次行动：** 建议的后续步骤
 ```
 
-## Lint 检查报告模板
+## Lint 检查报告模板（文档示例，实际占位模板位于 `meta/templates/wiki/`）
 
 ```markdown
 # LLM Wiki 健康检查报告

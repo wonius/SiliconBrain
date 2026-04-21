@@ -4,8 +4,23 @@
   "title": "你好",
   "titleGenerationStatus": "failed",
   "createdAt": 1776355828625,
-  "updatedAt": 1776355828669,
-  "lastResponseAt": 1776355828669,
-  "sessionId": null,
-  "providerState": {}
+  "updatedAt": 1776730434074,
+  "lastResponseAt": 1776730434074,
+  "sessionId": "d50db7d0-1336-45af-895d-cf6df8670f0e",
+  "providerState": {
+    "providerSessionId": "d50db7d0-1336-45af-895d-cf6df8670f0e",
+    "previousProviderSessionIds": [
+      "d9a4b28f-18b9-4d91-8fc1-440431b7f8fe"
+    ]
+  },
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 141134,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextWindow": 200000,
+    "contextTokens": 141134,
+    "percentage": 71,
+    "contextWindowIsAuthoritative": true
+  }
 }
