@@ -65,6 +65,43 @@ SiliconBrain/
 
 ## 核心操作
 
+### 0. Hot Cache（热缓存）
+
+每次会话结束前更新 `wiki/hot.md`，下次启动时优先读取，实现跨会话记忆。
+
+**更新时机**：每次 ingest、重大 query 交换、会话结束时。
+
+**格式要求**：不超过 500 词，覆盖"最近事实"、"近期变更"、"活跃线索"三个部分。
+
+**示例**：
+```markdown
+---
+type: meta
+title: "Hot Cache"
+updated: 2026-04-21T14:30:00
+---
+# Recent Context
+
+## Last Updated
+2026-04-21. 完成 CESAR 论文摄入，新增 3 个概念页。
+
+## Key Recent Facts
+- ICΛ−ψ 格式统一了组合对话任务
+- 当前研究重点：LLM Agent 规划能力
+
+## Recent Changes
+- Created: [[summary-CESAR]], [[compositional-tasks]], [[ICL-ψ-format]]
+- Updated: [[index.md]] (统计 63→64 entity)
+
+## Active Threads
+- 用户正在研究 LLM Agent 的任务分解能力
+- 待解决：CESAR 与 ReAct 的方法对比
+```
+
+> **规则**：hot.md 每次全量覆盖，不保留旧内容。缓存而非日志。
+
+---
+
 ### 1. Ingest（摄入）
 
 将新资料纳入知识库。**这是知识库增长的核心方式。**
@@ -111,7 +148,35 @@ SiliconBrain/
   - 补充相关论文的摄入
 ```
 
-### 2. Query（查询）
+### 2. Save（归档）
+
+将当前对话中产生的洞察直接存入 wiki，而不是留在聊天记录里。
+
+**触发关键词**："save this"、"/save"、"归档"、"存到 wiki"、"把这个记下来"。
+
+**归档决策**：
+| 类型 | 存放路径 | 适用场景 |
+|------|---------|---------|
+| synthesis | `wiki/questions/` | 多步分析、对比、问答综合 |
+| concept | `wiki/concepts/` | 解释或定义一个概念 |
+| source | `wiki/sources/` | 对外部材料的讨论总结 |
+| decision | `wiki/meta/` | 架构、项目或战略决策 |
+
+**工作流**：
+1. 扫描当前对话，识别最有价值的内容
+2. 确认笔记标题（如未指定）
+3. 确定笔记类型
+4. 提取内容，用陈述句重写（不用"用户问了…而我解释…"的格式）
+5. 在正确路径创建笔记，包含完整 frontmatter
+6. 收集对话中提到的 wiki 页面，填入 `related` 字段
+7. 更新 `wiki/index.md`
+8. 追加到 `wiki/log.md`（顶部）
+9. 更新 `wiki/hot.md`
+10. 确认："已存为 [[Note Title]]"
+
+---
+
+### 3. Query（查询）
 
 从知识库回答问题。**好的答案可以归档回 wiki 作为新页面。**
 
@@ -142,7 +207,7 @@ SiliconBrain/
 - 归档价值：高
 ```
 
-### 3. Lint（检查）
+### 4. Lint（检查）
 
 定期健康检查知识库。**建议每周一次或每摄入 5-10 个新资料后执行。**
 
@@ -159,6 +224,86 @@ SiliconBrain/
 | **孤儿链接** | 指向不存在页面的链接 |
 | **数据空白** | 可以通过搜索填补的信息缺口 |
 | **新认知** | 有无值得新建的汇总/对比页 |
+
+---
+
+### 5. Autoresearch（主动研究）
+
+给定一个主题，自主进行多轮搜索→抓取→综合→归档，完全闭环无需人工介入。
+
+**触发关键词**："/autoresearch"、"研究一下"、"调研"、"深挖"、"investigat"。
+
+**研究循环**（最多 3 轮）：
+
+```
+Round 1：广度搜索
+  → 将主题拆解为 3-5 个不同角度
+  → 每个角度执行 2-3 次搜索
+  → 抓取排名最高的结果，提取关键 claims、实体、概念、开放问题
+
+Round 2：填补 Gap
+  → 识别 Round 1 中的缺失或矛盾
+  → 对每个 gap 执行针对性搜索（最多 5 次）
+  → 抓取结果
+
+Round 3（可选）：综合验证
+  → 如仍有重大矛盾或空白，再执行一轮针对性搜索
+  → 否则直接进入归档
+```
+
+**归档产出**：
+- `wiki/sources/源名.md` — 每个主要参考来源一页
+- `wiki/concepts/概念名.md` — 每个重要概念一页
+- `wiki/entities/实体名.md` — 每个人/组织/产品一页
+- `wiki/questions/Research: 主题名.md` — 综合 synthesis 页（总入口）
+
+**完成后**：
+1. 更新 `wiki/index.md`
+2. 追加到 `wiki/log.md`（顶部）
+3. 更新 `wiki/hot.md`
+4. 向用户报告研究成果
+
+---
+
+### 矛盾标记（Ingest 时自动检测）
+
+摄入新资料时，LLM 主动检测与现有知识的矛盾，触发以下行为：
+
+**检测逻辑**：新资料的某个结论与现有 wiki 页面的结论**相互冲突且无法通过补充限定条件调和**。
+
+**矛盾存在时的处理**：
+1. 在新资料摘要页中插入 `[!contradiction]` 段落，说明矛盾双方及冲突点
+2. 在相关现有页面的 `## 矛盾记录` 章节追加说明
+3. 在 `wiki/log.md` 中记录：`⚠️ 矛盾：[[新页面]] vs [[旧页面]] — 冲突点描述`
+4. 建议创建或更新 comparison 页面进行系统对比
+
+**矛盾标记示例**：
+```markdown
+>[!contradiction] 与现有知识的矛盾
+>[[summary-ReAct]] 认为 LLM 的推理能力足以支持自主任务执行，
+>但 [[summary-Voyager]] 显示仅靠推理不够，需要 skill library 支撑。
+>两者在"LLM 是否需要外部知识库"的结论上存在根本分歧。
+```
+
+> [!NOTE]
+> 矛盾标记需要 obsidian-callout CSS 支持（如使用纯 Markdown 环境，改为引用块格式）。
+
+---
+
+### 6 种 Wiki Mode（场景化初始化）
+
+初始化 wiki 时，根据使用场景选择对应的文件夹结构和入口模板：
+
+| Mode | 适用场景 | 特点 |
+|------|---------|------|
+| **A: Website** | 站点内容审核、SEO wiki | sitemap 爬取、内容审计 |
+| **B: GitHub** | 代码库架构、知识库 | 架构图、README 关联 |
+| **C: Business** | 竞品分析、项目管理 | 决策记录、里程碑跟踪 |
+| **D: Personal** | 第二大脑、目标管理 | 习惯追踪、日记综合 |
+| **E: Research** | 论文研读、领域综述 | 概念图谱、引用追踪 |
+| **F: Book/Course** | 书籍/课程笔记 | 章节进度、要点提炼 |
+
+初始化时问用户："这个知识库的主要用途是什么？"根据回答选择对应 Mode。
 
 **Lint 报告格式**：
 
@@ -193,8 +338,12 @@ SiliconBrain/
 │   ├── concepts/            # 概念页（术语/理论/方法）
 │   ├── summaries/           # 摘要页（每个源的摘要）
 │   ├── comparisons/         # 对比分析页
+│   ├── sources/             # 来源页（autoresearch 归档）
+│   ├── questions/           # 综合问答页（synthesis / research 产出）
+│   ├── meta/                # 元信息页（decision / session 等）
 │   ├── index.md             # 内容索引
-│   ├── log.md               # 操作日志
+│   ├── log.md               # 操作日志（append-only）
+│   ├── hot.md               # 热缓存（session 记忆）
 │   ├── overview.md          # 知识库总览
 │   └── lint-reports/        # 健康检查报告
 ├── schema/                  # 规则层
@@ -222,6 +371,9 @@ SiliconBrain/
 | **Concept Pages** | `wiki/concepts/` | 术语、理论、方法论、设计模式 |
 | **Summary Pages** | `wiki/summaries/` | 每个原始源的专属摘要 |
 | **Comparison Pages** | `wiki/comparisons/` | 两个或多个主题的对比分析 |
+| **Source Pages** | `wiki/sources/` | autoresearch 中每个参考来源一页 |
+| **Question/Synthesis Pages** | `wiki/questions/` | 综合问答、research 合成页 |
+| **Meta Pages** | `wiki/meta/` | 决策、会议记录、session 总结 |
 
 ### 命名规范
 
@@ -229,8 +381,8 @@ SiliconBrain/
 |------|------|------|
 | 实体页 | 使用规范名称，首字母大写 | `InstructDial.md`、`AgentBoard.md` |
 | 概念页 | 使用 kebab-case | `instruction-tuning.md`、`task-decomposition.md` |
-| 摘要页 | 使用 `summary-` 前缀 | `summary-CESAR.md`、`summary-LLM-PlanningSurvey.md` |
-| 对比页 | 使用 `comparison-` 前缀 | `comparison-llm-wiki-vs-rag.md` |
+| 摘要页 | 无前缀，目录隔离 | `summaries/CESAR.md`、`summaries/LLM-PlanningSurvey.md` |
+| 对比页 | 无前缀，目录隔离 | `comparisons/llm-wiki-vs-rag.md` |
 
 ### YAML Frontmatter
 
@@ -458,4 +610,4 @@ LLM 的优势：
 ---
 
 *本知识库由 LLM 与人类协作维护 / This knowledge base is maintained by LLM and human in collaboration*
-*最后更新：2026-04-16*
+*最后更新：2026-04-21*

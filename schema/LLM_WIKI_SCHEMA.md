@@ -77,13 +77,42 @@ tags:
 
 ### type 类型定义 / Type Definitions
 
-| 类型 / Type | 英文 / English | 用途 / Purpose | 存放位置 / Location |
-|-------------|----------------|----------------|-------------------|
-| **entity** | Entity | 实体：人物、产品、地点、组织等 | `wiki/entities/` |
-| **concept** | Concept | 概念：术语、理论、方法论、模式等 | `wiki/concepts/` |
-| **summary** | Summary | 摘要：每个原始源的专属摘要页 | `wiki/summaries/` |
-| **comparison** | Comparison | 对比：两个或多个主题的对比分析 | `wiki/comparisons/` |
-| **overview** | Overview | 总览：知识库整体概览或大主题综述 | `wiki/` 根目录 |
+| type 类型 / Type | 英文 / English | 用途 / Purpose | 存放位置 / Location | 特殊字段 / Specific Fields |
+|-------------|----------------|----------------|-------------------|---------------------------|
+| **entity** | Entity | 实体：人物、产品、地点、组织等 | `wiki/entities/` | `description`（可选） |
+| **concept** | Concept | 概念：术语、理论、方法论、模式等 | `wiki/concepts/` | — |
+| **summary** | Summary | 摘要：每个原始源的专属摘要页 | `wiki/summaries/` | `raw`（推荐） |
+| **comparison** | Comparison | 对比：两个或多个主题的对比分析 | `wiki/comparisons/` | `comparisons`（必填） |
+| **overview** | Overview | 总览：知识库整体概览或大主题综述 | `wiki/` 根目录 | — |
+| **source** | Source | 来源：autoresearch 中每个参考来源的摘要 | `wiki/sources/` | `url`、`author`、`date_published` |
+| **question** | Question/Synthesis | 综合：多步分析、research 合成的总入口 | `wiki/questions/` | `related`、`sources` |
+| **meta** | Meta | 元信息：决策、session 总结等 | `wiki/meta/` | `status` |
+
+#### 各 type 特殊字段说明 / Per-Type Field Specifications
+
+**entity 特殊字段：**
+- `description`（可选）：一句话简介，用于搜索结果展示和快速了解该实体
+- `aliases`（可选）：别名列表，如 `["OpenAI", "Open AI"]`
+
+**summary 特殊字段：**
+- `raw`（推荐）：指向原始源路径，例如 `raw/papers/xxx.pdf`、`raw/articles/xxx.md`、`raw/books/xxx.md`。摘要页应始终保留这一引用链，确保信息可溯源
+- `pages`（可选）：源文件页码范围，例如 `["1-15", "23"]`
+
+**comparison 特殊字段：**
+- `comparisons`（必填）：被对比项列表，格式为页面标题数组，例如 `["LLM-Agent-Planning", "ToolRAG", "Harness-Engineering"]`。对比页必须有明确的对比对象，且对比项之间应存在实际的知识冲突或互补关系值得放在一起分析
+- `comparisons_type`（可选）：对比类型，`"mutual"`（互相对比，如 A vs B）或 `"progressive"`（递进对比，如 A → B → C）
+
+**source 特殊字段：**
+- `url`（必填）：来源 URL
+- `author`（推荐）：作者
+- `date_published`（推荐）：发表日期
+- `confidence`（可选）：置信度评级
+
+**question 特殊字段：**
+- `related`（推荐）：相关页面 wikilink 列表
+- `sources`（推荐）：来源页面 wikilink 列表
+
+**concept / overview / meta 无特殊字段**，使用标准通用字段集即可。
 
 ---
 
@@ -283,6 +312,41 @@ updated: YYYY-MM-DD
 
 ---
 
+### hot.md / 热缓存文件
+
+`wiki/hot.md` 是跨会话的短时记忆，**每次会话结束时全量覆盖**。不超过 500 词。
+
+**更新时机**：ingest 后、重大 query 后、会话结束前。
+
+**格式**：
+```markdown
+---
+type: meta
+title: "Hot Cache"
+updated: YYYY-MM-DDTHH:MM:SS
+---
+# Recent Context
+
+## Last Updated
+YYYY-MM-DD. [一句话描述本次发生了什么]
+
+## Key Recent Facts
+- [最重要的近期收获]
+- [第二重要的近期收获]
+
+## Recent Changes
+- Created: [[新页面1]], [[新页面2]]
+- Updated: [[已有页面]]（补充了某内容）
+
+## Active Threads
+- 用户正在研究 [主题]
+- 待解决：某某对比/矛盾待确认
+```
+
+**规则**：每次全量覆盖，不保留旧内容。不做日志，只做缓存。
+
+---
+
 ## 命名规范 / Naming Conventions
 
 | 类型 / Type | 命名格式 / Format | 示例 / Example |
@@ -297,6 +361,7 @@ updated: YYYY-MM-DD
 
 - 模板统一存放在 `meta/templates/wiki/`。
 - `wiki/` 目录仅保存已生成的知识页面，不放占位模板文件。
+- **模板为示例参考，不强制执行；以本 schema 规范为准。**
 - 页面模板路径约定：
   - `meta/templates/wiki/entities/ENTITY_NAME.md`
   - `meta/templates/wiki/concepts/CONCEPT_NAME.md`
@@ -379,7 +444,7 @@ updated: YYYY-MM-DD
 
 | 版本 / Version | 日期 / Date | 修改内容 / Changes |
 |----------------|-------------|-------------------|
-| 1.1 | 2026-04-20 | 整理文档体系：移除 Use case/Tool integration/grep 命令至 README；增加文档体系说明章节；修复 summary- 命名冲突 |
+| 1.2 | 2026-04-21 | 新增 5 个能力：hot.md、save、autoresearch、contradiction 检测、6种 Wiki Mode；新增 source/question/meta page type；更新目录结构 |
 | 1.0 | 2026-04-16 | 初始版本 / Initial version |
 
 ---
