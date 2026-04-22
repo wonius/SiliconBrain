@@ -5,11 +5,11 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[在VPS上自托管Hermes Agent]]"
+  - [[在VPS上自托管Hermes Agent]]
 links:
-  - "[[Hermes-Agent]]"
-  - "[[systemd]]"
-  - "[[安全加固]]"
+  - [[Hermes-Agent]]
+  - [[systemd]]
+  - [[安全加固]]
 tags:
   - 概念
   - 运维

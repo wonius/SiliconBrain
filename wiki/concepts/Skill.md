@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/从-OpenClaw-看-Agent-架构设计.md]
 links:
-  - "[[工具查找]]"
-  - "[[CodeBuddy]]"
-  - "[[OpenSpec]]"
+  - [[工具查找]]
+  - [[CodeBuddy]]
+  - [[OpenSpec]]
 tags: [概念, 工具, SOP]
 ---
 

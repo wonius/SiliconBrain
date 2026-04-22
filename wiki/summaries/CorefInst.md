@@ -4,7 +4,11 @@ type: summary
 created: 2026-04-17
 updated: 2026-04-21
 sources: [raw/papers/extracted/CorefInst_anaphora_resolution_2509.17505.txt]
-links: [[Instruction-Tuning]], [[Coreference-Resolution]], [[Zero-Mention]], [[Compositional-Tasks]]
+links:
+  - [[Instruction-Tuning]]
+  - [[Coreference-Resolution]]
+  - [[Zero-Mention]]
+  - [[Compositional-Tasks]]
 tags: [摘要, 共指消解, 多语言, 指令微调, LLM]
 ---
 

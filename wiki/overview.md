@@ -2,23 +2,14 @@
 title: SiliconBrain 知识库总览 / SiliconBrain Knowledge Base Overview
 type: overview
 created: 2026-04-16
-updated: 2026-04-17
-sources:
-- '[[raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]]'
-- '[[raw/papers/LLM-PlanningSurvey_planning_2402.02716.pdf]]'
-- '[[raw/papers/AGENTGEN_planning_2408.00764.pdf]]'
-- '[[raw/papers/CorefInst_anaphora_resolution_2509.17505.pdf]]'
-- '[[raw/papers/AutoDroid_query_understanding_2308.15272.pdf]]'
+updated: 2026-04-21
+sources: []
 links:
-- '[[index]]'
-- '[[log]]'
-- '[[LLM-Agent-Planning]]'
-- '[[Instruction-Tuning]]'
-- '[[agentgen-vs-planning-survey]]'
-- '[[cesar-vs-corefinst-instruction]]'
+  - [[index]]
+  - [[log]]
 tags:
-- overview
-- knowledge-base
+  - overview
+  - knowledge-base
 ---
 # SiliconBrain 知识库总览 / Overview
 
@@ -28,7 +19,7 @@ SiliconBrain 是一个基于 **LLM Wiki 模式 / LLM Wiki Pattern** 构建的持
 
 ### 四大核心价值 / Four Core Values
 
-| 价值 / Value | 说明 / Description |
+|| 价值 / Value | 说明 / Description |
 |-------------|-------------------|
 | **知识可积累** | 一次编译，持续更新，不重复发现 |
 | **交叉引用预建立** | 页面间链接天然存在，无需每次重建 |
@@ -83,15 +74,54 @@ schema/      → 规则层
 - 孤立页面检测
 - 缺失链接检测
 
-## 当前覆盖论文 / Current Coverage
+## 知识库规模 / Knowledge Base Scale
 
-本知识库当前覆盖以下论文：
+|| 指标 | 数量 |
+|------|------|------|
+| 原始论文 | `raw/papers/` | 35 篇 |
+| 原始文章 | `raw/articles/` | 15 篇 |
+| 原始书籍 | `raw/books/` | 5 篇 |
+| 实体页 | `wiki/entities/` | 61 个 |
+| 概念页 | `wiki/concepts/` | 121 个 |
+| 摘要页 | `wiki/summaries/` | 50 个 |
+| 对比页 | `wiki/comparisons/` | 3 个 |
+| Wiki 总行数 | — | ~14,287 行 |
 
-- **CESAR** - 多轮对话复合指令自动归纳
-- **LLM-PlanningSurvey** - LLM Agent 规划能力综述
-- **AGENTGEN** - 环境与任务自动生成增强规划
-- **CorefInst** - 多语言共指消解的指令化方法
-- **AutoDroid** - Android 任务自动化
+## 主题分布 / Theme Distribution
+
+本知识库目前围绕以下核心主题分布（按概念页 tags 统计）：
+
+### 🤖 Agent 规划与执行（最密集）
+核心概念：`[[LLM-Agent-Planning]]`、`[[Task-Decomposition]]`、`[[Long-Horizon-Planning]]`、`[[Plan-Reuse]]`、`[[Agent-Loop]]`、`[[ReAct]]`、`[[Plan-and-Execute]]`
+
+### 🔧 工具与规划
+核心概念：`[[ToolRAG]]`、`[[Tool-Retrieval]]`、`[[Tool-Use]]`、`[[Tool-Call]]`、`[[Tools-Call]]`、`[[Cost-Aware-Tool-Planning]]`
+
+### 💬 多轮对话与共指消解
+核心概念：`[[Conversational-Search]]`、`[[Dialogue-State-Tracking]]`、`[[Coreference-Resolution]]`、`[[Query-Reformulation]]`、`[[Intent-Classification]]`
+
+### ⚙️ Agent 架构与 Harness
+核心概念：`[[Harness-Engineering]]`、`[[显式控制面]]`、`[[约束先行]]`、`[[Agent编排]]`、`[[验证机制]]`、`[[恢复路径]]`
+
+### 🧠 上下文与记忆工程
+核心概念：`[[上下文工程]]`、`[[上下文管理]]`、`[[上下文折叠]]`、`[[Auto-Memory]]`、`[[Auto-Dream]]`、`[[记忆系统]]`、`[[记忆巩固]]`
+
+### 📦 Claude Code / OpenClaw 生态
+核心概念：`[[Claude-Code]]`、`[[OpenClaw]]`、`[[Loop]]`、`[[定时任务]]`、`[[Skill]]`、`[[Agentic-Loop]]`
+
+### 🎯 Agent 训练与评估
+核心概念：`[[Instruction-Tuning]]`、`[[RLHF]]`、`[[Self-Distillation]]`、`[[Multi-Stage-Verification]]`、`[[ToolEval]]`
+
+### 🌍 跨学科与前沿探索
+涵盖：语言学（`[[Grice-Maxims]]`）、哲学（`[[道家设计]]`、`[[儒家对齐]]`、`[[创造力]]`）、跨境电商多 Agent 场景（`[[跨境电商]]`）、GEO/SEO 优化等
+
+## 设计亮点 / Design Highlights
+
+1. **三层架构约束清晰**：raw/wiki/schema 各司其职，LLM 拥有 wiki 层，人类拥有策源权
+2. **Understand-first Gate**：强制先理解再格式化的流程设计优秀
+3. **同名歧义显式路径规则**：`[[summaries/NAME]]` / `[[entities/NAME]]` 的解决方案合理
+4. **Hygiene Gate**：编码污染检测、路径映射校验等工程卫生门禁很实用
+5. **log 作为 append-only 时间线**：设计合理，便于追溯
 
 ## 相关页面 / Related Pages
 

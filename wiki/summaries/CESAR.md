@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-17
 updated: 2026-04-21
 sources: [raw/papers/extracted/CESAR.txt]
-links: [[Instruction Tuning]], [[Compositional Tasks]], [[Multi-Turn Dialogue]]
+links:
+  - [[Instruction Tuning]]
+  - [[Compositional Tasks]]
+  - [[Multi-Turn Dialogue]]
 tags: [摘要, 指令微调, 多轮对话, 复合任务]
 ---
 

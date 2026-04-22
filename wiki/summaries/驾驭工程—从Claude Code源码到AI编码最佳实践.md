@@ -4,21 +4,21 @@ type: summary
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[raw/books/驾驭工程：从Claude Code源码到AI编码最佳实践-马书.pdf]]"
-  - "[[raw/books/extracted_books/驾驭工程/驾驭工程：从Claude Code源码到AI编码最佳实践-马书.txt]]"
+  - [[raw/books/驾驭工程：从Claude Code源码到AI编码最佳实践-马书.pdf]]
+  - [[raw/books/extracted_books/驾驭工程/驾驭工程：从Claude Code源码到AI编码最佳实践-马书.txt]]
 links:
-  - "[[Harness-Engineering]]"
-  - "[[Claude-Code]]"
-  - "[[上下文管理]]"
-  - "[[Agent主循环]]"
-  - "[[工具系统]]"
-  - "[[Feature-Flag]]"
-  - "[[计划模式]]"
-  - "[[技能系统]]"
-  - "[[多Agent编排]]"
-  - "[[Fast-Mode]]"
-  - "[[Harness-Engineering-Claude-Code设计指南]]"
-  - "[[Claude-Code和Codex的Harness设计哲学]]"
+  - [[Harness-Engineering]]
+  - [[Claude-Code]]
+  - [[上下文管理]]
+  - [[Agent主循环]]
+  - [[工具系统]]
+  - [[Feature-Flag]]
+  - [[计划模式]]
+  - [[技能系统]]
+  - [[多Agent编排]]
+  - [[Fast-Mode]]
+  - [[Harness-Engineering-Claude-Code设计指南]]
+  - [[Claude-Code和Codex的Harness设计哲学]]
 tags:
   - 摘要
   - 书籍

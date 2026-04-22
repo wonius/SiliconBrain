@@ -5,11 +5,11 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[在VPS上自托管Hermes Agent]]"
+  - [[在VPS上自托管Hermes Agent]]
 links:
-  - "[[定时任务]]"
-  - "[[上下文管理]]"
-  - "[[记忆系统]]"
+  - [[定时任务]]
+  - [[上下文管理]]
+  - [[记忆系统]]
 tags:
   - 概念
   - 自托管

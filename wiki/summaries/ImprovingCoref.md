@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/ImprovingCoref_anaphora_resolution_2509.11466.txt]
-links: [[Coreference-Resolution]], [[Reverse-Training]], [[Iterative-Document-Generation]]
+links:
+  - [[Coreference-Resolution]]
+  - [[Reverse-Training]]
+  - [[Iterative-Document-Generation]]
 tags: [摘要, 共指消解, 反转训练, 迭代生成, LLM]
 ---
 # ImprovingCoref 摘要 / ImprovingCoref Summary

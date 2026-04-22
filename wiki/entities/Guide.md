@@ -6,8 +6,8 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[Claude Code创始人力荐！一行命令打造24小时专属牛马，香麻了！]]"]
 links:
-  - "[[Claude-Code]]"
-  - "[[Loop]]"
+  - [[Claude-Code]]
+  - [[Loop]]
 tags: [实体, 作者]
 ---
 

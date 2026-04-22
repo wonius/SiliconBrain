@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-20
 sources: [wiki/summaries/从-OpenClaw-看-Agent-架构设计.md]
 links:
-  - "[[Agent-Loop]]"
-  - "[[上下文管理]]"
-  - "[[Agent架构设计]]"
+  - [[Agent-Loop]]
+  - [[上下文管理]]
+  - [[Agent架构设计]]
 tags: [概念, Agent循环, 架构]
 ---
 

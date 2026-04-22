@@ -6,7 +6,7 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/00后程序员靠氛围编程月入5万.md]
 links:
-  - "[[Claude-Code]]"
+  - [[Claude-Code]]
 tags: [概念, AI编程, 新范式]
 ---
 

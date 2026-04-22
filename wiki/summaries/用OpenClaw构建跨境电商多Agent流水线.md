@@ -4,17 +4,17 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/用OpenClaw构建跨境电商多Agent流水线：从架构设计到落地实操全解析 1.md]]"
+  - [[raw/articles/用OpenClaw构建跨境电商多Agent流水线：从架构设计到落地实操全解析 1.md]]
 links:
-  - "[[OpenClaw]]"
-  - "[[Multi-Agent]]"
-  - "[[跨境电商]]"
-  - "[[VOC]]"
-  - "[[GEO]]"
-  - "[[sessions_send]]"
-  - "[[明暗双轨]]"
-  - "[[心跳轮询]]"
-  - "[[XVFB]]"
+  - [[OpenClaw]]
+  - [[Multi-Agent]]
+  - [[跨境电商]]
+  - [[VOC]]
+  - [[GEO]]
+  - [[sessions_send]]
+  - [[明暗双轨]]
+  - [[心跳轮询]]
+  - [[XVFB]]
 tags:
   - 摘要
   - OpenClaw

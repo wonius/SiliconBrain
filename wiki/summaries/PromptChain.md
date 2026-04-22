@@ -4,7 +4,9 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/PromptChain_multiturn_dialogue_2502.13298.txt]
-links: [[Task-Oriented-Dialogue]], [[Multi-Turn-Dialogue]]
+links:
+  - [[Task-Oriented-Dialogue]]
+  - [[Multi-Turn-Dialogue]]
 tags: [摘要, 任务导向对话, 提示链, 细粒度反馈]
 ---
 # PromptChain / 提示链与细粒度反馈提升任务导向对话

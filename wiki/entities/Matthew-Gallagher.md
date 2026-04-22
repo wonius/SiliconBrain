@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/一人干翻2000人大厂.md]
 links:
-  - "[[Medvi]]"
-  - "[[AI创业]]"
-  - "[[超级个体]]"
+  - [[Medvi]]
+  - [[AI创业]]
+  - [[超级个体]]
 tags: [实体, 创业者, AI医疗]
 ---
 

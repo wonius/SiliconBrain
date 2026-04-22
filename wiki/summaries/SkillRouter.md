@@ -4,7 +4,9 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/SkillRouter_skill_routing_2603.22455.txt]
-links: [[Skill-Routing]], [[LLM-Agent-Planning]]
+links:
+  - [[Skill-Routing]]
+  - [[LLM-Agent-Planning]]
 tags: [摘要, 技能路由, LLM智能体, 全文检索, 重排序]
 ---
 # SkillRouter / 大规模LLM智能体技能路由

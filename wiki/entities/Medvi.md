@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/一人干翻2000人大厂.md]
 links:
-  - "[[Matthew-Gallagher]]"
-  - "[[AI创业]]"
-  - "[[超级个体]]"
+  - [[Matthew-Gallagher]]
+  - [[AI创业]]
+  - [[超级个体]]
 tags: [实体, 医疗科技, AI公司]
 ---
 

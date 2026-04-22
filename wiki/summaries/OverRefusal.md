@@ -4,7 +4,9 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/OverRefusal_multiturn_dialogue_2510.08158.txt]
-links: [[LLM-Safety]], [[Attention-Steering]]
+links:
+  - [[LLM-Safety]]
+  - [[Attention-Steering]]
 tags: [摘要, 过度拒绝, LLM安全, 注意力转向]
 ---
 # OverRefusal / 过度拒绝行为的诊断与缓解

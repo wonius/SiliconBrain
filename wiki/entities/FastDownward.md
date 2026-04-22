@@ -4,7 +4,9 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[AGENTGEN]], [[PDDL]]
+links:
+  - [[AGENTGEN]]
+  - [[PDDL]]
 tags: [实体, 规划器, 工具]
 ---
 

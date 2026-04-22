@@ -4,7 +4,14 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources: [raw/papers/extracted/CATP-LLM.txt]
-links: [[Tool Planning]], [[Cost-Aware Tool Planning]], [[Tool Planning Language]], [[CAORL]], [[Non-Sequential Planning]], [[QoP]], [[OpenCATP]]
+links:
+  - [[Tool Planning]]
+  - [[Cost-Aware Tool Planning]]
+  - [[Tool Planning Language]]
+  - [[CAORL]]
+  - [[Non-Sequential Planning]]
+  - [[QoP]]
+  - [[OpenCATP]]
 tags: [摘要, 工具调用, 工具规划, 成本感知]
 ---
 

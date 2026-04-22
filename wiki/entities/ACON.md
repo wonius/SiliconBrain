@@ -4,7 +4,11 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/ACON.txt]
-links: [[上下文压缩]], [[压缩准则优化]], [[AppWorld]], [[OfficeBench]]
+links:
+  - [[上下文压缩]]
+  - [[压缩准则优化]]
+  - [[AppWorld]]
+  - [[OfficeBench]]
 tags: [实体, 框架, 上下文工程, LLM-Agent]
 ---
 

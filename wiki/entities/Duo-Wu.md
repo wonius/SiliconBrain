@@ -4,7 +4,7 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/CATP-LLM.txt]
-links: [[CATP-LLM]]
+links: ["[[CATP-LLM]]"]
 tags: [实体, 研究人员, 工具规划]
 ---
 

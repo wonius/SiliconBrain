@@ -9,8 +9,8 @@ aliases:
   - sessions-send
 sources: [wiki/summaries/用OpenClaw构建跨境电商多Agent流水线.md]
 links:
-  - "[[OpenClaw]]"
-  - "[[Multi-Agent]]"
+  - [[OpenClaw]]
+  - [[Multi-Agent]]
 tags: [概念, OpenClaw, 通信机制]
 ---
 

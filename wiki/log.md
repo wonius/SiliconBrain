@@ -3,16 +3,7 @@ title: SiliconBrain Wiki 操作日志 / Operation Log
 type: overview
 created: 2026-04-16
 updated: 2026-04-21
-sources:
-- '[[raw/papers/CESAR_multiturn_dialogue_2311.17376.pdf]]'
-- '[[raw/papers/LLM-PlanningSurvey_planning_2402.02716.pdf]]'
-- '[[raw/papers/AGENTGEN_planning_2408.00764.pdf]]'
-- '[[raw/papers/CorefInst_anaphora_resolution_2509.17505.pdf]]'
-- '[[raw/papers/AutoDroid_query_understanding_2308.15272.pdf]]'
-- '[[raw/papers/MultimodalLLM_query_understanding_2506.21384.pdf]]'
-- '[[raw/papers/MultimodalContext_query_understanding_2509.09690.pdf]]'
-- '[[raw/papers/ToolLearning_tool_usage_2401.07324.pdf]]'
-- '[[raw/papers/WebGpt_tool_usage_2405.07551.pdf]]'
+sources: []
 links:
 - '[[index]]'
 - '[[overview]]'

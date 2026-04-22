@@ -4,16 +4,16 @@ type: summary
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/在VPS上自托管Hermes Agent.md]]"
+  - [[raw/articles/在VPS上自托管Hermes Agent.md]]
 links:
-  - "[[Hermes-Agent]]"
-  - "[[自托管]]"
-  - "[[供应商锁定]]"
-  - "[[定时任务]]"
-  - "[[上下文管理]]"
-  - "[[安全加固]]"
-  - "[[systemd]]"
-  - "[[VPS]]"
+  - [[Hermes-Agent]]
+  - [[自托管]]
+  - [[供应商锁定]]
+  - [[定时任务]]
+  - [[上下文管理]]
+  - [[安全加固]]
+  - [[systemd]]
+  - [[VPS]]
 tags:
   - 摘要
   - 自托管

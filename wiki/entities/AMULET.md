@@ -4,7 +4,11 @@ type: entity
 created: 2026-04-18
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[AMULET-DA]], [[AMULET-MAXIM]], [[Dialog Act]], [[Grice Maxims], [[Multi-Turn Dialogue], [[ANTHROPIC]]
+links:
+  - [[AMULET-DA]]
+  - [[AMULET-MAXIM]]
+  - [[Dialog Act]]
+  - [[ANTHROPIC]]
 tags: [实体, 框架, LLM评估, 多轮对话]
 ---
 

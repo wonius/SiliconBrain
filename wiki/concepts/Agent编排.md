@@ -5,13 +5,13 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/Qoder 工程实践：Harness Engineering 指南.md]]"
+  - [[raw/articles/Qoder 工程实践：Harness Engineering 指南.md]]
 links:
-  - "[[Harness-Engineering]]"
-  - "[[验证机制]]"
-  - "[[上下文管理]]"
-  - "[[Agent-Loop]]"
-  - "[[Claude-Code]]"
+  - [[Harness-Engineering]]
+  - [[验证机制]]
+  - [[上下文管理]]
+  - [[Agent-Loop]]
+  - [[Claude-Code]]
 tags:
   - 概念
   - Agent工程

@@ -6,9 +6,9 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[Claude Code悄悄学会了做梦]]"]
 links:
-  - "[[Claude-Code]]"
-  - "[[Auto-Dream]]"
-  - "[[记忆系统]]"
+  - [[Claude-Code]]
+  - [[Auto-Dream]]
+  - [[记忆系统]]
 tags: [概念, AI记忆, Claude]
 ---
 

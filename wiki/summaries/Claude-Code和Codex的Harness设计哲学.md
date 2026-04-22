@@ -4,19 +4,19 @@ type: summary
 created: 2026-04-19
 updated: 2026-04-20
 sources:
-  - "[[raw/books/Claude Code和Codex的Harness设计哲学.pdf]]"
-  - "[[raw/books/extracted_books/Claude Code和Codex的Harness设计哲学/Claude Code和Codex的Harness设计哲学.txt]]"
+  - [[raw/books/Claude Code和Codex的Harness设计哲学.pdf]]
+  - [[raw/books/extracted_books/Claude Code和Codex的Harness设计哲学/Claude Code和Codex的Harness设计哲学.txt]]
 links:
-  - "[[Harness-Engineering]]"
-  - "[[Claude-Code]]"
-  - "[[Codex]]"
-  - "[[显式控制面]]"
-  - "[[上下文管理]]"
-  - "[[Agent主循环]]"
-  - "[[恢复路径]]"
-  - "[[验证机制]]"
-  - "[[Skill]]"
-  - "[[Harness-Engineering-Claude-Code设计指南]]"
+  - [[Harness-Engineering]]
+  - [[Claude-Code]]
+  - [[Codex]]
+  - [[显式控制面]]
+  - [[上下文管理]]
+  - [[Agent主循环]]
+  - [[恢复路径]]
+  - [[验证机制]]
+  - [[Skill]]
+  - [[Harness-Engineering-Claude-Code设计指南]]
 tags:
   - 摘要
   - 书籍

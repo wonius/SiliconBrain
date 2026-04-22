@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/DramaMachine_multiturn_dialogue_2408.01725.txt]
-links: [[Multi-Agent]], [[LLM-Agent-Planning]], [[Multi-Turn-Dialogue]]
+links:
+  - [[Multi-Agent]]
+  - [[LLM-Agent-Planning]]
+  - [[Multi-Turn-Dialogue]]
 tags: [摘要, 多智能体, 角色扮演, 戏剧社会学, 精神分析]
 ---
 

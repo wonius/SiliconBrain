@@ -5,12 +5,12 @@ type: concept
 created: 2026-04-18
 updated: 2026-04-20
 sources:
-  - "[[wiki/summaries/详尽地带你从零开始设计实现一个AI-Agent框架]]"
+  - [[wiki/summaries/详尽地带你从零开始设计实现一个AI-Agent框架]]
 links:
-  - "[[上下文工程]]"
-  - "[[LLM-Call]]"
-  - "[[Tools-Call]]"
-  - "[[ReAct]]"
+  - [[上下文工程]]
+  - [[LLM-Call]]
+  - [[Tools-Call]]
+  - [[ReAct]]
 tags: [概念, Agent框架, 核心机制]
 ---
 

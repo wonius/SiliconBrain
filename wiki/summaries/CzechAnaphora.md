@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/CzechAnaphora_anaphora_resolution_2506.18091.txt]
-links: [[Coreference-Resolution]], [[Instruction-Tuning]], [[Fine-Tuning]]
+links:
+  - [[Coreference-Resolution]]
+  - [[Instruction-Tuning]]
+  - [[Fine-Tuning]]
 tags: [摘要, 回指消解, 捷克语, 形态丰富语言, 微调]
 ---
 # CzechAnaphora 摘要 / CzechAnaphora Summary

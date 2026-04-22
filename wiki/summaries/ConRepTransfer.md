@@ -4,7 +4,11 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/ConRepTransfer_context_modeling_2506.08184.txt]
-links: [[LongContext]], [[TaskMatters]], [[EpisodicMemory]], [[Faithfulness-context]]
+links:
+  - [[LongContext]]
+  - [[TaskMatters]]
+  - [[EpisodicMemory]]
+  - [[Faithfulness-context]]
 tags: [摘要, 前摄干扰, 工作记忆, 上下文建模, LLM]
 ---
 # ConRepTransfer 工作记忆摘要 / ConRepTransfer Summary

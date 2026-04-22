@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/EpisodicMemory_context_modeling_2407.09450.txt]
-links: [[Memory-Augmented-Planning]], [[LongContext]], [[上下文管理]]
+links:
+  - [[Memory-Augmented-Planning]]
+  - [[LongContext]]
+  - [[上下文管理]]
 tags: [摘要, 情景记忆, 无限上下文, 事件分割, LLM]
 ---
 

@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/Faithfulness-context_context_modeling_2509.18868.txt]
-links: [[Memory-Augmented-Planning]], [[LongContext]], [[ConRepTransfer]]
+links:
+  - [[Memory-Augmented-Planning]]
+  - [[LongContext]]
+  - [[ConRepTransfer]]
 tags: [摘要, LLM记忆, 四种记忆类型, 统一框架, 评估协议]
 ---
 # Faithfulness-context 记忆综合框架摘要 / Faithfulness-context Summary

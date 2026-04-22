@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/赛博经藏当宗教智慧与AI-Agent碰撞.md]
 links:
-  - "[[Multi-Agent]]"
-  - "[[道家设计]]"
-  - "[[儒家对齐]]"
+  - [[Multi-Agent]]
+  - [[道家设计]]
+  - [[儒家对齐]]
 tags: [概念, Agent治理, 哲学]
 ---
 

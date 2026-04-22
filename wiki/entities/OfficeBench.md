@@ -4,7 +4,9 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/ACON.txt]
-links: [[ACON]], [[上下文压缩]]
+links:
+  - [[ACON]]
+  - [[上下文压缩]]
 tags: [实体, 评估基准, LLM-Agent]
 ---
 

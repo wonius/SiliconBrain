@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/LLM-advocacy_anaphora_resolution_2412.14501.txt]
-links: [[Philosophy-of-Language]], [[Inferential-Semantics]], [[Representationalism]]
+links:
+  - [[Philosophy-of-Language]]
+  - [[Inferential-Semantics]]
+  - [[Representationalism]]
 tags: [摘要, 推理语义学, 反表征主义, LLM哲学分析]
 ---
 # LLM-Advocacy: 推理主义视角下的大语言模型分析

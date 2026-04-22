@@ -4,7 +4,14 @@ type: summary
 created: 2026-04-17
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[LLM Agent]], [[Planning]], [[Agent Training]], [[PDDL]], [[BI-EVOL]], [[Inspiration Corpus]], [[AgentBoard]]
+links:
+  - [[LLM Agent]]
+  - [[Planning]]
+  - [[Agent Training]]
+  - [[PDDL]]
+  - [[BI-EVOL]]
+  - [[Inspiration Corpus]]
+  - [[AgentBoard]]
 tags: [摘要, LLM-Agent, 规划, Agent训练]
 ---
 

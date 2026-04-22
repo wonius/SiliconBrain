@@ -6,9 +6,9 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[当整个团队开始 0 人工 Coding]]", "[[从 OpenClaw 看 Agent 架构设计]]"]
 links:
-  - "[[工具加载]]"
-  - "[[Skill]]"
-  - "[[OpenSpec]]"
+  - [[工具加载]]
+  - [[Skill]]
+  - [[OpenSpec]]
 tags: [概念, 工具, Agent架构, 协议]
 ---
 

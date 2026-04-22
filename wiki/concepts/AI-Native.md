@@ -6,10 +6,10 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[当整个团队开始 0 人工 Coding]]"]
 links:
-  - "[[OpenSpec]]"
-  - "[[CodeBuddy]]"
-  - "[[Skill]]"
-  - "[[MCP]]"
+  - [[OpenSpec]]
+  - [[CodeBuddy]]
+  - [[Skill]]
+  - [[MCP]]
 tags: [概念, AI研发, 范式]
 ---
 

@@ -4,7 +4,14 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources: [raw/papers/extracted/ACON.txt]
-links: [[上下文压缩]], [[LLM Agent]], [[Agent Training]], [[记忆处理]], [[蒸馏]], [[AppWorld]], [[OfficeBench]]
+links:
+  - [[上下文压缩]]
+  - [[LLM Agent]]
+  - [[Agent Training]]
+  - [[记忆处理]]
+  - [[蒸馏]]
+  - [[AppWorld]]
+  - [[OfficeBench]]
 tags: [摘要, LLM-Agent, 上下文工程, 记忆处理]
 ---
 

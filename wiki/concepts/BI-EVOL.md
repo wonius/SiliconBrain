@@ -4,7 +4,10 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[AGENTGEN]], [[Inspiration Corpus]], [[Agent Training]]
+links:
+  - [[AGENTGEN]]
+  - [[Inspiration Corpus]]
+  - [[Agent Training]]
 tags: [概念, Agent训练, 规划]
 ---
 

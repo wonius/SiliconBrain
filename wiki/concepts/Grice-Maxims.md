@@ -4,7 +4,10 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[AMULET]], [[Dialog Act]], [[Multi-Turn Dialogue]]
+links:
+  - [[AMULET]]
+  - [[Dialog Act]]
+  - [[Multi-Turn Dialogue]]
 tags: [概念, 多轮对话, 语言学, LLM评估]
 ---
 

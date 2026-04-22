@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/IntentClass-multiturn_multiturn_dialogue_2411.12307.txt]
-links: [[Intent-Classification]], [[Symbol-Tuning]], [[Multi-Turn-Dialogue]]
+links:
+  - [[Intent-Classification]]
+  - [[Symbol-Tuning]]
+  - [[Multi-Turn-Dialogue]]
 tags: [摘要, 意图分类, 多轮对话, 符号调优]
 ---
 # IntentClass: 多轮意图分类的准确性与效率平衡

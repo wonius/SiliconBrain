@@ -4,7 +4,11 @@ type: entity
 created: 2026-04-17
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[BI-EVOL]], [[Inspiration Corpus]], [[Environment-Task-Generation]], [[AgentBoard], [[PDDL], [[KDD 2025]]
+links:
+  - [[BI-EVOL]]
+  - [[Inspiration Corpus]]
+  - [[Environment-Task-Generation]]
+  - [[KDD 2025]]
 tags: [实体, 框架, Agent训练, 规划]
 ---
 

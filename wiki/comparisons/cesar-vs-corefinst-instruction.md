@@ -1,6 +1,10 @@
 ---
 title: CESAR vs CorefInst (Instruction-Centric Methods)
 type: comparison
+comparisons:
+  - "CESAR"
+  - "CorefInst"
+comparisons_type: "mutual"
 created: 2026-04-17
 updated: 2026-04-17
 sources:

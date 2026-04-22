@@ -5,12 +5,12 @@ type: concept
 created: 2026-04-18
 updated: 2026-04-18
 sources:
-  - "[[wiki/summaries/详尽地带你从零开始设计实现一个AI-Agent框架]]"
+  - [[wiki/summaries/详尽地带你从零开始设计实现一个AI-Agent框架]]
 links:
-  - "[[Agent-Loop]]"
-  - "[[Plan-and-Execute]]"
-  - "[[Reflection]]"
-  - "[[上下文工程]]"
+  - [[Agent-Loop]]
+  - [[Plan-and-Execute]]
+  - [[Reflection]]
+  - [[上下文工程]]
 tags: [概念, Agent模式, 理论]
 ---
 

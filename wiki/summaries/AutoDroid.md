@@ -4,7 +4,11 @@ type: summary
 created: 2026-04-17
 updated: 2026-04-21
 sources: [raw/papers/extracted/AutoDroid.txt]
-links: [[LLM Agent]], [[Mobile Task Automation]], [[Memory-Augmented Planning]], [[UI Representation]]
+links:
+  - [[LLM Agent]]
+  - [[Mobile Task Automation]]
+  - [[Memory-Augmented Planning]]
+  - [[UI Representation]]
 tags: [摘要, LLM-Agent, 移动自动化, 记忆增强]
 ---
 

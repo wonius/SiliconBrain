@@ -5,12 +5,12 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/详尽地带你从零开始设计实现一个AI Agent框架.md]]"
+  - [[raw/articles/详尽地带你从零开始设计实现一个AI Agent框架.md]]
 links:
-  - "[[ReAct]]"
-  - "[[Agent-Loop]]"
-  - "[[Task-Decomposition]]"
-  - "[[Reflection]]"
+  - [[ReAct]]
+  - [[Agent-Loop]]
+  - [[Task-Decomposition]]
+  - [[Reflection]]
 tags:
   - 概念
   - Agent模式

@@ -6,8 +6,8 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/用好Agent最重要的技巧不是Skills是这四个字.md]
 links:
-  - "[[约束先行]]"
-  - "[[Claude-Code]]"
+  - [[约束先行]]
+  - [[Claude-Code]]
 tags: [概念, Claude Code, 规则体系]
 ---
 

@@ -6,8 +6,8 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/当整个团队开始-0-人工Coding.md]
 links:
-  - "[[CodeBuddy]]"
-  - "[[Skill]]"
+  - [[CodeBuddy]]
+  - [[Skill]]
 tags: [概念, 研发, 规范]
 ---
 

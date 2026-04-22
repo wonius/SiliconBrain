@@ -4,17 +4,17 @@ type: summary
 created: 2026-04-19
 updated: 2026-04-20
 sources:
-  - "[[raw/books/Harness Engineering：Claude Code设计指南.pdf]]"
-  - "[[raw/books/extracted_books/Harness Engineering：Claude Code设计指南/Harness Engineering：Claude Code设计指南.txt]]"
+  - [[raw/books/Harness Engineering：Claude Code设计指南.pdf]]
+  - [[raw/books/extracted_books/Harness Engineering：Claude Code设计指南/Harness Engineering：Claude Code设计指南.txt]]
 links:
-  - "[[Harness-Engineering]]"
-  - "[[Claude-Code]]"
-  - "[[恢复路径]]"
-  - "[[验证机制]]"
-  - "[[Agent编排]]"
-  - "[[上下文管理]]"
-  - "[[Agent-Loop]]"
-  - "[[Plan-and-Execute]]"
+  - [[Harness-Engineering]]
+  - [[Claude-Code]]
+  - [[恢复路径]]
+  - [[验证机制]]
+  - [[Agent编排]]
+  - [[上下文管理]]
+  - [[Agent-Loop]]
+  - [[Plan-and-Execute]]
 tags:
   - 摘要
   - 书籍

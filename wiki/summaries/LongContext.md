@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/LongContext-context_context_modeling_2602.02108.txt]
-links: [[Memory-Augmented-Planning]], [[上下文管理]], [[LongContext]]
+links:
+  - [[Memory-Augmented-Planning]]
+  - [[上下文管理]]
+  - [[LongContext]]
 tags: [摘要, 长上下文, 训练优化, OOMB, 内存优化]
 ---
 # LongContext 长上下文训练摘要 / LongContext Summary

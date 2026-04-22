@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/MultiDocDialog_multiturn_dialogue_2409.11500.txt]
-links: [[Multi-Turn-Dialogue]], [[Synthetic-Data]], [[RAG]]
+links:
+  - [[Multi-Turn-Dialogue]]
+  - [[Synthetic-Data]]
+  - [[RAG]]
 tags: [摘要, 多文档, 合成对话, 分类学驱动, RAG]
 ---
 # MultiDocDialog / 多文档多轮合成对话生成

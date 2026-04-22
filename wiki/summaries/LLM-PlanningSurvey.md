@@ -4,7 +4,13 @@ type: summary
 created: 2026-04-17
 updated: 2026-04-21
 sources: [raw/papers/extracted/LLM-PlanningSurvey_planning_2402.02716.txt]
-links: [[Task-Decomposition]], [[Plan-Selection]], [[External-Module]], [[Reflection]], [[Memory-Augmented-Planning]], [[LLM-Agent-Planning]]
+links:
+  - [[Task-Decomposition]]
+  - [[Plan-Selection]]
+  - [[External-Module]]
+  - [[Reflection]]
+  - [[Memory-Augmented-Planning]]
+  - [[LLM-Agent-Planning]]
 tags: [摘要, LLM规划, 五方向分类, 智能体, 综述]
 ---
 # LLM Planning Survey 摘要 / Summary

@@ -4,7 +4,9 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[Grice Maxims]], [[AMULET]]
+links:
+  - [[Grice Maxims]]
+  - [[AMULET]]
 tags: [实体, 学者, 语言学]
 ---
 

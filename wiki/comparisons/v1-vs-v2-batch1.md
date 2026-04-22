@@ -1,6 +1,10 @@
 ---
 title: v1 vs v2 (Batch 1) - 知识构建对比 / Comparison
 type: comparison
+comparisons:
+  - "SiliconBrain-v1"
+  - "SiliconBrain-v2"
+comparisons_type: "mutual"
 created: 2026-04-17
 updated: 2026-04-17
 sources:
@@ -17,14 +21,14 @@ sources:
   - "wiki/summaries/AutoDroid.md"
   - "wiki_v2/summaries/AutoDroid.md"
 links:
-  - "[[entities/CESAR]]"
-  - "[[entities/AGENTGEN]]"
-  - "[[LLM-PlanningSurvey]]"
-  - "[[entities/CorefInst]]"
-  - "[[entities/AutoDroid]]"
-  - "[[agentgen-vs-planning-survey]]"
-  - "[[cesar-vs-corefinst-instruction]]"
-  - "[[index]]"
+  - [[entities/CESAR]]
+  - [[entities/AGENTGEN]]
+  - [[LLM-PlanningSurvey]]
+  - [[entities/CorefInst]]
+  - [[entities/AutoDroid]]
+  - [[agentgen-vs-planning-survey]]
+  - [[cesar-vs-corefinst-instruction]]
+  - [[index]]
 tags:
   - "comparison"
   - "batch1"

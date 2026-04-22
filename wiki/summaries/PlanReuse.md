@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/PlanReuse_planning_2512.21309.txt]
-links: [[Plan-Reuse]], [[LLM-Agent]], [[Latency-Optimization]]
+links:
+  - [[Plan-Reuse]]
+  - [[LLM-Agent]]
+  - [[Latency-Optimization]]
 tags: [摘要, 计划复用, LLM智能体, 语义缓存, 延迟优化]
 ---
 

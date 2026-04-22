@@ -6,9 +6,9 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[当整个团队开始 0 人工 Coding]]"]
 links:
-  - "[[OpenSpec]]"
-  - "[[CodeBuddy]]"
-  - "[[AI-Native]]"
+  - [[OpenSpec]]
+  - [[CodeBuddy]]
+  - [[AI-Native]]
 tags: [实体, 作者]
 ---
 

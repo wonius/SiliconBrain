@@ -5,14 +5,14 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/详尽地带你从零开始设计实现一个AI Agent框架.md]]"
-  - "[[raw/articles/从 OpenClaw 看 Agent 架构设计.md]]"
+  - [[raw/articles/详尽地带你从零开始设计实现一个AI Agent框架.md]]
+  - [[raw/articles/从 OpenClaw 看 Agent 架构设计.md]]
 links:
-  - "[[Agent-Loop]]"
-  - "[[上下文管理]]"
-  - "[[Prompt]]"
-  - "[[LLM-Inference]]"
-  - "[[Tools-Call]]"
+  - [[Agent-Loop]]
+  - [[上下文管理]]
+  - [[Prompt]]
+  - [[LLM-Inference]]
+  - [[Tools-Call]]
 tags:
   - 概念
   - LLM

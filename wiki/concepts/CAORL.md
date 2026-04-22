@@ -4,7 +4,10 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/CATP-LLM.txt]
-links: [[CATP-LLM]], [[Cost-Aware Tool Planning]], [[Non-Sequential Planning]]
+links:
+  - [[CATP-LLM]]
+  - [[Cost-Aware Tool Planning]]
+  - [[Non-Sequential Planning]]
 tags: [概念, 强化学习, 工具规划, 成本感知]
 ---
 

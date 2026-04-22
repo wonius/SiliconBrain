@@ -1,13 +1,12 @@
 ---
-updated: 2026-04-20
 title: SiliconBrain Wiki 索引 / Index
 type: overview
 created: 2026-04-16
-updated: 2026-04-20
+updated: 2026-04-21
 sources: []
 links:
-  - "[[overview]]"
-  - "[[log]]"
+  - [[overview]]
+  - [[log]]
 tags:
   - "index"
 ---
@@ -25,9 +24,9 @@ tags:
 
 | 指标 / Metric | 数量 / Count |
 |--------------|-------------|
-| 实体页 / Entity Pages | 61 |
-| 概念页 / Concept Pages | 121 |
-| 摘要页 / Summary Pages | 50 |
+| 实体页 / Entity Pages | 63 |
+| 概念页 / Concept Pages | 131 |
+| 摘要页 / Summary Pages | 51 |
 | 对比页 / Comparison Pages | 3 |
 | Lint 报告 / Lint Reports | 12 |
 
@@ -306,7 +305,7 @@ tags:
 
 **创建时间 / Created**：2026-04-16
 **最后更新 / Last Updated**：2026-04-21
-**总页面数 / Total Pages**：164
+**总页面数 / Total Pages**：248
 
 ---
 

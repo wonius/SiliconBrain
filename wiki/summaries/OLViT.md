@@ -4,7 +4,9 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/OLViT_multiturn_dialogue_2402.13146.txt]
-links: [[Multimodal-Learning]], [[Dialogue-State-Tracking]]
+links:
+  - [[Multimodal-Learning]]
+  - [[Dialogue-State-Tracking]]
 tags: [摘要, 视频对话, 多模态, 状态跟踪, OST, LST]
 ---
 # OLViT: 视频对话的多模态状态跟踪

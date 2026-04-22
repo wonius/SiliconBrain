@@ -4,13 +4,13 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/赛博经藏：当宗教智慧与 AI Agent 碰撞.md]]"
+  - [[raw/articles/赛博经藏：当宗教智慧与 AI Agent 碰撞.md]]
 links:
-  - "[[Prompt]]"
-  - "[[Agent治理]]"
-  - "[[道家设计]]"
-  - "[[儒家对齐]]"
-  - "[[Multi-Agent]]"
+  - [[Prompt]]
+  - [[Agent治理]]
+  - [[道家设计]]
+  - [[儒家对齐]]
+  - [[Multi-Agent]]
 tags:
   - 摘要
   - 哲学

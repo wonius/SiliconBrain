@@ -4,7 +4,9 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[AMULET]], [[Multi-Turn Dialogue]]
+links:
+  - [[AMULET]]
+  - [[Multi-Turn Dialogue]]
 tags: [实体, 评估数据集, 偏好数据]
 ---
 

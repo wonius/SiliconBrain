@@ -7,10 +7,10 @@ updated: 2026-04-19
 sources:
   - "wiki/summaries/一人干翻2000人大厂.md"
 links:
-  - "[[超级个体]]"
-  - "[[Medvi]]"
-  - "[[OpenClaw]]"
-  - "[[Harness-Engineering]]"
+  - [[超级个体]]
+  - [[Medvi]]
+  - [[OpenClaw]]
+  - [[Harness-Engineering]]
 tags:
   - "概念"
   - "创业"

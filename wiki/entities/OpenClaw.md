@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/从-OpenClaw-看-Agent-架构设计.md]
 links:
-  - "[[上下文工程]]"
-  - "[[Skill]]"
-  - "[[上下文管理]]"
+  - [[上下文工程]]
+  - [[Skill]]
+  - [[上下文管理]]
 tags: [实体, AI工具, Agent]
 ---
 

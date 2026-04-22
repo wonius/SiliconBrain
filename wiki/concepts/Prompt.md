@@ -5,11 +5,11 @@ type: concept
 created: 2026-04-19
 updated: 2026-04-19
 sources:
-  - "[[00后程序员靠氛围编程月入5万]]"
+  - [[00后程序员靠氛围编程月入5万]]
 links:
-  - "[[Vibe-Coding]]"
-  - "[[上下文管理]]"
-  - "[[Skill]]"
+  - [[Vibe-Coding]]
+  - [[上下文管理]]
+  - [[Skill]]
 tags: [概念, 提示词]
 ---
 

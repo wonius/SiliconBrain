@@ -6,9 +6,9 @@ created: 2026-04-18
 updated: 2026-04-19
 sources: [wiki/summaries/00后程序员靠氛围编程月入5万.md]
 links:
-  - "[[Vibe-Coding]]"
-  - "[[Claude-Code]]"
-  - "[[Prompt]]"
+  - [[Vibe-Coding]]
+  - [[Claude-Code]]
+  - [[Prompt]]
 tags: [实体, GitHub, AI编程]
 ---
 

@@ -4,7 +4,10 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/HiAttention_context_modeling_2603.09023.txt]
-links: [[上下文管理]], [[LongContext]], [[Memory-Augmented-Planning]]
+links:
+  - [[上下文管理]]
+  - [[LongContext]]
+  - [[Memory-Augmented-Planning]]
 tags: [摘要, 上下文窗口, 请求分页, 虚拟内存, 内存层级]
 ---
 # HiAttention 内存层级摘要 / HiAttention Summary

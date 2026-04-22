@@ -4,7 +4,10 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/CATP-LLM.txt]
-links: [[CATP-LLM]], [[CAORL]], [[Tool Planning Language]]
+links:
+  - [[CATP-LLM]]
+  - [[CAORL]]
+  - [[Tool Planning Language]]
 tags: [概念, 工具规划, 并行执行]
 ---
 

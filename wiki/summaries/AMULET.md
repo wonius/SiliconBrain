@@ -4,7 +4,15 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[LLM Judge]], [[Multi-Turn Dialogue]], [[Dialog Act]], [[Grice Maxims]], [[Preference Evaluation]], [[ANTHROPIC]], [[WILDFEEDBACK]], [[NECTAR]]
+links:
+  - [[LLM Judge]]
+  - [[Multi-Turn Dialogue]]
+  - [[Dialog Act]]
+  - [[Grice Maxims]]
+  - [[Preference Evaluation]]
+  - [[ANTHROPIC]]
+  - [[WILDFEEDBACK]]
+  - [[NECTAR]]
 tags: [摘要, LLM-Judge, 多轮对话, 偏好评估]
 ---
 

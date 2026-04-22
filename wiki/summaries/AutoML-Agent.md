@@ -4,7 +4,11 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/AutoML-Agent.txt]
-links: [[Multi-Agent]], [[AutoML]], [[LLM Planning]], [[Retrieval-Augmented Planning]]
+links:
+  - [[Multi-Agent]]
+  - [[AutoML]]
+  - [[LLM Planning]]
+  - [[Retrieval-Augmented Planning]]
 tags: [摘要, Multi-Agent, AutoML, 全流程]
 ---
 

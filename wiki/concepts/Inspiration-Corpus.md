@@ -4,7 +4,9 @@ type: concept
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[AGENTGEN]], [[BI-EVOL]]
+links:
+  - [[AGENTGEN]]
+  - [[BI-EVOL]]
 tags: [概念, Agent训练, 数据生成]
 ---
 

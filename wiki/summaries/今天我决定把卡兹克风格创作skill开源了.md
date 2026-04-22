@@ -4,13 +4,13 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-20
 sources:
-  - "[[raw/articles/今天，我决定把「卡兹克风格创作.skill」开源了。.md]]"
+  - [[raw/articles/今天，我决定把「卡兹克风格创作.skill」开源了。.md]]
 links:
-  - "[[Skill]]"
-  - "[[内容创作]]"
-  - "[[AI辅助创作]]"
-  - "[[活人感]]"
-  - "[[数字生命卡兹克]]"
+  - [[Skill]]
+  - [[内容创作]]
+  - [[AI辅助创作]]
+  - [[活人感]]
+  - [[数字生命卡兹克]]
 tags:
   - 摘要
   - Skill

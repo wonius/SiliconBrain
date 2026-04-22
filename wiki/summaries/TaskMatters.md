@@ -4,7 +4,7 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/TaskMatters_context_modeling_2506.06485.txt]
-links: [[Context-Memory-Conflict]]
+links: ["[[Context-Memory-Conflict]]"]
 tags: [摘要, 上下文记忆冲突, 知识需求, 任务依赖]
 ---
 # TaskMatters / 知识需求如何塑造LLM对上下文-记忆冲突的响应

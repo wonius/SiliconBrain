@@ -6,7 +6,7 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/今天我决定把卡兹克风格创作skill开源了.md]
 links:
-  - "[[Skill]]"
+  - [[Skill]]
 tags: [概念, AI创作, 方法论]
 ---
 

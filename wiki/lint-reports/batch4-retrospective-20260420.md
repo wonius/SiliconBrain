@@ -4,12 +4,12 @@ type: overview
 created: 2026-04-20
 updated: 2026-04-20
 sources:
-  - "[[wiki/log]]"
-  - "[[wiki/index]]"
+  - [[wiki/log]]
+  - [[wiki/index]]
 links:
-  - "[[验证机制]]"
-  - "[[上下文工程]]"
-  - "[[Agent编排]]"
+  - [[验证机制]]
+  - [[上下文工程]]
+  - [[Agent编排]]
 tags: [retrospective, lint, process]
 ---
 # Batch 4 retrospective (2026-04-20)
@@ -31,8 +31,8 @@ tags: [retrospective, lint, process]
 
 ## 做得不好的（真实瑕疵）
 
-1. **出现过“乱码占位符(�)”**
-   - 现象：摘要中短暂出现“输��/消���/新增/更新���实体/事件��到”等文本破损。
+1. **出现过“乱码占位符()”**
+   - 现象：摘要中短暂出现“输/消/新增/更新实体/事件到”等文本破损。
    - 根因：整段重写/批量写入时发生字符编码或复制链路异常；且没有把“乱码扫描”当作每批的固定门禁。
    - 影响：降低可读性与可信度，且会污染后续引用。
 
@@ -47,7 +47,7 @@ tags: [retrospective, lint, process]
 ## 改进项（下一轮强制门禁）
 
 1. **乱码扫描门禁（必做）**
-   - 每次批量 Write/Edit 后，必须对本批改动文件执行一次 `�` 扫描；发现即修复后才能进入 Propagation Gate。
+   - 每次批量 Write/Edit 后，必须对本批改动文件执行一次 `` 扫描；发现即修复后才能进入 Propagation Gate。
 
 2. **raw/articles ↔ summaries 显式映射校验（必做）**
    - 批次结束自动核对：

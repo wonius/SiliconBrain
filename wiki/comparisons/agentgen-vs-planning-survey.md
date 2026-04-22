@@ -1,6 +1,10 @@
 ---
 title: AGENTGEN vs LLM-PlanningSurvey
 type: comparison
+comparisons:
+  - "AGENTGEN"
+  - "LLM-PlanningSurvey"
+comparisons_type: "mutual"
 created: 2026-04-17
 updated: 2026-04-17
 sources:

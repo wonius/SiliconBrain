@@ -4,7 +4,12 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/AgentFold.txt]
-links: [[上下文折叠]], [[上下文管理]], [[LLM Agent]], [[Web Agent]], [[Long-Horizon Planning]]
+links:
+  - [[上下文折叠]]
+  - [[上下文管理]]
+  - [[LLM Agent]]
+  - [[Web Agent]]
+  - [[Long-Horizon Planning]]
 tags: [摘要, LLM-Agent, 上下文工程, 长程规划]
 ---
 

@@ -6,10 +6,10 @@ created: 2026-04-18
 updated: 2026-04-18
 sources: [wiki/summaries/从-OpenClaw-看-Agent-架构设计.md, wiki/summaries/Claude-Code创始人力荐-loop命令.md, wiki/summaries/Claude-Code悄悄学会了做梦.md]
 links:
-  - "[[上下文管理]]"
-  - "[[Auto-Memory]]"
-  - "[[Auto-Dream]]"
-  - "[[Loop]]"
+  - [[上下文管理]]
+  - [[Auto-Memory]]
+  - [[Auto-Dream]]
+  - [[Loop]]
 tags: [实体, AI工具, Anthropic]
 ---
 

@@ -4,7 +4,7 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AMULET.txt]
-links: [[AMULET]]
+links: ["[[AMULET]]"]
 tags: [实体, 研究人员, LLM评估]
 ---
 

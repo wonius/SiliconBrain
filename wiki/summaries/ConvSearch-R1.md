@@ -4,7 +4,11 @@ type: summary
 created: 2026-04-18
 updated: 2026-04-21
 sources: [raw/papers/extracted/ConvSearch-R1_conversational_search_2505.15776.txt]
-links: [[Conversational-Search]], [[Query-Reformulation]], [[Self-Distillation]], [[Reasoning-Enhanced]]
+links:
+  - [[Conversational-Search]]
+  - [[Query-Reformulation]]
+  - [[Self-Distillation]]
+  - [[Reasoning-Enhanced]]
 tags: [摘要, 会话搜索, 查询改写, 强化学习, 自驱动]
 ---
 

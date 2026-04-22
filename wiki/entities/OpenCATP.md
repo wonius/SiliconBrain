@@ -4,7 +4,9 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/CATP-LLM.txt]
-links: [[CATP-LLM]], [[Cost-Aware Tool Planning]]
+links:
+  - [[CATP-LLM]]
+  - [[Cost-Aware Tool Planning]]
 tags: [实体, 评估数据集, 工具规划]
 ---
 

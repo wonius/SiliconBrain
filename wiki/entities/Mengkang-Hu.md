@@ -4,7 +4,7 @@ type: entity
 created: 2026-04-20
 updated: 2026-04-20
 sources: [raw/papers/extracted/AGENTGEN.txt]
-links: [[AGENTGEN]]
+links: ["[[AGENTGEN]]"]
 tags: [实体, 研究人员, Agent训练]
 ---
 

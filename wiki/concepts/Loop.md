@@ -6,10 +6,10 @@ created: 2026-04-19
 updated: 2026-04-19
 sources: ["[[Claude Code创始人力荐！一行命令打造24小时专属牛马，香麻了！]]"]
 links:
-  - "[[Claude-Code]]"
-  - "[[Cron]]"
-  - "[[Agentic-Loop]]"
-  - "[[定时任务]]"
+  - [[Claude-Code]]
+  - [[Cron]]
+  - [[Agentic-Loop]]
+  - [[定时任务]]
 tags: [概念, 自动化, 调度, Claude]
 ---
 
